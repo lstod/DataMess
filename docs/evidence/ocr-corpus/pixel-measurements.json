@@ -1,0 +1,170 @@
+{
+  "format": "docmess-ocr-pixels/1",
+  "generated_by": "scripts/build_ocr_corpus.py",
+  "versions": {
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "python": "3.12.14",
+    "pypdfium2": "5.13.0",
+    "pdfium": "153.0.7999.0",
+    "pillow": "12.3.0",
+    "libjpeg_turbo": "3.1.4.1"
+  },
+  "per_seed": {
+    "31001": {
+      "scans": 22,
+      "one_dct_image": 22,
+      "native_size_is_200dpi": 22,
+      "native_equals_pdfium_bitmap": 22,
+      "native_equals_scan_pixels_line": 22,
+      "native_equals_pages_line": 0,
+      "render_equals_pages_line": 0,
+      "render_width_minus_native_width": {
+        "1": 22
+      }
+    },
+    "31002": {
+      "scans": 22,
+      "one_dct_image": 22,
+      "native_size_is_200dpi": 22,
+      "native_equals_pdfium_bitmap": 22,
+      "native_equals_scan_pixels_line": 22,
+      "native_equals_pages_line": 0,
+      "render_equals_pages_line": 0,
+      "render_width_minus_native_width": {
+        "1": 22
+      }
+    },
+    "31003": {
+      "scans": 22,
+      "one_dct_image": 22,
+      "native_size_is_200dpi": 22,
+      "native_equals_pdfium_bitmap": 22,
+      "native_equals_scan_pixels_line": 22,
+      "native_equals_pages_line": 0,
+      "render_equals_pages_line": 0,
+      "render_width_minus_native_width": {
+        "1": 22
+      }
+    },
+    "31004": {
+      "scans": 22,
+      "one_dct_image": 22,
+      "native_size_is_200dpi": 22,
+      "native_equals_pdfium_bitmap": 22,
+      "native_equals_scan_pixels_line": 22,
+      "native_equals_pages_line": 0,
+      "render_equals_pages_line": 0,
+      "render_width_minus_native_width": {
+        "1": 22
+      }
+    },
+    "31005": {
+      "scans": 22,
+      "one_dct_image": 22,
+      "native_size_is_200dpi": 22,
+      "native_equals_pdfium_bitmap": 22,
+      "native_equals_scan_pixels_line": 22,
+      "native_equals_pages_line": 0,
+      "render_equals_pages_line": 0,
+      "render_width_minus_native_width": {
+        "1": 22
+      }
+    },
+    "31006": {
+      "scans": 22,
+      "one_dct_image": 22,
+      "native_size_is_200dpi": 22,
+      "native_equals_pdfium_bitmap": 22,
+      "native_equals_scan_pixels_line": 22,
+      "native_equals_pages_line": 0,
+      "render_equals_pages_line": 0,
+      "render_width_minus_native_width": {
+        "1": 22
+      }
+    },
+    "31008": {
+      "scans": 22,
+      "one_dct_image": 22,
+      "native_size_is_200dpi": 22,
+      "native_equals_pdfium_bitmap": 22,
+      "native_equals_scan_pixels_line": 22,
+      "native_equals_pages_line": 0,
+      "render_equals_pages_line": 0,
+      "render_width_minus_native_width": {
+        "1": 22
+      }
+    },
+    "31009": {
+      "scans": 22,
+      "one_dct_image": 22,
+      "native_size_is_200dpi": 22,
+      "native_equals_pdfium_bitmap": 22,
+      "native_equals_scan_pixels_line": 22,
+      "native_equals_pages_line": 0,
+      "render_equals_pages_line": 0,
+      "render_width_minus_native_width": {
+        "1": 22
+      }
+    },
+    "31010": {
+      "scans": 22,
+      "one_dct_image": 22,
+      "native_size_is_200dpi": 22,
+      "native_equals_pdfium_bitmap": 22,
+      "native_equals_scan_pixels_line": 22,
+      "native_equals_pages_line": 0,
+      "render_equals_pages_line": 0,
+      "render_width_minus_native_width": {
+        "1": 22
+      }
+    },
+    "31011": {
+      "scans": 22,
+      "one_dct_image": 22,
+      "native_size_is_200dpi": 22,
+      "native_equals_pdfium_bitmap": 22,
+      "native_equals_scan_pixels_line": 22,
+      "native_equals_pages_line": 0,
+      "render_equals_pages_line": 0,
+      "render_width_minus_native_width": {
+        "1": 22
+      }
+    }
+  },
+  "previews": [
+    {
+      "seed": 31001,
+      "case": 2,
+      "file": "scan_20260814_120009.pdf",
+      "pre_jpeg_vs_native": {
+        "pixels_differing_fraction": 0.7529,
+        "max_abs_diff": 46
+      }
+    },
+    {
+      "seed": 31001,
+      "case": 7,
+      "file": "scan_20260814_117667.pdf",
+      "pre_jpeg_vs_native": {
+        "pixels_differing_fraction": 0.7601,
+        "max_abs_diff": 33
+      }
+    },
+    {
+      "seed": 31001,
+      "case": 8,
+      "file": "scan_20260814_114500.pdf",
+      "pre_jpeg_vs_native": {
+        "pixels_differing_fraction": 0.7536,
+        "max_abs_diff": 44
+      }
+    }
+  ],
+  "totals": {
+    "scans": 220,
+    "native_equals_scan_pixels_line": 220,
+    "native_equals_pdfium_bitmap": 220,
+    "native_equals_pages_line": 0,
+    "render_equals_pages_line": 0
+  }
+}

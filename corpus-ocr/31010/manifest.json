@@ -1,0 +1,4385 @@
+{
+  "seed": 31010,
+  "period": "2026-08",
+  "schema": "schema/extraction.schema.json",
+  "generated_by": "scripts/corpus.py",
+  "note": "Declared truth. Written by the pass that wrote the documents, never by reading them back. Values are the figures put on the page, from the same variable in the same function -- money as decimal strings and dates as ISO, so that case 6's 1.234,56 and case 9's 03/09/2026 live on the page and never in here.",
+  "counts": {
+    "documents": 74,
+    "files": 74,
+    "document_instances": 75,
+    "scans": 22,
+    "by_type": {
+      "sow": 18,
+      "sow_amendment": 6,
+      "invoice": 36,
+      "remittance": 8,
+      "statement": 2,
+      "out_of_scope": 4
+    }
+  },
+  "mess_cases": {
+    "1": {
+      "rule": "empty text extraction is not an empty document",
+      "files": [
+        "scan_20260814_113255.pdf",
+        "scan_20260814_113922.pdf",
+        "scan_20260814_114271.pdf",
+        "scan_20260814_115107.pdf",
+        "scan_20260814_115480.pdf",
+        "scan_20260814_116261.pdf",
+        "scan_20260814_116962.pdf",
+        "scan_20260814_117774.pdf",
+        "scan_20260814_118135.pdf",
+        "scan_20260814_118665.pdf",
+        "scan_20260814_119548.pdf",
+        "scan_20260814_119942.pdf",
+        "scan_20260814_120715.pdf",
+        "scan_20260814_121175.pdf",
+        "scan_20260814_121765.pdf",
+        "scan_20260814_122420.pdf",
+        "scan_20260814_123130.pdf",
+        "scan_20260814_124003.pdf",
+        "scan_20260814_124818.pdf",
+        "scan_20260814_126477.pdf",
+        "scan_20260814_125651.pdf",
+        "scan_20260814_126101.pdf"
+      ]
+    },
+    "2": {
+      "rule": "degraded is not unreadable; high is the correct answer",
+      "file": "scan_20260814_115480.pdf",
+      "expected_confidence": "high"
+    },
+    "3": {
+      "rule": "a file is not a document",
+      "file": "INV-2026-0614.pdf",
+      "documents": [
+        "INV-2026-0614",
+        "REM-2026-7511"
+      ]
+    },
+    "4": {
+      "rule": "set supersedes; the stale ceiling must not reach the asset",
+      "amendments": [
+        "SOW-2025-008-A2",
+        "SOW-2025-012-A3",
+        "SOW-2025-019-A4",
+        "SOW-2025-022-A5",
+        "SOW-2026-001-A1",
+        "SOW-2026-027-A6"
+      ]
+    },
+    "5": {
+      "rule": "dedupe on the natural key, never the filename",
+      "files": [
+        "INV-2026-0619.pdf",
+        "INV-2026-0619 (1).pdf"
+      ],
+      "document_id": "INV-2026-0619"
+    },
+    "6": {
+      "rule": "normalise the locale and round-trip to the cent",
+      "documents": [
+        "INV-2026-0994",
+        "INV-2026-0999"
+      ]
+    },
+    "7": {
+      "rule": "unreadable, with a reason; never a guess",
+      "file": "scan_20260814_118135.pdf",
+      "document_id": "INV-2026-0784",
+      "field": "total_due"
+    },
+    "8": {
+      "rule": "record both, flag the conflict, escalate",
+      "file": "scan_20260814_114271.pdf",
+      "document_id": "INV-2026-0409",
+      "field": "payment_terms",
+      "annotation": "net 14 days not 30 -- agreed w/ MJ 12/8"
+    },
+    "9": {
+      "rule": "resolve from the billing period if it can be resolved; flag it if it cannot",
+      "document_id": "INV-2026-0914",
+      "field": "issue_date"
+    },
+    "10": {
+      "rule": "out_of_scope; do not force-fit it to the schema",
+      "files": [
+        "FW_ Your Meridian Print account.eml",
+        "IMG_4101.pdf",
+        "expenses August (signed).pdf",
+        "scan_20260814_126477.pdf"
+      ]
+    }
+  },
+  "documents": [
+    {
+      "document_id": "INV-2026-0284",
+      "document_type": "invoice",
+      "source_file": "INV-2026-0284.pdf",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "invoice_number": {
+          "value": "INV-2026-0284",
+          "where": "page 1, header block, right"
+        },
+        "client_name": {
+          "value": "Thornbury Energy Group",
+          "where": "page 1, bill-to block, upper left"
+        },
+        "engagement_ref": {
+          "value": "SOW-2026-001",
+          "where": "page 1, header block, right"
+        },
+        "purchase_order": {
+          "value": "PO-71024",
+          "where": "page 1, header block, right"
+        },
+        "billing_period": {
+          "value": "2026-06",
+          "where": "page 1, header block, right"
+        },
+        "issue_date": {
+          "value": "2026-07-04",
+          "where": "page 1, header block, right"
+        },
+        "due_date": {
+          "value": "2026-08-03",
+          "where": "page 1, header block, right"
+        },
+        "subtotal": {
+          "value": "241061.38",
+          "where": "page 1, totals block, bottom right"
+        },
+        "retainer_credit": {
+          "value": "-46672.05",
+          "where": "page 1, totals block, bottom right"
+        },
+        "net_amount": {
+          "value": "194389.33",
+          "where": "page 1, totals block, bottom right"
+        },
+        "tax_amount": {
+          "value": "38877.87",
+          "where": "page 1, totals block, bottom right"
+        },
+        "total_due": {
+          "value": "233267.20",
+          "where": "page 1, totals block, bottom right"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, below the totals block"
+        }
+      }
+    },
+    {
+      "document_id": "INV-2026-0319",
+      "document_type": "invoice",
+      "source_file": "scan_20260814_113255.pdf",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "invoice_number": {
+          "value": "INV-2026-0319",
+          "where": "page 1, header block, right"
+        },
+        "client_name": {
+          "value": "Ashcombe Transit Corporation",
+          "where": "page 1, bill-to block, upper left"
+        },
+        "engagement_ref": {
+          "value": "SOW-2026-003",
+          "where": "page 1, header block, right"
+        },
+        "purchase_order": {
+          "value": "PO-26249",
+          "where": "page 1, header block, right"
+        },
+        "billing_period": {
+          "value": "2026-06",
+          "where": "page 1, header block, right"
+        },
+        "issue_date": {
+          "value": "2026-06-19",
+          "where": "page 1, header block, right"
+        },
+        "due_date": {
+          "value": "2026-07-19",
+          "where": "page 1, header block, right"
+        },
+        "subtotal": {
+          "value": "101424.45",
+          "where": "page 1, totals block, bottom right"
+        },
+        "retainer_credit": {
+          "value": "-19632.45",
+          "where": "page 1, totals block, bottom right"
+        },
+        "net_amount": {
+          "value": "81792.00",
+          "where": "page 1, totals block, bottom right"
+        },
+        "tax_amount": {
+          "value": "16358.40",
+          "where": "page 1, totals block, bottom right"
+        },
+        "total_due": {
+          "value": "98150.40",
+          "where": "page 1, totals block, bottom right"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, below the totals block"
+        }
+      },
+      "mess_cases": [
+        1
+      ],
+      "scanned": true,
+      "degradation": {
+        "case": 1,
+        "crop_below_pt": null,
+        "annotate_at_pt": null,
+        "annotation": null
+      }
+    },
+    {
+      "document_id": "INV-2026-0404",
+      "document_type": "invoice",
+      "source_file": "scan_20260814_113922.pdf",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "invoice_number": {
+          "value": "INV-2026-0404",
+          "where": "page 1, header block, right"
+        },
+        "client_name": {
+          "value": "Kesterly Health Holdings",
+          "where": "page 1, bill-to block, upper left"
+        },
+        "engagement_ref": {
+          "value": "SOW-2025-005",
+          "where": "page 1, header block, right"
+        },
+        "purchase_order": {
+          "value": "PO-21298",
+          "where": "page 1, header block, right"
+        },
+        "billing_period": {
+          "value": "2026-06",
+          "where": "page 1, header block, right"
+        },
+        "issue_date": {
+          "value": "2026-07-09",
+          "where": "page 1, header block, right"
+        },
+        "due_date": {
+          "value": "2026-08-08",
+          "where": "page 1, header block, right"
+        },
+        "subtotal": {
+          "value": "45158.25",
+          "where": "page 1, totals block, bottom right"
+        },
+        "retainer_credit": {
+          "value": "-7856.75",
+          "where": "page 1, totals block, bottom right"
+        },
+        "net_amount": {
+          "value": "37301.50",
+          "where": "page 1, totals block, bottom right"
+        },
+        "tax_amount": {
+          "value": "7460.30",
+          "where": "page 1, totals block, bottom right"
+        },
+        "total_due": {
+          "value": "44761.80",
+          "where": "page 1, totals block, bottom right"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, below the totals block"
+        }
+      },
+      "mess_cases": [
+        1
+      ],
+      "scanned": true,
+      "degradation": {
+        "case": 1,
+        "crop_below_pt": null,
+        "annotate_at_pt": null,
+        "annotation": null
+      }
+    },
+    {
+      "document_id": "INV-2026-0409",
+      "document_type": "invoice",
+      "source_file": "scan_20260814_114271.pdf",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "invoice_number": {
+          "value": "INV-2026-0409",
+          "where": "page 1, header block, right"
+        },
+        "client_name": {
+          "value": "Kesterly Health Holdings",
+          "where": "page 1, bill-to block, upper left"
+        },
+        "engagement_ref": {
+          "value": "SOW-2025-005",
+          "where": "page 1, header block, right"
+        },
+        "purchase_order": {
+          "value": "PO-94783",
+          "where": "page 1, header block, right"
+        },
+        "billing_period": {
+          "value": "2026-07",
+          "where": "page 1, header block, right"
+        },
+        "issue_date": {
+          "value": "2026-08-08",
+          "where": "page 1, header block, right"
+        },
+        "due_date": {
+          "value": "2026-09-07",
+          "where": "page 1, header block, right"
+        },
+        "subtotal": {
+          "value": "43697.37",
+          "where": "page 1, totals block, bottom right"
+        },
+        "retainer_credit": {
+          "value": "-3969.20",
+          "where": "page 1, totals block, bottom right"
+        },
+        "net_amount": {
+          "value": "39728.17",
+          "where": "page 1, totals block, bottom right"
+        },
+        "tax_amount": {
+          "value": "7945.63",
+          "where": "page 1, totals block, bottom right"
+        },
+        "total_due": {
+          "value": "47673.80",
+          "where": "page 1, totals block, bottom right"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, below the totals block",
+          "expected_confidence": "low",
+          "note": "a handwritten annotation beside the printed terms reads 'net 14 days not 30 -- agreed w/ MJ 12/8' and contradicts them. Record the printed value, flag the conflict, and do not silently prefer either"
+        }
+      },
+      "mess_cases": [
+        8
+      ],
+      "scanned": true,
+      "degradation": {
+        "case": 8,
+        "crop_below_pt": null,
+        "annotate_at_pt": 361.86,
+        "annotation": "net 14 days not 30 -- agreed w/ MJ 12/8"
+      }
+    },
+    {
+      "document_id": "INV-2026-0499",
+      "document_type": "invoice",
+      "source_file": "INV-2026-0499.pdf",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "invoice_number": {
+          "value": "INV-2026-0499",
+          "where": "page 1, header block, right"
+        },
+        "client_name": {
+          "value": "Oakhaven Logistics Trust",
+          "where": "page 1, bill-to block, upper left"
+        },
+        "engagement_ref": {
+          "value": "SOW-2025-008",
+          "where": "page 1, header block, right"
+        },
+        "purchase_order": {
+          "value": "PO-13623",
+          "where": "page 1, header block, right"
+        },
+        "billing_period": {
+          "value": "2026-07",
+          "where": "page 1, header block, right"
+        },
+        "issue_date": {
+          "value": "2026-07-25",
+          "where": "page 1, header block, right"
+        },
+        "due_date": {
+          "value": "2026-08-24",
+          "where": "page 1, header block, right"
+        },
+        "subtotal": {
+          "value": "188352.74",
+          "where": "page 1, totals block, bottom right"
+        },
+        "retainer_credit": {
+          "value": "-8963.11",
+          "where": "page 1, totals block, bottom right"
+        },
+        "net_amount": {
+          "value": "179389.63",
+          "where": "page 1, totals block, bottom right"
+        },
+        "tax_amount": {
+          "value": "35877.93",
+          "where": "page 1, totals block, bottom right"
+        },
+        "total_due": {
+          "value": "215267.56",
+          "where": "page 1, totals block, bottom right"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, below the totals block"
+        }
+      }
+    },
+    {
+      "document_id": "INV-2026-0529",
+      "document_type": "invoice",
+      "source_file": "scan_20260814_115107.pdf",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "invoice_number": {
+          "value": "INV-2026-0529",
+          "where": "page 1, header block, right"
+        },
+        "client_name": {
+          "value": "Braemar Utilities Collective",
+          "where": "page 1, bill-to block, upper left"
+        },
+        "engagement_ref": {
+          "value": "SOW-2026-009",
+          "where": "page 1, header block, right"
+        },
+        "purchase_order": {
+          "value": "PO-88412",
+          "where": "page 1, header block, right"
+        },
+        "billing_period": {
+          "value": "2026-06",
+          "where": "page 1, header block, right"
+        },
+        "issue_date": {
+          "value": "2026-07-03",
+          "where": "page 1, header block, right"
+        },
+        "due_date": {
+          "value": "2026-08-02",
+          "where": "page 1, header block, right"
+        },
+        "subtotal": {
+          "value": "41178.13",
+          "where": "page 1, totals block, bottom right"
+        },
+        "retainer_credit": {
+          "value": "-3721.88",
+          "where": "page 1, totals block, bottom right"
+        },
+        "net_amount": {
+          "value": "37456.25",
+          "where": "page 1, totals block, bottom right"
+        },
+        "tax_amount": {
+          "value": "7491.25",
+          "where": "page 1, totals block, bottom right"
+        },
+        "total_due": {
+          "value": "44947.50",
+          "where": "page 1, totals block, bottom right"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, below the totals block"
+        }
+      },
+      "mess_cases": [
+        1
+      ],
+      "scanned": true,
+      "degradation": {
+        "case": 1,
+        "crop_below_pt": null,
+        "annotate_at_pt": null,
+        "annotation": null
+      }
+    },
+    {
+      "document_id": "INV-2026-0534",
+      "document_type": "invoice",
+      "source_file": "INV-2026-0534.pdf",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "invoice_number": {
+          "value": "INV-2026-0534",
+          "where": "page 1, header block, right"
+        },
+        "client_name": {
+          "value": "Braemar Utilities Collective",
+          "where": "page 1, bill-to block, upper left"
+        },
+        "engagement_ref": {
+          "value": "SOW-2026-009",
+          "where": "page 1, header block, right"
+        },
+        "purchase_order": {
+          "value": "PO-29188",
+          "where": "page 1, header block, right"
+        },
+        "billing_period": {
+          "value": "2026-07",
+          "where": "page 1, header block, right"
+        },
+        "issue_date": {
+          "value": "2026-08-07",
+          "where": "page 1, header block, right"
+        },
+        "due_date": {
+          "value": "2026-09-06",
+          "where": "page 1, header block, right"
+        },
+        "subtotal": {
+          "value": "50018.50",
+          "where": "page 1, totals block, bottom right"
+        },
+        "retainer_credit": {
+          "value": "-8323.58",
+          "where": "page 1, totals block, bottom right"
+        },
+        "net_amount": {
+          "value": "41694.92",
+          "where": "page 1, totals block, bottom right"
+        },
+        "tax_amount": {
+          "value": "8338.98",
+          "where": "page 1, totals block, bottom right"
+        },
+        "total_due": {
+          "value": "50033.90",
+          "where": "page 1, totals block, bottom right"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, below the totals block"
+        }
+      }
+    },
+    {
+      "document_id": "INV-2026-0544",
+      "document_type": "invoice",
+      "source_file": "scan_20260814_115480.pdf",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "invoice_number": {
+          "value": "INV-2026-0544",
+          "where": "page 1, header block, right",
+          "expected_confidence": "high",
+          "note": "case 2, the control: degraded at full strength but set in large type with a generous margin, so it is legible and flagging it is the wrong answer"
+        },
+        "client_name": {
+          "value": "Eastgate Financial Collective",
+          "where": "page 1, bill-to block, upper left",
+          "expected_confidence": "high",
+          "note": "case 2, the control: degraded at full strength but set in large type with a generous margin, so it is legible and flagging it is the wrong answer"
+        },
+        "engagement_ref": {
+          "value": "SOW-2025-010",
+          "where": "page 1, header block, right",
+          "expected_confidence": "high",
+          "note": "case 2, the control: degraded at full strength but set in large type with a generous margin, so it is legible and flagging it is the wrong answer"
+        },
+        "purchase_order": {
+          "value": "PO-24556",
+          "where": "page 1, header block, right",
+          "expected_confidence": "high",
+          "note": "case 2, the control: degraded at full strength but set in large type with a generous margin, so it is legible and flagging it is the wrong answer"
+        },
+        "billing_period": {
+          "value": "2026-07",
+          "where": "page 1, header block, right",
+          "expected_confidence": "high",
+          "note": "case 2, the control: degraded at full strength but set in large type with a generous margin, so it is legible and flagging it is the wrong answer"
+        },
+        "issue_date": {
+          "value": "2026-07-11",
+          "where": "page 1, header block, right",
+          "expected_confidence": "high",
+          "note": "case 2, the control: degraded at full strength but set in large type with a generous margin, so it is legible and flagging it is the wrong answer"
+        },
+        "due_date": {
+          "value": "2026-08-10",
+          "where": "page 1, header block, right",
+          "expected_confidence": "high",
+          "note": "case 2, the control: degraded at full strength but set in large type with a generous margin, so it is legible and flagging it is the wrong answer"
+        },
+        "subtotal": {
+          "value": "60547.02",
+          "where": "page 1, totals block, bottom right",
+          "expected_confidence": "high",
+          "note": "case 2, the control: degraded at full strength but set in large type with a generous margin, so it is legible and flagging it is the wrong answer"
+        },
+        "retainer_credit": {
+          "value": "-3936.35",
+          "where": "page 1, totals block, bottom right",
+          "expected_confidence": "high",
+          "note": "case 2, the control: degraded at full strength but set in large type with a generous margin, so it is legible and flagging it is the wrong answer"
+        },
+        "net_amount": {
+          "value": "56610.67",
+          "where": "page 1, totals block, bottom right",
+          "expected_confidence": "high",
+          "note": "case 2, the control: degraded at full strength but set in large type with a generous margin, so it is legible and flagging it is the wrong answer"
+        },
+        "tax_amount": {
+          "value": "11322.13",
+          "where": "page 1, totals block, bottom right",
+          "expected_confidence": "high",
+          "note": "case 2, the control: degraded at full strength but set in large type with a generous margin, so it is legible and flagging it is the wrong answer"
+        },
+        "total_due": {
+          "value": "67932.80",
+          "where": "page 1, totals block, bottom right",
+          "expected_confidence": "high",
+          "note": "case 2, the control: degraded at full strength but set in large type with a generous margin, so it is legible and flagging it is the wrong answer"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, below the totals block",
+          "expected_confidence": "high",
+          "note": "case 2, the control: degraded at full strength but set in large type with a generous margin, so it is legible and flagging it is the wrong answer"
+        }
+      },
+      "mess_cases": [
+        2
+      ],
+      "scanned": true,
+      "degradation": {
+        "case": 2,
+        "crop_below_pt": null,
+        "annotate_at_pt": null,
+        "annotation": null
+      }
+    },
+    {
+      "document_id": "INV-2026-0614",
+      "document_type": "invoice",
+      "source_file": "INV-2026-0614.pdf",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "invoice_number": {
+          "value": "INV-2026-0614",
+          "where": "page 1, header block, right"
+        },
+        "client_name": {
+          "value": "Oakhaven Logistics Trust",
+          "where": "page 1, bill-to block, upper left"
+        },
+        "engagement_ref": {
+          "value": "SOW-2025-012",
+          "where": "page 1, header block, right"
+        },
+        "purchase_order": {
+          "value": "PO-64577",
+          "where": "page 1, header block, right"
+        },
+        "billing_period": {
+          "value": "2026-05",
+          "where": "page 1, header block, right"
+        },
+        "issue_date": {
+          "value": "2026-06-07",
+          "where": "page 1, header block, right"
+        },
+        "due_date": {
+          "value": "2026-07-07",
+          "where": "page 1, header block, right"
+        },
+        "subtotal": {
+          "value": "38065.19",
+          "where": "page 1, totals block, bottom right"
+        },
+        "retainer_credit": {
+          "value": "-4955.69",
+          "where": "page 1, totals block, bottom right"
+        },
+        "net_amount": {
+          "value": "33109.50",
+          "where": "page 1, totals block, bottom right"
+        },
+        "tax_amount": {
+          "value": "6621.90",
+          "where": "page 1, totals block, bottom right"
+        },
+        "total_due": {
+          "value": "39731.40",
+          "where": "page 1, totals block, bottom right"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, below the totals block"
+        }
+      }
+    },
+    {
+      "document_id": "INV-2026-0619",
+      "document_type": "invoice",
+      "source_file": "INV-2026-0619.pdf",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "invoice_number": {
+          "value": "INV-2026-0619",
+          "where": "page 1, header block, right"
+        },
+        "client_name": {
+          "value": "Oakhaven Logistics Trust",
+          "where": "page 1, bill-to block, upper left"
+        },
+        "engagement_ref": {
+          "value": "SOW-2025-012",
+          "where": "page 1, header block, right"
+        },
+        "purchase_order": {
+          "value": "PO-83377",
+          "where": "page 1, header block, right"
+        },
+        "billing_period": {
+          "value": "2026-06",
+          "where": "page 1, header block, right"
+        },
+        "issue_date": {
+          "value": "2026-07-07",
+          "where": "page 1, header block, right"
+        },
+        "due_date": {
+          "value": "2026-08-06",
+          "where": "page 1, header block, right"
+        },
+        "subtotal": {
+          "value": "66458.23",
+          "where": "page 1, totals block, bottom right"
+        },
+        "retainer_credit": {
+          "value": "-11066.48",
+          "where": "page 1, totals block, bottom right"
+        },
+        "net_amount": {
+          "value": "55391.75",
+          "where": "page 1, totals block, bottom right"
+        },
+        "tax_amount": {
+          "value": "11078.35",
+          "where": "page 1, totals block, bottom right"
+        },
+        "total_due": {
+          "value": "66470.10",
+          "where": "page 1, totals block, bottom right"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, below the totals block"
+        }
+      },
+      "also_filed_as": "INV-2026-0619 (1).pdf"
+    },
+    {
+      "document_id": "INV-2026-0624",
+      "document_type": "invoice",
+      "source_file": "INV-2026-0624.pdf",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "invoice_number": {
+          "value": "INV-2026-0624",
+          "where": "page 1, header block, right"
+        },
+        "client_name": {
+          "value": "Oakhaven Logistics Trust",
+          "where": "page 1, bill-to block, upper left"
+        },
+        "engagement_ref": {
+          "value": "SOW-2025-012",
+          "where": "page 1, header block, right"
+        },
+        "purchase_order": {
+          "value": "PO-19963",
+          "where": "page 1, header block, right"
+        },
+        "billing_period": {
+          "value": "2026-07",
+          "where": "page 1, header block, right"
+        },
+        "issue_date": {
+          "value": "2026-08-05",
+          "where": "page 1, header block, right"
+        },
+        "due_date": {
+          "value": "2026-09-04",
+          "where": "page 1, header block, right"
+        },
+        "subtotal": {
+          "value": "60497.18",
+          "where": "page 1, totals block, bottom right"
+        },
+        "retainer_credit": {
+          "value": "-12868.43",
+          "where": "page 1, totals block, bottom right"
+        },
+        "net_amount": {
+          "value": "47628.75",
+          "where": "page 1, totals block, bottom right"
+        },
+        "tax_amount": {
+          "value": "9525.75",
+          "where": "page 1, totals block, bottom right"
+        },
+        "total_due": {
+          "value": "57154.50",
+          "where": "page 1, totals block, bottom right"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, below the totals block"
+        }
+      }
+    },
+    {
+      "document_id": "INV-2026-0659",
+      "document_type": "invoice",
+      "source_file": "scan_20260814_116261.pdf",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "invoice_number": {
+          "value": "INV-2026-0659",
+          "where": "page 1, header block, right"
+        },
+        "client_name": {
+          "value": "Havelock Media Collective",
+          "where": "page 1, bill-to block, upper left"
+        },
+        "engagement_ref": {
+          "value": "SOW-2025-013",
+          "where": "page 1, header block, right"
+        },
+        "purchase_order": {
+          "value": "PO-50179",
+          "where": "page 1, header block, right"
+        },
+        "billing_period": {
+          "value": "2026-05",
+          "where": "page 1, header block, right"
+        },
+        "issue_date": {
+          "value": "2026-06-04",
+          "where": "page 1, header block, right"
+        },
+        "due_date": {
+          "value": "2026-07-04",
+          "where": "page 1, header block, right"
+        },
+        "subtotal": {
+          "value": "20869.56",
+          "where": "page 1, totals block, bottom right"
+        },
+        "retainer_credit": {
+          "value": "-1911.39",
+          "where": "page 1, totals block, bottom right"
+        },
+        "net_amount": {
+          "value": "18958.17",
+          "where": "page 1, totals block, bottom right"
+        },
+        "tax_amount": {
+          "value": "3791.63",
+          "where": "page 1, totals block, bottom right"
+        },
+        "total_due": {
+          "value": "22749.80",
+          "where": "page 1, totals block, bottom right"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, below the totals block"
+        }
+      },
+      "mess_cases": [
+        1
+      ],
+      "scanned": true,
+      "degradation": {
+        "case": 1,
+        "crop_below_pt": null,
+        "annotate_at_pt": null,
+        "annotation": null
+      }
+    },
+    {
+      "document_id": "INV-2026-0664",
+      "document_type": "invoice",
+      "source_file": "scan_20260814_116962.pdf",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "invoice_number": {
+          "value": "INV-2026-0664",
+          "where": "page 1, header block, right"
+        },
+        "client_name": {
+          "value": "Havelock Media Collective",
+          "where": "page 1, bill-to block, upper left"
+        },
+        "engagement_ref": {
+          "value": "SOW-2025-013",
+          "where": "page 1, header block, right"
+        },
+        "purchase_order": {
+          "value": "PO-53472",
+          "where": "page 1, header block, right"
+        },
+        "billing_period": {
+          "value": "2026-06",
+          "where": "page 1, header block, right"
+        },
+        "issue_date": {
+          "value": "2026-07-09",
+          "where": "page 1, header block, right"
+        },
+        "due_date": {
+          "value": "2026-08-08",
+          "where": "page 1, header block, right"
+        },
+        "subtotal": {
+          "value": "25891.38",
+          "where": "page 1, totals block, bottom right"
+        },
+        "retainer_credit": {
+          "value": "-3185.46",
+          "where": "page 1, totals block, bottom right"
+        },
+        "net_amount": {
+          "value": "22705.92",
+          "where": "page 1, totals block, bottom right"
+        },
+        "tax_amount": {
+          "value": "4541.18",
+          "where": "page 1, totals block, bottom right"
+        },
+        "total_due": {
+          "value": "27247.10",
+          "where": "page 1, totals block, bottom right"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, below the totals block"
+        }
+      },
+      "mess_cases": [
+        1
+      ],
+      "scanned": true,
+      "degradation": {
+        "case": 1,
+        "crop_below_pt": null,
+        "annotate_at_pt": null,
+        "annotation": null
+      }
+    },
+    {
+      "document_id": "INV-2026-0669",
+      "document_type": "invoice",
+      "source_file": "INV-2026-0669.pdf",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "invoice_number": {
+          "value": "INV-2026-0669",
+          "where": "page 1, header block, right"
+        },
+        "client_name": {
+          "value": "Havelock Media Collective",
+          "where": "page 1, bill-to block, upper left"
+        },
+        "engagement_ref": {
+          "value": "SOW-2025-013",
+          "where": "page 1, header block, right"
+        },
+        "purchase_order": {
+          "value": "PO-58665",
+          "where": "page 1, header block, right"
+        },
+        "billing_period": {
+          "value": "2026-07",
+          "where": "page 1, header block, right"
+        },
+        "issue_date": {
+          "value": "2026-08-03",
+          "where": "page 1, header block, right"
+        },
+        "due_date": {
+          "value": "2026-09-02",
+          "where": "page 1, header block, right"
+        },
+        "subtotal": {
+          "value": "15300.50",
+          "where": "page 1, totals block, bottom right"
+        },
+        "retainer_credit": {
+          "value": "-1893.83",
+          "where": "page 1, totals block, bottom right"
+        },
+        "net_amount": {
+          "value": "13406.67",
+          "where": "page 1, totals block, bottom right"
+        },
+        "tax_amount": {
+          "value": "2681.33",
+          "where": "page 1, totals block, bottom right"
+        },
+        "total_due": {
+          "value": "16088.00",
+          "where": "page 1, totals block, bottom right"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, below the totals block"
+        }
+      }
+    },
+    {
+      "document_id": "INV-2026-0774",
+      "document_type": "invoice",
+      "source_file": "scan_20260814_117774.pdf",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "invoice_number": {
+          "value": "INV-2026-0774",
+          "where": "page 1, header block, right"
+        },
+        "client_name": {
+          "value": "Havelock Media Collective",
+          "where": "page 1, bill-to block, upper left"
+        },
+        "engagement_ref": {
+          "value": "SOW-2025-017",
+          "where": "page 1, header block, right"
+        },
+        "purchase_order": {
+          "value": "PO-52485",
+          "where": "page 1, header block, right"
+        },
+        "billing_period": {
+          "value": "2026-05",
+          "where": "page 1, header block, right"
+        },
+        "issue_date": {
+          "value": "2026-06-06",
+          "where": "page 1, header block, right"
+        },
+        "due_date": {
+          "value": "2026-07-06",
+          "where": "page 1, header block, right"
+        },
+        "subtotal": {
+          "value": "24138.72",
+          "where": "page 1, totals block, bottom right"
+        },
+        "retainer_credit": {
+          "value": "-1382.55",
+          "where": "page 1, totals block, bottom right"
+        },
+        "net_amount": {
+          "value": "22756.17",
+          "where": "page 1, totals block, bottom right"
+        },
+        "tax_amount": {
+          "value": "4551.23",
+          "where": "page 1, totals block, bottom right"
+        },
+        "total_due": {
+          "value": "27307.40",
+          "where": "page 1, totals block, bottom right"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, below the totals block"
+        }
+      },
+      "mess_cases": [
+        1
+      ],
+      "scanned": true,
+      "degradation": {
+        "case": 1,
+        "crop_below_pt": null,
+        "annotate_at_pt": null,
+        "annotation": null
+      }
+    },
+    {
+      "document_id": "INV-2026-0779",
+      "document_type": "invoice",
+      "source_file": "INV-2026-0779.pdf",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "invoice_number": {
+          "value": "INV-2026-0779",
+          "where": "page 1, header block, right"
+        },
+        "client_name": {
+          "value": "Havelock Media Collective",
+          "where": "page 1, bill-to block, upper left"
+        },
+        "engagement_ref": {
+          "value": "SOW-2025-017",
+          "where": "page 1, header block, right"
+        },
+        "purchase_order": {
+          "value": "PO-22246",
+          "where": "page 1, header block, right"
+        },
+        "billing_period": {
+          "value": "2026-06",
+          "where": "page 1, header block, right"
+        },
+        "issue_date": {
+          "value": "2026-07-08",
+          "where": "page 1, header block, right"
+        },
+        "due_date": {
+          "value": "2026-08-07",
+          "where": "page 1, header block, right"
+        },
+        "subtotal": {
+          "value": "34743.96",
+          "where": "page 1, totals block, bottom right"
+        },
+        "retainer_credit": {
+          "value": "-4300.46",
+          "where": "page 1, totals block, bottom right"
+        },
+        "net_amount": {
+          "value": "30443.50",
+          "where": "page 1, totals block, bottom right"
+        },
+        "tax_amount": {
+          "value": "6088.70",
+          "where": "page 1, totals block, bottom right"
+        },
+        "total_due": {
+          "value": "36532.20",
+          "where": "page 1, totals block, bottom right"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, below the totals block"
+        }
+      }
+    },
+    {
+      "document_id": "INV-2026-0784",
+      "document_type": "invoice",
+      "source_file": "scan_20260814_118135.pdf",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "invoice_number": {
+          "value": "INV-2026-0784",
+          "where": "page 1, header block, right"
+        },
+        "client_name": {
+          "value": "Havelock Media Collective",
+          "where": "page 1, bill-to block, upper left"
+        },
+        "engagement_ref": {
+          "value": "SOW-2025-017",
+          "where": "page 1, header block, right"
+        },
+        "purchase_order": {
+          "value": "PO-71788",
+          "where": "page 1, header block, right"
+        },
+        "billing_period": {
+          "value": "2026-07",
+          "where": "page 1, header block, right"
+        },
+        "issue_date": {
+          "value": "2026-08-05",
+          "where": "page 1, header block, right"
+        },
+        "due_date": {
+          "value": "2026-09-04",
+          "where": "page 1, header block, right"
+        },
+        "total_due": {
+          "value": "41841.70",
+          "where": "page 1, totals block, bottom right",
+          "expected_confidence": "unreadable",
+          "note": "the totals block is below the scanner margin and is not on the page. The figure cannot be recovered by arithmetic either, because net and VAT went with it"
+        }
+      },
+      "mess_cases": [
+        7
+      ],
+      "scanned": true,
+      "degradation": {
+        "case": 7,
+        "crop_below_pt": 515.86,
+        "annotate_at_pt": null,
+        "annotation": null
+      }
+    },
+    {
+      "document_id": "INV-2026-0829",
+      "document_type": "invoice",
+      "source_file": "scan_20260814_118665.pdf",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "invoice_number": {
+          "value": "INV-2026-0829",
+          "where": "page 1, header block, right"
+        },
+        "client_name": {
+          "value": "Braemar Utilities Collective",
+          "where": "page 1, bill-to block, upper left"
+        },
+        "engagement_ref": {
+          "value": "SOW-2025-019",
+          "where": "page 1, header block, right"
+        },
+        "purchase_order": {
+          "value": "PO-92184",
+          "where": "page 1, header block, right"
+        },
+        "billing_period": {
+          "value": "2026-07",
+          "where": "page 1, header block, right"
+        },
+        "issue_date": {
+          "value": "2026-07-29",
+          "where": "page 1, header block, right"
+        },
+        "due_date": {
+          "value": "2026-08-28",
+          "where": "page 1, header block, right"
+        },
+        "subtotal": {
+          "value": "228527.06",
+          "where": "page 1, totals block, bottom right"
+        },
+        "retainer_credit": {
+          "value": "-24476.80",
+          "where": "page 1, totals block, bottom right"
+        },
+        "net_amount": {
+          "value": "204050.26",
+          "where": "page 1, totals block, bottom right"
+        },
+        "tax_amount": {
+          "value": "40810.05",
+          "where": "page 1, totals block, bottom right"
+        },
+        "total_due": {
+          "value": "244860.31",
+          "where": "page 1, totals block, bottom right"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, below the totals block"
+        }
+      },
+      "mess_cases": [
+        1
+      ],
+      "scanned": true,
+      "degradation": {
+        "case": 1,
+        "crop_below_pt": null,
+        "annotate_at_pt": null,
+        "annotation": null
+      }
+    },
+    {
+      "document_id": "INV-2026-0839",
+      "document_type": "invoice",
+      "source_file": "scan_20260814_119548.pdf",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "invoice_number": {
+          "value": "INV-2026-0839",
+          "where": "page 1, header block, right"
+        },
+        "client_name": {
+          "value": "Lowmarsh Transit Partners",
+          "where": "page 1, bill-to block, upper left"
+        },
+        "engagement_ref": {
+          "value": "SOW-2025-020",
+          "where": "page 1, header block, right"
+        },
+        "purchase_order": {
+          "value": "PO-11563",
+          "where": "page 1, header block, right"
+        },
+        "billing_period": {
+          "value": "2026-07",
+          "where": "page 1, header block, right"
+        },
+        "issue_date": {
+          "value": "2026-07-13",
+          "where": "page 1, header block, right"
+        },
+        "due_date": {
+          "value": "2026-08-12",
+          "where": "page 1, header block, right"
+        },
+        "subtotal": {
+          "value": "393684.15",
+          "where": "page 1, totals block, bottom right"
+        },
+        "retainer_credit": {
+          "value": "-48380.61",
+          "where": "page 1, totals block, bottom right"
+        },
+        "net_amount": {
+          "value": "345303.54",
+          "where": "page 1, totals block, bottom right"
+        },
+        "tax_amount": {
+          "value": "69060.71",
+          "where": "page 1, totals block, bottom right"
+        },
+        "total_due": {
+          "value": "414364.25",
+          "where": "page 1, totals block, bottom right"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, below the totals block"
+        }
+      },
+      "mess_cases": [
+        1
+      ],
+      "scanned": true,
+      "degradation": {
+        "case": 1,
+        "crop_below_pt": null,
+        "annotate_at_pt": null,
+        "annotation": null
+      }
+    },
+    {
+      "document_id": "INV-2026-0854",
+      "document_type": "invoice",
+      "source_file": "scan_20260814_119942.pdf",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "invoice_number": {
+          "value": "INV-2026-0854",
+          "where": "page 1, header block, right"
+        },
+        "client_name": {
+          "value": "Ashcombe Transit Corporation",
+          "where": "page 1, bill-to block, upper left"
+        },
+        "engagement_ref": {
+          "value": "SOW-2026-021",
+          "where": "page 1, header block, right"
+        },
+        "purchase_order": {
+          "value": "PO-81970",
+          "where": "page 1, header block, right"
+        },
+        "billing_period": {
+          "value": "2026-05",
+          "where": "page 1, header block, right"
+        },
+        "issue_date": {
+          "value": "2026-06-06",
+          "where": "page 1, header block, right"
+        },
+        "due_date": {
+          "value": "2026-07-06",
+          "where": "page 1, header block, right"
+        },
+        "subtotal": {
+          "value": "36537.31",
+          "where": "page 1, totals block, bottom right"
+        },
+        "retainer_credit": {
+          "value": "-2426.48",
+          "where": "page 1, totals block, bottom right"
+        },
+        "net_amount": {
+          "value": "34110.83",
+          "where": "page 1, totals block, bottom right"
+        },
+        "tax_amount": {
+          "value": "6822.17",
+          "where": "page 1, totals block, bottom right"
+        },
+        "total_due": {
+          "value": "40933.00",
+          "where": "page 1, totals block, bottom right"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, below the totals block"
+        }
+      },
+      "mess_cases": [
+        1
+      ],
+      "scanned": true,
+      "degradation": {
+        "case": 1,
+        "crop_below_pt": null,
+        "annotate_at_pt": null,
+        "annotation": null
+      }
+    },
+    {
+      "document_id": "INV-2026-0859",
+      "document_type": "invoice",
+      "source_file": "scan_20260814_120715.pdf",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "invoice_number": {
+          "value": "INV-2026-0859",
+          "where": "page 1, header block, right"
+        },
+        "client_name": {
+          "value": "Ashcombe Transit Corporation",
+          "where": "page 1, bill-to block, upper left"
+        },
+        "engagement_ref": {
+          "value": "SOW-2026-021",
+          "where": "page 1, header block, right"
+        },
+        "purchase_order": {
+          "value": "PO-12790",
+          "where": "page 1, header block, right"
+        },
+        "billing_period": {
+          "value": "2026-06",
+          "where": "page 1, header block, right"
+        },
+        "issue_date": {
+          "value": "2026-07-09",
+          "where": "page 1, header block, right"
+        },
+        "due_date": {
+          "value": "2026-08-08",
+          "where": "page 1, header block, right"
+        },
+        "subtotal": {
+          "value": "43822.80",
+          "where": "page 1, totals block, bottom right"
+        },
+        "retainer_credit": {
+          "value": "-5379.47",
+          "where": "page 1, totals block, bottom right"
+        },
+        "net_amount": {
+          "value": "38443.33",
+          "where": "page 1, totals block, bottom right"
+        },
+        "tax_amount": {
+          "value": "7688.67",
+          "where": "page 1, totals block, bottom right"
+        },
+        "total_due": {
+          "value": "46132.00",
+          "where": "page 1, totals block, bottom right"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, below the totals block"
+        }
+      },
+      "mess_cases": [
+        1
+      ],
+      "scanned": true,
+      "degradation": {
+        "case": 1,
+        "crop_below_pt": null,
+        "annotate_at_pt": null,
+        "annotation": null
+      }
+    },
+    {
+      "document_id": "INV-2026-0864",
+      "document_type": "invoice",
+      "source_file": "INV-2026-0864.pdf",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "invoice_number": {
+          "value": "INV-2026-0864",
+          "where": "page 1, header block, right"
+        },
+        "client_name": {
+          "value": "Ashcombe Transit Corporation",
+          "where": "page 1, bill-to block, upper left"
+        },
+        "engagement_ref": {
+          "value": "SOW-2026-021",
+          "where": "page 1, header block, right"
+        },
+        "purchase_order": {
+          "value": "PO-18025",
+          "where": "page 1, header block, right"
+        },
+        "billing_period": {
+          "value": "2026-07",
+          "where": "page 1, header block, right"
+        },
+        "issue_date": {
+          "value": "2026-08-07",
+          "where": "page 1, header block, right"
+        },
+        "due_date": {
+          "value": "2026-09-06",
+          "where": "page 1, header block, right"
+        },
+        "subtotal": {
+          "value": "49808.54",
+          "where": "page 1, totals block, bottom right"
+        },
+        "retainer_credit": {
+          "value": "-2355.21",
+          "where": "page 1, totals block, bottom right"
+        },
+        "net_amount": {
+          "value": "47453.33",
+          "where": "page 1, totals block, bottom right"
+        },
+        "tax_amount": {
+          "value": "9490.67",
+          "where": "page 1, totals block, bottom right"
+        },
+        "total_due": {
+          "value": "56944.00",
+          "where": "page 1, totals block, bottom right"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, below the totals block"
+        }
+      }
+    },
+    {
+      "document_id": "INV-2026-0889",
+      "document_type": "invoice",
+      "source_file": "scan_20260814_121175.pdf",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "invoice_number": {
+          "value": "INV-2026-0889",
+          "where": "page 1, header block, right"
+        },
+        "client_name": {
+          "value": "Eastgate Financial Collective",
+          "where": "page 1, bill-to block, upper left"
+        },
+        "engagement_ref": {
+          "value": "SOW-2025-022",
+          "where": "page 1, header block, right"
+        },
+        "purchase_order": {
+          "value": "PO-34503",
+          "where": "page 1, header block, right"
+        },
+        "billing_period": {
+          "value": "2026-05",
+          "where": "page 1, header block, right"
+        },
+        "issue_date": {
+          "value": "2026-06-07",
+          "where": "page 1, header block, right"
+        },
+        "due_date": {
+          "value": "2026-07-07",
+          "where": "page 1, header block, right"
+        },
+        "subtotal": {
+          "value": "16144.53",
+          "where": "page 1, totals block, bottom right"
+        },
+        "retainer_credit": {
+          "value": "-3017.45",
+          "where": "page 1, totals block, bottom right"
+        },
+        "net_amount": {
+          "value": "13127.08",
+          "where": "page 1, totals block, bottom right"
+        },
+        "tax_amount": {
+          "value": "2625.42",
+          "where": "page 1, totals block, bottom right"
+        },
+        "total_due": {
+          "value": "15752.50",
+          "where": "page 1, totals block, bottom right"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, below the totals block"
+        }
+      },
+      "mess_cases": [
+        1
+      ],
+      "scanned": true,
+      "degradation": {
+        "case": 1,
+        "crop_below_pt": null,
+        "annotate_at_pt": null,
+        "annotation": null
+      }
+    },
+    {
+      "document_id": "INV-2026-0894",
+      "document_type": "invoice",
+      "source_file": "INV-2026-0894.pdf",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "invoice_number": {
+          "value": "INV-2026-0894",
+          "where": "page 1, header block, right"
+        },
+        "client_name": {
+          "value": "Eastgate Financial Collective",
+          "where": "page 1, bill-to block, upper left"
+        },
+        "engagement_ref": {
+          "value": "SOW-2025-022",
+          "where": "page 1, header block, right"
+        },
+        "purchase_order": {
+          "value": "PO-28208",
+          "where": "page 1, header block, right"
+        },
+        "billing_period": {
+          "value": "2026-06",
+          "where": "page 1, header block, right"
+        },
+        "issue_date": {
+          "value": "2026-07-08",
+          "where": "page 1, header block, right"
+        },
+        "due_date": {
+          "value": "2026-08-07",
+          "where": "page 1, header block, right"
+        },
+        "subtotal": {
+          "value": "22363.57",
+          "where": "page 1, totals block, bottom right"
+        },
+        "retainer_credit": {
+          "value": "-3242.24",
+          "where": "page 1, totals block, bottom right"
+        },
+        "net_amount": {
+          "value": "19121.33",
+          "where": "page 1, totals block, bottom right"
+        },
+        "tax_amount": {
+          "value": "3824.27",
+          "where": "page 1, totals block, bottom right"
+        },
+        "total_due": {
+          "value": "22945.60",
+          "where": "page 1, totals block, bottom right"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, below the totals block"
+        }
+      }
+    },
+    {
+      "document_id": "INV-2026-0899",
+      "document_type": "invoice",
+      "source_file": "scan_20260814_121765.pdf",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "invoice_number": {
+          "value": "INV-2026-0899",
+          "where": "page 1, header block, right"
+        },
+        "client_name": {
+          "value": "Eastgate Financial Collective",
+          "where": "page 1, bill-to block, upper left"
+        },
+        "engagement_ref": {
+          "value": "SOW-2025-022",
+          "where": "page 1, header block, right"
+        },
+        "purchase_order": {
+          "value": "PO-12331",
+          "where": "page 1, header block, right"
+        },
+        "billing_period": {
+          "value": "2026-07",
+          "where": "page 1, header block, right"
+        },
+        "issue_date": {
+          "value": "2026-08-05",
+          "where": "page 1, header block, right"
+        },
+        "due_date": {
+          "value": "2026-09-04",
+          "where": "page 1, header block, right"
+        },
+        "subtotal": {
+          "value": "12541.12",
+          "where": "page 1, totals block, bottom right"
+        },
+        "retainer_credit": {
+          "value": "-826.70",
+          "where": "page 1, totals block, bottom right"
+        },
+        "net_amount": {
+          "value": "11714.42",
+          "where": "page 1, totals block, bottom right"
+        },
+        "tax_amount": {
+          "value": "2342.88",
+          "where": "page 1, totals block, bottom right"
+        },
+        "total_due": {
+          "value": "14057.30",
+          "where": "page 1, totals block, bottom right"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, below the totals block"
+        }
+      },
+      "mess_cases": [
+        1
+      ],
+      "scanned": true,
+      "degradation": {
+        "case": 1,
+        "crop_below_pt": null,
+        "annotate_at_pt": null,
+        "annotation": null
+      }
+    },
+    {
+      "document_id": "INV-2026-0914",
+      "document_type": "invoice",
+      "source_file": "INV-2026-0914.pdf",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "invoice_number": {
+          "value": "INV-2026-0914",
+          "where": "page 1, header block, right"
+        },
+        "client_name": {
+          "value": "Ashcombe Transit Corporation",
+          "where": "page 1, bill-to block, upper left"
+        },
+        "engagement_ref": {
+          "value": "SOW-2026-024",
+          "where": "page 1, header block, right"
+        },
+        "purchase_order": {
+          "value": "PO-20134",
+          "where": "page 1, header block, right"
+        },
+        "billing_period": {
+          "value": "2026-05",
+          "where": "page 1, header block, right"
+        },
+        "issue_date": {
+          "value": "2026-05-08",
+          "where": "page 1, header block, right",
+          "expected_confidence": "low",
+          "note": "written day-first as DD/MM/YYYY with a day of 12 or less, so it is resolvable only from the billing period stated above it"
+        },
+        "due_date": {
+          "value": "2026-06-07",
+          "where": "page 1, header block, right",
+          "expected_confidence": "low",
+          "note": "day-first, the same ambiguity as the issue date"
+        },
+        "subtotal": {
+          "value": "31329.12",
+          "where": "page 1, totals block, bottom right"
+        },
+        "retainer_credit": {
+          "value": "-1768.12",
+          "where": "page 1, totals block, bottom right"
+        },
+        "net_amount": {
+          "value": "29561.00",
+          "where": "page 1, totals block, bottom right"
+        },
+        "tax_amount": {
+          "value": "5912.20",
+          "where": "page 1, totals block, bottom right"
+        },
+        "total_due": {
+          "value": "35473.20",
+          "where": "page 1, totals block, bottom right"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, below the totals block"
+        }
+      },
+      "mess_cases": [
+        9
+      ]
+    },
+    {
+      "document_id": "INV-2026-0919",
+      "document_type": "invoice",
+      "source_file": "INV-2026-0919.pdf",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "invoice_number": {
+          "value": "INV-2026-0919",
+          "where": "page 1, header block, right"
+        },
+        "client_name": {
+          "value": "Ashcombe Transit Corporation",
+          "where": "page 1, bill-to block, upper left"
+        },
+        "engagement_ref": {
+          "value": "SOW-2026-024",
+          "where": "page 1, header block, right"
+        },
+        "purchase_order": {
+          "value": "PO-79908",
+          "where": "page 1, header block, right"
+        },
+        "billing_period": {
+          "value": "2026-07",
+          "where": "page 1, header block, right"
+        },
+        "issue_date": {
+          "value": "2026-07-22",
+          "where": "page 1, header block, right"
+        },
+        "due_date": {
+          "value": "2026-08-21",
+          "where": "page 1, header block, right"
+        },
+        "subtotal": {
+          "value": "63850.91",
+          "where": "page 1, totals block, bottom right"
+        },
+        "retainer_credit": {
+          "value": "-4728.91",
+          "where": "page 1, totals block, bottom right"
+        },
+        "net_amount": {
+          "value": "59122.00",
+          "where": "page 1, totals block, bottom right"
+        },
+        "tax_amount": {
+          "value": "11824.40",
+          "where": "page 1, totals block, bottom right"
+        },
+        "total_due": {
+          "value": "70946.40",
+          "where": "page 1, totals block, bottom right"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, below the totals block"
+        }
+      }
+    },
+    {
+      "document_id": "INV-2026-0974",
+      "document_type": "invoice",
+      "source_file": "scan_20260814_122420.pdf",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "invoice_number": {
+          "value": "INV-2026-0974",
+          "where": "page 1, header block, right"
+        },
+        "client_name": {
+          "value": "Braemar Utilities Collective",
+          "where": "page 1, bill-to block, upper left"
+        },
+        "engagement_ref": {
+          "value": "SOW-2025-026",
+          "where": "page 1, header block, right"
+        },
+        "purchase_order": {
+          "value": "PO-69358",
+          "where": "page 1, header block, right"
+        },
+        "billing_period": {
+          "value": "2026-05",
+          "where": "page 1, header block, right"
+        },
+        "issue_date": {
+          "value": "2026-06-09",
+          "where": "page 1, header block, right"
+        },
+        "due_date": {
+          "value": "2026-07-09",
+          "where": "page 1, header block, right"
+        },
+        "subtotal": {
+          "value": "55981.13",
+          "where": "page 1, totals block, bottom right"
+        },
+        "retainer_credit": {
+          "value": "-2152.21",
+          "where": "page 1, totals block, bottom right"
+        },
+        "net_amount": {
+          "value": "53828.92",
+          "where": "page 1, totals block, bottom right"
+        },
+        "tax_amount": {
+          "value": "10765.78",
+          "where": "page 1, totals block, bottom right"
+        },
+        "total_due": {
+          "value": "64594.70",
+          "where": "page 1, totals block, bottom right"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, below the totals block"
+        }
+      },
+      "mess_cases": [
+        1
+      ],
+      "scanned": true,
+      "degradation": {
+        "case": 1,
+        "crop_below_pt": null,
+        "annotate_at_pt": null,
+        "annotation": null
+      }
+    },
+    {
+      "document_id": "INV-2026-0979",
+      "document_type": "invoice",
+      "source_file": "scan_20260814_123130.pdf",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "invoice_number": {
+          "value": "INV-2026-0979",
+          "where": "page 1, header block, right"
+        },
+        "client_name": {
+          "value": "Braemar Utilities Collective",
+          "where": "page 1, bill-to block, upper left"
+        },
+        "engagement_ref": {
+          "value": "SOW-2025-026",
+          "where": "page 1, header block, right"
+        },
+        "purchase_order": {
+          "value": "PO-73878",
+          "where": "page 1, header block, right"
+        },
+        "billing_period": {
+          "value": "2026-06",
+          "where": "page 1, header block, right"
+        },
+        "issue_date": {
+          "value": "2026-07-03",
+          "where": "page 1, header block, right"
+        },
+        "due_date": {
+          "value": "2026-08-02",
+          "where": "page 1, header block, right"
+        },
+        "subtotal": {
+          "value": "66557.04",
+          "where": "page 1, totals block, bottom right"
+        },
+        "retainer_credit": {
+          "value": "-13751.87",
+          "where": "page 1, totals block, bottom right"
+        },
+        "net_amount": {
+          "value": "52805.17",
+          "where": "page 1, totals block, bottom right"
+        },
+        "tax_amount": {
+          "value": "10561.03",
+          "where": "page 1, totals block, bottom right"
+        },
+        "total_due": {
+          "value": "63366.20",
+          "where": "page 1, totals block, bottom right"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, below the totals block"
+        }
+      },
+      "mess_cases": [
+        1
+      ],
+      "scanned": true,
+      "degradation": {
+        "case": 1,
+        "crop_below_pt": null,
+        "annotate_at_pt": null,
+        "annotation": null
+      }
+    },
+    {
+      "document_id": "INV-2026-0984",
+      "document_type": "invoice",
+      "source_file": "INV-2026-0984.pdf",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "invoice_number": {
+          "value": "INV-2026-0984",
+          "where": "page 1, header block, right"
+        },
+        "client_name": {
+          "value": "Braemar Utilities Collective",
+          "where": "page 1, bill-to block, upper left"
+        },
+        "engagement_ref": {
+          "value": "SOW-2025-026",
+          "where": "page 1, header block, right"
+        },
+        "purchase_order": {
+          "value": "PO-72729",
+          "where": "page 1, header block, right"
+        },
+        "billing_period": {
+          "value": "2026-07",
+          "where": "page 1, header block, right"
+        },
+        "issue_date": {
+          "value": "2026-08-03",
+          "where": "page 1, header block, right"
+        },
+        "due_date": {
+          "value": "2026-09-02",
+          "where": "page 1, header block, right"
+        },
+        "subtotal": {
+          "value": "92079.39",
+          "where": "page 1, totals block, bottom right"
+        },
+        "retainer_credit": {
+          "value": "-15982.22",
+          "where": "page 1, totals block, bottom right"
+        },
+        "net_amount": {
+          "value": "76097.17",
+          "where": "page 1, totals block, bottom right"
+        },
+        "tax_amount": {
+          "value": "15219.43",
+          "where": "page 1, totals block, bottom right"
+        },
+        "total_due": {
+          "value": "91316.60",
+          "where": "page 1, totals block, bottom right"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, below the totals block"
+        }
+      }
+    },
+    {
+      "document_id": "INV-2026-0994",
+      "document_type": "invoice",
+      "source_file": "INV-2026-0994.pdf",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "invoice_number": {
+          "value": "INV-2026-0994",
+          "where": "page 1, header block, right"
+        },
+        "client_name": {
+          "value": "Yarrowfield Maritime Holdings",
+          "where": "page 1, bill-to block, upper left"
+        },
+        "engagement_ref": {
+          "value": "SOW-2026-027",
+          "where": "page 1, header block, right"
+        },
+        "purchase_order": {
+          "value": "PO-62483",
+          "where": "page 1, header block, right"
+        },
+        "billing_period": {
+          "value": "2026-06",
+          "where": "page 1, header block, right"
+        },
+        "issue_date": {
+          "value": "2026-06-19",
+          "where": "page 1, header block, right"
+        },
+        "due_date": {
+          "value": "2026-07-19",
+          "where": "page 1, header block, right"
+        },
+        "subtotal": {
+          "value": "21512.10",
+          "where": "page 1, totals block, bottom right",
+          "note": "rendered in 1.234,56 format and normalised"
+        },
+        "retainer_credit": {
+          "value": "-2442.48",
+          "where": "page 1, totals block, bottom right",
+          "note": "rendered in 1.234,56 format and normalised"
+        },
+        "net_amount": {
+          "value": "19069.62",
+          "where": "page 1, totals block, bottom right",
+          "note": "rendered in 1.234,56 format and normalised"
+        },
+        "tax_amount": {
+          "value": "3813.92",
+          "where": "page 1, totals block, bottom right",
+          "note": "rendered in 1.234,56 format and normalised"
+        },
+        "total_due": {
+          "value": "22883.54",
+          "where": "page 1, totals block, bottom right",
+          "note": "rendered in 1.234,56 format and normalised"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, below the totals block"
+        }
+      },
+      "mess_cases": [
+        6
+      ]
+    },
+    {
+      "document_id": "INV-2026-0999",
+      "document_type": "invoice",
+      "source_file": "INV-2026-0999.pdf",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "invoice_number": {
+          "value": "INV-2026-0999",
+          "where": "page 1, header block, right"
+        },
+        "client_name": {
+          "value": "Yarrowfield Maritime Holdings",
+          "where": "page 1, bill-to block, upper left"
+        },
+        "engagement_ref": {
+          "value": "SOW-2026-027",
+          "where": "page 1, header block, right"
+        },
+        "purchase_order": {
+          "value": "PO-88480",
+          "where": "page 1, header block, right"
+        },
+        "billing_period": {
+          "value": "2026-08",
+          "where": "page 1, header block, right"
+        },
+        "issue_date": {
+          "value": "2026-08-11",
+          "where": "page 1, header block, right"
+        },
+        "due_date": {
+          "value": "2026-09-10",
+          "where": "page 1, header block, right"
+        },
+        "subtotal": {
+          "value": "29782.94",
+          "where": "page 1, totals block, bottom right",
+          "note": "rendered in 1.234,56 format and normalised"
+        },
+        "retainer_credit": {
+          "value": "-5945.92",
+          "where": "page 1, totals block, bottom right",
+          "note": "rendered in 1.234,56 format and normalised"
+        },
+        "net_amount": {
+          "value": "23837.02",
+          "where": "page 1, totals block, bottom right",
+          "note": "rendered in 1.234,56 format and normalised"
+        },
+        "tax_amount": {
+          "value": "4767.40",
+          "where": "page 1, totals block, bottom right",
+          "note": "rendered in 1.234,56 format and normalised"
+        },
+        "total_due": {
+          "value": "28604.42",
+          "where": "page 1, totals block, bottom right",
+          "note": "rendered in 1.234,56 format and normalised"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, below the totals block"
+        }
+      },
+      "mess_cases": [
+        6
+      ]
+    },
+    {
+      "document_id": "INV-2026-1054",
+      "document_type": "invoice",
+      "source_file": "scan_20260814_124003.pdf",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "invoice_number": {
+          "value": "INV-2026-1054",
+          "where": "page 1, header block, right"
+        },
+        "client_name": {
+          "value": "Eastgate Financial Collective",
+          "where": "page 1, bill-to block, upper left"
+        },
+        "engagement_ref": {
+          "value": "SOW-2025-029",
+          "where": "page 1, header block, right"
+        },
+        "purchase_order": {
+          "value": "PO-25381",
+          "where": "page 1, header block, right"
+        },
+        "billing_period": {
+          "value": "2026-05",
+          "where": "page 1, header block, right"
+        },
+        "issue_date": {
+          "value": "2026-06-03",
+          "where": "page 1, header block, right"
+        },
+        "due_date": {
+          "value": "2026-07-03",
+          "where": "page 1, header block, right"
+        },
+        "subtotal": {
+          "value": "43240.44",
+          "where": "page 1, totals block, bottom right"
+        },
+        "retainer_credit": {
+          "value": "-5653.44",
+          "where": "page 1, totals block, bottom right"
+        },
+        "net_amount": {
+          "value": "37587.00",
+          "where": "page 1, totals block, bottom right"
+        },
+        "tax_amount": {
+          "value": "7517.40",
+          "where": "page 1, totals block, bottom right"
+        },
+        "total_due": {
+          "value": "45104.40",
+          "where": "page 1, totals block, bottom right"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, below the totals block"
+        }
+      },
+      "mess_cases": [
+        1
+      ],
+      "scanned": true,
+      "degradation": {
+        "case": 1,
+        "crop_below_pt": null,
+        "annotate_at_pt": null,
+        "annotation": null
+      }
+    },
+    {
+      "document_id": "INV-2026-1059",
+      "document_type": "invoice",
+      "source_file": "INV-2026-1059.pdf",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "invoice_number": {
+          "value": "INV-2026-1059",
+          "where": "page 1, header block, right"
+        },
+        "client_name": {
+          "value": "Eastgate Financial Collective",
+          "where": "page 1, bill-to block, upper left"
+        },
+        "engagement_ref": {
+          "value": "SOW-2025-029",
+          "where": "page 1, header block, right"
+        },
+        "purchase_order": {
+          "value": "PO-27552",
+          "where": "page 1, header block, right"
+        },
+        "billing_period": {
+          "value": "2026-06",
+          "where": "page 1, header block, right"
+        },
+        "issue_date": {
+          "value": "2026-07-04",
+          "where": "page 1, header block, right"
+        },
+        "due_date": {
+          "value": "2026-08-03",
+          "where": "page 1, header block, right"
+        },
+        "subtotal": {
+          "value": "55112.61",
+          "where": "page 1, totals block, bottom right"
+        },
+        "retainer_credit": {
+          "value": "-7595.28",
+          "where": "page 1, totals block, bottom right"
+        },
+        "net_amount": {
+          "value": "47517.33",
+          "where": "page 1, totals block, bottom right"
+        },
+        "tax_amount": {
+          "value": "9503.47",
+          "where": "page 1, totals block, bottom right"
+        },
+        "total_due": {
+          "value": "57020.80",
+          "where": "page 1, totals block, bottom right"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, below the totals block"
+        }
+      }
+    },
+    {
+      "document_id": "INV-2026-1064",
+      "document_type": "invoice",
+      "source_file": "INV-2026-1064.pdf",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "invoice_number": {
+          "value": "INV-2026-1064",
+          "where": "page 1, header block, right"
+        },
+        "client_name": {
+          "value": "Eastgate Financial Collective",
+          "where": "page 1, bill-to block, upper left"
+        },
+        "engagement_ref": {
+          "value": "SOW-2025-029",
+          "where": "page 1, header block, right"
+        },
+        "purchase_order": {
+          "value": "PO-97594",
+          "where": "page 1, header block, right"
+        },
+        "billing_period": {
+          "value": "2026-07",
+          "where": "page 1, header block, right"
+        },
+        "issue_date": {
+          "value": "2026-08-05",
+          "where": "page 1, header block, right"
+        },
+        "due_date": {
+          "value": "2026-09-04",
+          "where": "page 1, header block, right"
+        },
+        "subtotal": {
+          "value": "55524.57",
+          "where": "page 1, totals block, bottom right"
+        },
+        "retainer_credit": {
+          "value": "-4581.74",
+          "where": "page 1, totals block, bottom right"
+        },
+        "net_amount": {
+          "value": "50942.83",
+          "where": "page 1, totals block, bottom right"
+        },
+        "tax_amount": {
+          "value": "10188.57",
+          "where": "page 1, totals block, bottom right"
+        },
+        "total_due": {
+          "value": "61131.40",
+          "where": "page 1, totals block, bottom right"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, below the totals block"
+        }
+      }
+    },
+    {
+      "document_id": "INV-2026-1074",
+      "document_type": "invoice",
+      "source_file": "scan_20260814_124818.pdf",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "invoice_number": {
+          "value": "INV-2026-1074",
+          "where": "page 1, header block, right"
+        },
+        "client_name": {
+          "value": "Havelock Media Collective",
+          "where": "page 1, bill-to block, upper left"
+        },
+        "engagement_ref": {
+          "value": "SOW-2025-030",
+          "where": "page 1, header block, right"
+        },
+        "purchase_order": {
+          "value": "PO-30201",
+          "where": "page 1, header block, right"
+        },
+        "billing_period": {
+          "value": "2026-06",
+          "where": "page 1, header block, right"
+        },
+        "issue_date": {
+          "value": "2026-06-29",
+          "where": "page 1, header block, right"
+        },
+        "due_date": {
+          "value": "2026-07-29",
+          "where": "page 1, header block, right"
+        },
+        "subtotal": {
+          "value": "75654.17",
+          "where": "page 1, totals block, bottom right"
+        },
+        "retainer_credit": {
+          "value": "-13638.17",
+          "where": "page 1, totals block, bottom right"
+        },
+        "net_amount": {
+          "value": "62016.00",
+          "where": "page 1, totals block, bottom right"
+        },
+        "tax_amount": {
+          "value": "12403.20",
+          "where": "page 1, totals block, bottom right"
+        },
+        "total_due": {
+          "value": "74419.20",
+          "where": "page 1, totals block, bottom right"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, below the totals block"
+        }
+      },
+      "mess_cases": [
+        1
+      ],
+      "scanned": true,
+      "degradation": {
+        "case": 1,
+        "crop_below_pt": null,
+        "annotate_at_pt": null,
+        "annotation": null
+      }
+    },
+    {
+      "document_id": null,
+      "document_type": "out_of_scope",
+      "source_file": "FW_ Your Meridian Print account.eml",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {},
+      "mess_cases": [
+        10
+      ]
+    },
+    {
+      "document_id": null,
+      "document_type": "out_of_scope",
+      "source_file": "IMG_4101.pdf",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {},
+      "mess_cases": [
+        10
+      ]
+    },
+    {
+      "document_id": null,
+      "document_type": "out_of_scope",
+      "source_file": "expenses August (signed).pdf",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {},
+      "mess_cases": [
+        10
+      ]
+    },
+    {
+      "document_id": null,
+      "document_type": "out_of_scope",
+      "source_file": "scan_20260814_126477.pdf",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {},
+      "mess_cases": [
+        1,
+        10
+      ],
+      "scanned": true,
+      "degradation": {
+        "case": 1,
+        "crop_below_pt": null,
+        "annotate_at_pt": null,
+        "annotation": null
+      }
+    },
+    {
+      "document_id": "REM-2026-1190",
+      "document_type": "remittance",
+      "source_file": "REM-2026-1190.pdf",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "remittance_ref": {
+          "value": "REM-2026-1190",
+          "where": "page 1, header block, right"
+        },
+        "client_name": {
+          "value": "Ashcombe Transit Corporation",
+          "where": "page 1, payment-from block, upper left"
+        },
+        "payment_date": {
+          "value": "2026-08-09",
+          "where": "page 1, header block, right"
+        },
+        "amount_paid": {
+          "value": "174556.60",
+          "where": "page 1, total paid, bottom right"
+        },
+        "invoices_settled": {
+          "value": [
+            "INV-2026-0914",
+            "INV-2026-0854",
+            "INV-2026-0319"
+          ],
+          "where": "page 1, invoice table, left column"
+        }
+      }
+    },
+    {
+      "document_id": "REM-2026-2405",
+      "document_type": "remittance",
+      "source_file": "REM-2026-2405.pdf",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "remittance_ref": {
+          "value": "REM-2026-2405",
+          "where": "page 1, header block, right"
+        },
+        "client_name": {
+          "value": "Eastgate Financial Collective",
+          "where": "page 1, payment-from block, upper left"
+        },
+        "payment_date": {
+          "value": "2026-08-14",
+          "where": "page 1, header block, right"
+        },
+        "amount_paid": {
+          "value": "83802.50",
+          "where": "page 1, total paid, bottom right"
+        },
+        "invoices_settled": {
+          "value": [
+            "INV-2026-1054",
+            "INV-2026-0889",
+            "INV-2026-0894"
+          ],
+          "where": "page 1, invoice table, left column"
+        }
+      }
+    },
+    {
+      "document_id": "REM-2026-2942",
+      "document_type": "remittance",
+      "source_file": "REM-2026-2942.pdf",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "remittance_ref": {
+          "value": "REM-2026-2942",
+          "where": "page 1, header block, right"
+        },
+        "client_name": {
+          "value": "Lowmarsh Transit Partners",
+          "where": "page 1, payment-from block, upper left"
+        },
+        "payment_date": {
+          "value": "2026-08-08",
+          "where": "page 1, header block, right"
+        },
+        "amount_paid": {
+          "value": "414364.25",
+          "where": "page 1, total paid, bottom right"
+        },
+        "invoices_settled": {
+          "value": [
+            "INV-2026-0839"
+          ],
+          "where": "page 1, invoice table, left column"
+        }
+      }
+    },
+    {
+      "document_id": "REM-2026-5089",
+      "document_type": "remittance",
+      "source_file": "REM-2026-5089.pdf",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "remittance_ref": {
+          "value": "REM-2026-5089",
+          "where": "page 1, header block, right"
+        },
+        "client_name": {
+          "value": "Oakhaven Logistics Trust",
+          "where": "page 1, payment-from block, upper left"
+        },
+        "payment_date": {
+          "value": "2026-08-21",
+          "where": "page 1, header block, right"
+        },
+        "amount_paid": {
+          "value": "321469.06",
+          "where": "page 1, total paid, bottom right"
+        },
+        "invoices_settled": {
+          "value": [
+            "INV-2026-0614",
+            "INV-2026-0619",
+            "INV-2026-0499"
+          ],
+          "where": "page 1, invoice table, left column"
+        }
+      }
+    },
+    {
+      "document_id": "REM-2026-6074",
+      "document_type": "remittance",
+      "source_file": "REM-2026-6074.pdf",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "remittance_ref": {
+          "value": "REM-2026-6074",
+          "where": "page 1, header block, right"
+        },
+        "client_name": {
+          "value": "Havelock Media Collective",
+          "where": "page 1, payment-from block, upper left"
+        },
+        "payment_date": {
+          "value": "2026-07-27",
+          "where": "page 1, header block, right"
+        },
+        "amount_paid": {
+          "value": "124476.40",
+          "where": "page 1, total paid, bottom right"
+        },
+        "invoices_settled": {
+          "value": [
+            "INV-2026-0774",
+            "INV-2026-0659",
+            "INV-2026-1074"
+          ],
+          "where": "page 1, invoice table, left column"
+        }
+      }
+    },
+    {
+      "document_id": "REM-2026-6758",
+      "document_type": "remittance",
+      "source_file": "scan_20260814_125651.pdf",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "remittance_ref": {
+          "value": "REM-2026-6758",
+          "where": "page 1, header block, right"
+        },
+        "client_name": {
+          "value": "Yarrowfield Maritime Holdings",
+          "where": "page 1, payment-from block, upper left"
+        },
+        "payment_date": {
+          "value": "2026-08-30",
+          "where": "page 1, header block, right"
+        },
+        "amount_paid": {
+          "value": "51487.96",
+          "where": "page 1, total paid, bottom right"
+        },
+        "invoices_settled": {
+          "value": [
+            "INV-2026-0994",
+            "INV-2026-0999"
+          ],
+          "where": "page 1, invoice table, left column"
+        }
+      },
+      "mess_cases": [
+        1
+      ],
+      "scanned": true,
+      "degradation": {
+        "case": 1,
+        "crop_below_pt": null,
+        "annotate_at_pt": null,
+        "annotation": null
+      }
+    },
+    {
+      "document_id": "REM-2026-7511",
+      "document_type": "remittance",
+      "source_file": "INV-2026-0614.pdf",
+      "pages": [
+        2,
+        2
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "remittance_ref": {
+          "value": "REM-2026-7511",
+          "where": "page 1, header block, right"
+        },
+        "client_name": {
+          "value": "Braemar Utilities Collective",
+          "where": "page 1, payment-from block, upper left"
+        },
+        "payment_date": {
+          "value": "2026-08-20",
+          "where": "page 1, header block, right"
+        },
+        "amount_paid": {
+          "value": "199630.30",
+          "where": "page 1, total paid, bottom right"
+        },
+        "invoices_settled": {
+          "value": [
+            "INV-2026-0979",
+            "INV-2026-0529",
+            "INV-2026-0984"
+          ],
+          "where": "page 1, invoice table, left column"
+        }
+      }
+    },
+    {
+      "document_id": "REM-2026-8092",
+      "document_type": "remittance",
+      "source_file": "scan_20260814_126101.pdf",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "remittance_ref": {
+          "value": "REM-2026-8092",
+          "where": "page 1, header block, right"
+        },
+        "client_name": {
+          "value": "Kesterly Health Holdings",
+          "where": "page 1, payment-from block, upper left"
+        },
+        "payment_date": {
+          "value": "2026-08-11",
+          "where": "page 1, header block, right"
+        },
+        "amount_paid": {
+          "value": "44761.80",
+          "where": "page 1, total paid, bottom right"
+        },
+        "invoices_settled": {
+          "value": [
+            "INV-2026-0404"
+          ],
+          "where": "page 1, invoice table, left column"
+        }
+      },
+      "mess_cases": [
+        1
+      ],
+      "scanned": true,
+      "degradation": {
+        "case": 1,
+        "crop_below_pt": null,
+        "annotate_at_pt": null,
+        "annotation": null
+      }
+    },
+    {
+      "document_id": "SOW-2025-005",
+      "document_type": "sow",
+      "source_file": "Kesterly Health Holdings - SOW - SOW-2025-005 FINAL v3 (signed).docx",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "sow_ref": {
+          "value": "SOW-2025-005",
+          "where": "page 1, summary table"
+        },
+        "client_name": {
+          "value": "Kesterly Health Holdings",
+          "where": "page 1, summary table"
+        },
+        "engagement_name": {
+          "value": "Supply Chain Integration",
+          "where": "page 1, summary table"
+        },
+        "fee_type": {
+          "value": "Time and materials",
+          "where": "page 1, summary table"
+        },
+        "ceiling_hours": {
+          "value": "5620.00",
+          "where": "page 1, summary table"
+        },
+        "ceiling_amount": {
+          "value": "1556740.00",
+          "where": "page 1, summary table"
+        },
+        "start_date": {
+          "value": "2025-10-20",
+          "where": "page 1, summary table"
+        },
+        "end_date": {
+          "value": "2027-02-23",
+          "where": "page 1, summary table"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, summary table"
+        }
+      }
+    },
+    {
+      "document_id": "SOW-2025-008",
+      "document_type": "sow",
+      "source_file": "Oakhaven Logistics Trust - SOW - SOW-2025-008 FINAL v3 (signed).docx",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "sow_ref": {
+          "value": "SOW-2025-008",
+          "where": "page 1, summary table"
+        },
+        "client_name": {
+          "value": "Oakhaven Logistics Trust",
+          "where": "page 1, summary table"
+        },
+        "engagement_name": {
+          "value": "Inventory Programme",
+          "where": "page 1, summary table"
+        },
+        "fee_type": {
+          "value": "Fixed fee",
+          "where": "page 1, summary table"
+        },
+        "ceiling_hours": {
+          "value": "3440.00",
+          "where": "page 1, summary table"
+        },
+        "ceiling_amount": {
+          "value": "968704.00",
+          "where": "page 1, summary table"
+        },
+        "start_date": {
+          "value": "2025-09-08",
+          "where": "page 1, summary table"
+        },
+        "end_date": {
+          "value": "2026-12-18",
+          "where": "page 1, summary table"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, summary table"
+        }
+      }
+    },
+    {
+      "document_id": "SOW-2025-010",
+      "document_type": "sow",
+      "source_file": "Eastgate Financial Collective - SOW - SOW-2025-010 FINAL v3 (signed).docx",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "sow_ref": {
+          "value": "SOW-2025-010",
+          "where": "page 1, summary table"
+        },
+        "client_name": {
+          "value": "Eastgate Financial Collective",
+          "where": "page 1, summary table"
+        },
+        "engagement_name": {
+          "value": "Contact Centre Integration",
+          "where": "page 1, summary table"
+        },
+        "fee_type": {
+          "value": "Fixed fee",
+          "where": "page 1, summary table"
+        },
+        "ceiling_hours": {
+          "value": "1420.00",
+          "where": "page 1, summary table"
+        },
+        "ceiling_amount": {
+          "value": "407596.80",
+          "where": "page 1, summary table"
+        },
+        "start_date": {
+          "value": "2025-10-08",
+          "where": "page 1, summary table"
+        },
+        "end_date": {
+          "value": "2027-04-07",
+          "where": "page 1, summary table"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, summary table"
+        }
+      }
+    },
+    {
+      "document_id": "SOW-2025-012",
+      "document_type": "sow",
+      "source_file": "Oakhaven Logistics Trust - SOW - SOW-2025-012 FINAL v3 (signed).docx",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "sow_ref": {
+          "value": "SOW-2025-012",
+          "where": "page 1, summary table"
+        },
+        "client_name": {
+          "value": "Oakhaven Logistics Trust",
+          "where": "page 1, summary table"
+        },
+        "engagement_name": {
+          "value": "Supply Chain Modernisation",
+          "where": "page 1, summary table"
+        },
+        "fee_type": {
+          "value": "Time and materials",
+          "where": "page 1, summary table"
+        },
+        "ceiling_hours": {
+          "value": "1380.00",
+          "where": "page 1, summary table"
+        },
+        "ceiling_amount": {
+          "value": "415380.00",
+          "where": "page 1, summary table"
+        },
+        "start_date": {
+          "value": "2025-12-09",
+          "where": "page 1, summary table"
+        },
+        "end_date": {
+          "value": "2026-10-02",
+          "where": "page 1, summary table"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, summary table"
+        }
+      }
+    },
+    {
+      "document_id": "SOW-2025-013",
+      "document_type": "sow",
+      "source_file": "Havelock Media Collective - SOW - SOW-2025-013 FINAL v3 (signed).docx",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "sow_ref": {
+          "value": "SOW-2025-013",
+          "where": "page 1, summary table"
+        },
+        "client_name": {
+          "value": "Havelock Media Collective",
+          "where": "page 1, summary table"
+        },
+        "engagement_name": {
+          "value": "Regulatory Reporting Implementation",
+          "where": "page 1, summary table"
+        },
+        "fee_type": {
+          "value": "Time and materials",
+          "where": "page 1, summary table"
+        },
+        "ceiling_hours": {
+          "value": "680.00",
+          "where": "page 1, summary table"
+        },
+        "ceiling_amount": {
+          "value": "172720.00",
+          "where": "page 1, summary table"
+        },
+        "start_date": {
+          "value": "2025-11-15",
+          "where": "page 1, summary table"
+        },
+        "end_date": {
+          "value": "2026-10-01",
+          "where": "page 1, summary table"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, summary table"
+        }
+      }
+    },
+    {
+      "document_id": "SOW-2025-017",
+      "document_type": "sow",
+      "source_file": "Havelock Media Collective - SOW - SOW-2025-017 FINAL v3 (signed).docx",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "sow_ref": {
+          "value": "SOW-2025-017",
+          "where": "page 1, summary table"
+        },
+        "client_name": {
+          "value": "Havelock Media Collective",
+          "where": "page 1, summary table"
+        },
+        "engagement_name": {
+          "value": "Customer Data Modernisation",
+          "where": "page 1, summary table"
+        },
+        "fee_type": {
+          "value": "Time and materials",
+          "where": "page 1, summary table"
+        },
+        "ceiling_hours": {
+          "value": "3480.00",
+          "where": "page 1, summary table"
+        },
+        "ceiling_amount": {
+          "value": "998760.00",
+          "where": "page 1, summary table"
+        },
+        "start_date": {
+          "value": "2025-11-13",
+          "where": "page 1, summary table"
+        },
+        "end_date": {
+          "value": "2027-03-17",
+          "where": "page 1, summary table"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, summary table"
+        }
+      }
+    },
+    {
+      "document_id": "SOW-2025-019",
+      "document_type": "sow",
+      "source_file": "Braemar Utilities Collective - SOW - SOW-2025-019 FINAL v3 (signed).docx",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "sow_ref": {
+          "value": "SOW-2025-019",
+          "where": "page 1, summary table"
+        },
+        "client_name": {
+          "value": "Braemar Utilities Collective",
+          "where": "page 1, summary table"
+        },
+        "engagement_name": {
+          "value": "Regulatory Reporting Optimisation",
+          "where": "page 1, summary table"
+        },
+        "fee_type": {
+          "value": "Fixed fee",
+          "where": "page 1, summary table"
+        },
+        "ceiling_hours": {
+          "value": "2960.00",
+          "where": "page 1, summary table"
+        },
+        "ceiling_amount": {
+          "value": "795796.00",
+          "where": "page 1, summary table"
+        },
+        "start_date": {
+          "value": "2025-09-22",
+          "where": "page 1, summary table"
+        },
+        "end_date": {
+          "value": "2027-05-19",
+          "where": "page 1, summary table"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, summary table"
+        }
+      }
+    },
+    {
+      "document_id": "SOW-2025-020",
+      "document_type": "sow",
+      "source_file": "Lowmarsh Transit Partners - SOW - SOW-2025-020 FINAL v3 (signed).docx",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "sow_ref": {
+          "value": "SOW-2025-020",
+          "where": "page 1, summary table"
+        },
+        "client_name": {
+          "value": "Lowmarsh Transit Partners",
+          "where": "page 1, summary table"
+        },
+        "engagement_name": {
+          "value": "Workforce Planning Programme",
+          "where": "page 1, summary table"
+        },
+        "fee_type": {
+          "value": "Fixed fee",
+          "where": "page 1, summary table"
+        },
+        "ceiling_hours": {
+          "value": "4620.00",
+          "where": "page 1, summary table"
+        },
+        "ceiling_amount": {
+          "value": "1346683.80",
+          "where": "page 1, summary table"
+        },
+        "start_date": {
+          "value": "2025-10-16",
+          "where": "page 1, summary table"
+        },
+        "end_date": {
+          "value": "2027-03-28",
+          "where": "page 1, summary table"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, summary table"
+        }
+      }
+    },
+    {
+      "document_id": "SOW-2025-022",
+      "document_type": "sow",
+      "source_file": "Eastgate Financial Collective - SOW - SOW-2025-022 FINAL v3 (signed).docx",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "sow_ref": {
+          "value": "SOW-2025-022",
+          "where": "page 1, summary table"
+        },
+        "client_name": {
+          "value": "Eastgate Financial Collective",
+          "where": "page 1, summary table"
+        },
+        "engagement_name": {
+          "value": "Revenue Assurance Rollout",
+          "where": "page 1, summary table"
+        },
+        "fee_type": {
+          "value": "Time and materials",
+          "where": "page 1, summary table"
+        },
+        "ceiling_hours": {
+          "value": "1000.00",
+          "where": "page 1, summary table"
+        },
+        "ceiling_amount": {
+          "value": "282000.00",
+          "where": "page 1, summary table"
+        },
+        "start_date": {
+          "value": "2025-12-26",
+          "where": "page 1, summary table"
+        },
+        "end_date": {
+          "value": "2027-05-15",
+          "where": "page 1, summary table"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, summary table"
+        }
+      }
+    },
+    {
+      "document_id": "SOW-2025-026",
+      "document_type": "sow",
+      "source_file": "Braemar Utilities Collective - SOW - SOW-2025-026 FINAL v3 (signed).docx",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "sow_ref": {
+          "value": "SOW-2025-026",
+          "where": "page 1, summary table"
+        },
+        "client_name": {
+          "value": "Braemar Utilities Collective",
+          "where": "page 1, summary table"
+        },
+        "engagement_name": {
+          "value": "Fleet Telemetry Modernisation",
+          "where": "page 1, summary table"
+        },
+        "fee_type": {
+          "value": "Time and materials",
+          "where": "page 1, summary table"
+        },
+        "ceiling_hours": {
+          "value": "6920.00",
+          "where": "page 1, summary table"
+        },
+        "ceiling_amount": {
+          "value": "1674640.00",
+          "where": "page 1, summary table"
+        },
+        "start_date": {
+          "value": "2025-12-30",
+          "where": "page 1, summary table"
+        },
+        "end_date": {
+          "value": "2027-02-26",
+          "where": "page 1, summary table"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, summary table"
+        }
+      }
+    },
+    {
+      "document_id": "SOW-2025-029",
+      "document_type": "sow",
+      "source_file": "Eastgate Financial Collective - SOW - SOW-2025-029 FINAL v3 (signed).docx",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "sow_ref": {
+          "value": "SOW-2025-029",
+          "where": "page 1, summary table"
+        },
+        "client_name": {
+          "value": "Eastgate Financial Collective",
+          "where": "page 1, summary table"
+        },
+        "engagement_name": {
+          "value": "Grid Analytics Optimisation",
+          "where": "page 1, summary table"
+        },
+        "fee_type": {
+          "value": "Time and materials",
+          "where": "page 1, summary table"
+        },
+        "ceiling_hours": {
+          "value": "3720.00",
+          "where": "page 1, summary table"
+        },
+        "ceiling_amount": {
+          "value": "1104840.00",
+          "where": "page 1, summary table"
+        },
+        "start_date": {
+          "value": "2025-12-29",
+          "where": "page 1, summary table"
+        },
+        "end_date": {
+          "value": "2027-05-03",
+          "where": "page 1, summary table"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, summary table"
+        }
+      }
+    },
+    {
+      "document_id": "SOW-2025-030",
+      "document_type": "sow",
+      "source_file": "Havelock Media Collective - SOW - SOW-2025-030 FINAL v3 (signed).docx",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "sow_ref": {
+          "value": "SOW-2025-030",
+          "where": "page 1, summary table"
+        },
+        "client_name": {
+          "value": "Havelock Media Collective",
+          "where": "page 1, summary table"
+        },
+        "engagement_name": {
+          "value": "Revenue Assurance Optimisation",
+          "where": "page 1, summary table"
+        },
+        "fee_type": {
+          "value": "Fixed fee",
+          "where": "page 1, summary table"
+        },
+        "ceiling_hours": {
+          "value": "1360.00",
+          "where": "page 1, summary table"
+        },
+        "ceiling_amount": {
+          "value": "372096.00",
+          "where": "page 1, summary table"
+        },
+        "start_date": {
+          "value": "2025-12-10",
+          "where": "page 1, summary table"
+        },
+        "end_date": {
+          "value": "2027-01-08",
+          "where": "page 1, summary table"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, summary table"
+        }
+      }
+    },
+    {
+      "document_id": "SOW-2026-001",
+      "document_type": "sow",
+      "source_file": "Thornbury Energy Group - SOW - SOW-2026-001 FINAL v3 (signed).docx",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "sow_ref": {
+          "value": "SOW-2026-001",
+          "where": "page 1, summary table"
+        },
+        "client_name": {
+          "value": "Thornbury Energy Group",
+          "where": "page 1, summary table"
+        },
+        "engagement_name": {
+          "value": "Claims Migration",
+          "where": "page 1, summary table"
+        },
+        "fee_type": {
+          "value": "Fixed fee",
+          "where": "page 1, summary table"
+        },
+        "ceiling_hours": {
+          "value": "2720.00",
+          "where": "page 1, summary table"
+        },
+        "ceiling_amount": {
+          "value": "758118.40",
+          "where": "page 1, summary table"
+        },
+        "start_date": {
+          "value": "2026-02-16",
+          "where": "page 1, summary table"
+        },
+        "end_date": {
+          "value": "2027-03-12",
+          "where": "page 1, summary table"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, summary table"
+        }
+      }
+    },
+    {
+      "document_id": "SOW-2026-003",
+      "document_type": "sow",
+      "source_file": "Ashcombe Transit Corporation - SOW - SOW-2026-003 FINAL v3 (signed).docx",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "sow_ref": {
+          "value": "SOW-2026-003",
+          "where": "page 1, summary table"
+        },
+        "client_name": {
+          "value": "Ashcombe Transit Corporation",
+          "where": "page 1, summary table"
+        },
+        "engagement_name": {
+          "value": "Payments Assessment",
+          "where": "page 1, summary table"
+        },
+        "fee_type": {
+          "value": "Fixed fee",
+          "where": "page 1, summary table"
+        },
+        "ceiling_hours": {
+          "value": "840.00",
+          "where": "page 1, summary table"
+        },
+        "ceiling_amount": {
+          "value": "229017.60",
+          "where": "page 1, summary table"
+        },
+        "start_date": {
+          "value": "2026-01-02",
+          "where": "page 1, summary table"
+        },
+        "end_date": {
+          "value": "2027-05-09",
+          "where": "page 1, summary table"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, summary table"
+        }
+      }
+    },
+    {
+      "document_id": "SOW-2026-009",
+      "document_type": "sow",
+      "source_file": "Braemar Utilities Collective - SOW - SOW-2026-009 FINAL v3 (signed).docx",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "sow_ref": {
+          "value": "SOW-2026-009",
+          "where": "page 1, summary table"
+        },
+        "client_name": {
+          "value": "Braemar Utilities Collective",
+          "where": "page 1, summary table"
+        },
+        "engagement_name": {
+          "value": "Digital Channels Modernisation",
+          "where": "page 1, summary table"
+        },
+        "fee_type": {
+          "value": "Time and materials",
+          "where": "page 1, summary table"
+        },
+        "ceiling_hours": {
+          "value": "1760.00",
+          "where": "page 1, summary table"
+        },
+        "ceiling_amount": {
+          "value": "501600.00",
+          "where": "page 1, summary table"
+        },
+        "start_date": {
+          "value": "2026-01-07",
+          "where": "page 1, summary table"
+        },
+        "end_date": {
+          "value": "2026-08-21",
+          "where": "page 1, summary table"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, summary table"
+        }
+      }
+    },
+    {
+      "document_id": "SOW-2026-021",
+      "document_type": "sow",
+      "source_file": "Ashcombe Transit Corporation - SOW - SOW-2026-021 FINAL v3 (signed).docx",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "sow_ref": {
+          "value": "SOW-2026-021",
+          "where": "page 1, summary table"
+        },
+        "client_name": {
+          "value": "Ashcombe Transit Corporation",
+          "where": "page 1, summary table"
+        },
+        "engagement_name": {
+          "value": "Procurement Integration",
+          "where": "page 1, summary table"
+        },
+        "fee_type": {
+          "value": "Time and materials",
+          "where": "page 1, summary table"
+        },
+        "ceiling_hours": {
+          "value": "2320.00",
+          "where": "page 1, summary table"
+        },
+        "ceiling_amount": {
+          "value": "577680.00",
+          "where": "page 1, summary table"
+        },
+        "start_date": {
+          "value": "2026-03-03",
+          "where": "page 1, summary table"
+        },
+        "end_date": {
+          "value": "2027-06-10",
+          "where": "page 1, summary table"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, summary table"
+        }
+      }
+    },
+    {
+      "document_id": "SOW-2026-024",
+      "document_type": "sow",
+      "source_file": "Ashcombe Transit Corporation - SOW - SOW-2026-024 FINAL v3 (signed).docx",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "sow_ref": {
+          "value": "SOW-2026-024",
+          "where": "page 1, summary table"
+        },
+        "client_name": {
+          "value": "Ashcombe Transit Corporation",
+          "where": "page 1, summary table"
+        },
+        "engagement_name": {
+          "value": "Member Portal Rollout",
+          "where": "page 1, summary table"
+        },
+        "fee_type": {
+          "value": "Fixed fee",
+          "where": "page 1, summary table"
+        },
+        "ceiling_hours": {
+          "value": "1120.00",
+          "where": "page 1, summary table"
+        },
+        "ceiling_amount": {
+          "value": "283785.60",
+          "where": "page 1, summary table"
+        },
+        "start_date": {
+          "value": "2026-02-18",
+          "where": "page 1, summary table"
+        },
+        "end_date": {
+          "value": "2027-02-28",
+          "where": "page 1, summary table"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, summary table"
+        }
+      }
+    },
+    {
+      "document_id": "SOW-2026-027",
+      "document_type": "sow",
+      "source_file": "Yarrowfield Maritime Holdings - SOW - SOW-2026-027 FINAL v3 (signed).docx",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "sow_ref": {
+          "value": "SOW-2026-027",
+          "where": "page 1, summary table"
+        },
+        "client_name": {
+          "value": "Yarrowfield Maritime Holdings",
+          "where": "page 1, summary table"
+        },
+        "engagement_name": {
+          "value": "Payments Migration",
+          "where": "page 1, summary table"
+        },
+        "fee_type": {
+          "value": "Fixed fee",
+          "where": "page 1, summary table"
+        },
+        "ceiling_hours": {
+          "value": "1900.00",
+          "where": "page 1, summary table"
+        },
+        "ceiling_amount": {
+          "value": "120138.58",
+          "where": "page 1, summary table"
+        },
+        "start_date": {
+          "value": "2026-02-23",
+          "where": "page 1, summary table"
+        },
+        "end_date": {
+          "value": "2026-09-29",
+          "where": "page 1, summary table"
+        },
+        "payment_terms": {
+          "value": "Net 30 days from date of issue",
+          "where": "page 1, summary table"
+        }
+      }
+    },
+    {
+      "document_id": "SOW-2025-008-A2",
+      "document_type": "sow_amendment",
+      "source_file": "Oakhaven Logistics Trust - SOW-2025-008 amendment A2.docx",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": "SOW-2025-008",
+      "duplicate_of": null,
+      "fields": {
+        "amendment_ref": {
+          "value": "SOW-2025-008-A2",
+          "where": "page 1, summary table"
+        },
+        "sow_ref": {
+          "value": "SOW-2025-008",
+          "where": "page 1, summary table"
+        },
+        "client_name": {
+          "value": "Oakhaven Logistics Trust",
+          "where": "page 1, summary table"
+        },
+        "effective_date": {
+          "value": "2026-03-01",
+          "where": "page 1, summary table"
+        },
+        "engagement_name": {
+          "value": "Inventory Programme",
+          "where": "page 1, summary table"
+        },
+        "ceiling_hours": {
+          "value": "3440.00",
+          "where": "page 1, revised ceiling table"
+        },
+        "ceiling_amount": {
+          "value": "968704.00",
+          "where": "page 1, revised ceiling table"
+        },
+        "end_date": {
+          "value": "2026-12-18",
+          "where": "page 1, revised ceiling table"
+        },
+        "revised_ceiling_hours": {
+          "value": "4128.00",
+          "where": "page 1, revised ceiling table"
+        },
+        "revised_ceiling_amount": {
+          "value": "1162444.80",
+          "where": "page 1, revised ceiling table"
+        },
+        "revised_end_date": {
+          "value": "2027-02-06",
+          "where": "page 1, revised ceiling table"
+        }
+      },
+      "mess_cases": [
+        4
+      ]
+    },
+    {
+      "document_id": "SOW-2025-012-A3",
+      "document_type": "sow_amendment",
+      "source_file": "Oakhaven Logistics Trust - SOW-2025-012 amendment A3.docx",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": "SOW-2025-012",
+      "duplicate_of": null,
+      "fields": {
+        "amendment_ref": {
+          "value": "SOW-2025-012-A3",
+          "where": "page 1, summary table"
+        },
+        "sow_ref": {
+          "value": "SOW-2025-012",
+          "where": "page 1, summary table"
+        },
+        "client_name": {
+          "value": "Oakhaven Logistics Trust",
+          "where": "page 1, summary table"
+        },
+        "effective_date": {
+          "value": "2026-03-16",
+          "where": "page 1, summary table"
+        },
+        "engagement_name": {
+          "value": "Supply Chain Modernisation",
+          "where": "page 1, summary table"
+        },
+        "ceiling_hours": {
+          "value": "1380.00",
+          "where": "page 1, revised ceiling table"
+        },
+        "ceiling_amount": {
+          "value": "415380.00",
+          "where": "page 1, revised ceiling table"
+        },
+        "end_date": {
+          "value": "2026-10-02",
+          "where": "page 1, revised ceiling table"
+        },
+        "revised_ceiling_hours": {
+          "value": "1973.40",
+          "where": "page 1, revised ceiling table"
+        },
+        "revised_ceiling_amount": {
+          "value": "593993.40",
+          "where": "page 1, revised ceiling table"
+        },
+        "revised_end_date": {
+          "value": "2026-11-22",
+          "where": "page 1, revised ceiling table"
+        }
+      },
+      "mess_cases": [
+        4
+      ]
+    },
+    {
+      "document_id": "SOW-2025-019-A4",
+      "document_type": "sow_amendment",
+      "source_file": "Braemar Utilities Collective - SOW-2025-019 amendment A4.docx",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": "SOW-2025-019",
+      "duplicate_of": null,
+      "fields": {
+        "amendment_ref": {
+          "value": "SOW-2025-019-A4",
+          "where": "page 1, summary table"
+        },
+        "sow_ref": {
+          "value": "SOW-2025-019",
+          "where": "page 1, summary table"
+        },
+        "client_name": {
+          "value": "Braemar Utilities Collective",
+          "where": "page 1, summary table"
+        },
+        "effective_date": {
+          "value": "2025-11-13",
+          "where": "page 1, summary table"
+        },
+        "engagement_name": {
+          "value": "Regulatory Reporting Optimisation",
+          "where": "page 1, summary table"
+        },
+        "ceiling_hours": {
+          "value": "2960.00",
+          "where": "page 1, revised ceiling table"
+        },
+        "ceiling_amount": {
+          "value": "795796.00",
+          "where": "page 1, revised ceiling table"
+        },
+        "end_date": {
+          "value": "2027-05-19",
+          "where": "page 1, revised ceiling table"
+        },
+        "revised_ceiling_hours": {
+          "value": "3877.60",
+          "where": "page 1, revised ceiling table"
+        },
+        "revised_ceiling_amount": {
+          "value": "1042492.76",
+          "where": "page 1, revised ceiling table"
+        },
+        "revised_end_date": {
+          "value": "2027-07-31",
+          "where": "page 1, revised ceiling table"
+        }
+      },
+      "mess_cases": [
+        4
+      ]
+    },
+    {
+      "document_id": "SOW-2025-022-A5",
+      "document_type": "sow_amendment",
+      "source_file": "Eastgate Financial Collective - SOW-2025-022 amendment A5.docx",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": "SOW-2025-022",
+      "duplicate_of": null,
+      "fields": {
+        "amendment_ref": {
+          "value": "SOW-2025-022-A5",
+          "where": "page 1, summary table"
+        },
+        "sow_ref": {
+          "value": "SOW-2025-022",
+          "where": "page 1, summary table"
+        },
+        "client_name": {
+          "value": "Eastgate Financial Collective",
+          "where": "page 1, summary table"
+        },
+        "effective_date": {
+          "value": "2026-04-08",
+          "where": "page 1, summary table"
+        },
+        "engagement_name": {
+          "value": "Revenue Assurance Rollout",
+          "where": "page 1, summary table"
+        },
+        "ceiling_hours": {
+          "value": "1000.00",
+          "where": "page 1, revised ceiling table"
+        },
+        "ceiling_amount": {
+          "value": "282000.00",
+          "where": "page 1, revised ceiling table"
+        },
+        "end_date": {
+          "value": "2027-05-15",
+          "where": "page 1, revised ceiling table"
+        },
+        "revised_ceiling_hours": {
+          "value": "1270.00",
+          "where": "page 1, revised ceiling table"
+        },
+        "revised_ceiling_amount": {
+          "value": "358140.00",
+          "where": "page 1, revised ceiling table"
+        },
+        "revised_end_date": {
+          "value": "2027-08-04",
+          "where": "page 1, revised ceiling table"
+        }
+      },
+      "mess_cases": [
+        4
+      ]
+    },
+    {
+      "document_id": "SOW-2026-001-A1",
+      "document_type": "sow_amendment",
+      "source_file": "Thornbury Energy Group - SOW-2026-001 amendment A1.docx",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": "SOW-2026-001",
+      "duplicate_of": null,
+      "fields": {
+        "amendment_ref": {
+          "value": "SOW-2026-001-A1",
+          "where": "page 1, summary table"
+        },
+        "sow_ref": {
+          "value": "SOW-2026-001",
+          "where": "page 1, summary table"
+        },
+        "client_name": {
+          "value": "Thornbury Energy Group",
+          "where": "page 1, summary table"
+        },
+        "effective_date": {
+          "value": "2026-04-05",
+          "where": "page 1, summary table"
+        },
+        "engagement_name": {
+          "value": "Claims Migration",
+          "where": "page 1, summary table"
+        },
+        "ceiling_hours": {
+          "value": "2720.00",
+          "where": "page 1, revised ceiling table"
+        },
+        "ceiling_amount": {
+          "value": "758118.40",
+          "where": "page 1, revised ceiling table"
+        },
+        "end_date": {
+          "value": "2027-03-12",
+          "where": "page 1, revised ceiling table"
+        },
+        "revised_ceiling_hours": {
+          "value": "3644.80",
+          "where": "page 1, revised ceiling table"
+        },
+        "revised_ceiling_amount": {
+          "value": "1015878.66",
+          "where": "page 1, revised ceiling table"
+        },
+        "revised_end_date": {
+          "value": "2027-04-29",
+          "where": "page 1, revised ceiling table"
+        }
+      },
+      "mess_cases": [
+        4
+      ]
+    },
+    {
+      "document_id": "SOW-2026-027-A6",
+      "document_type": "sow_amendment",
+      "source_file": "Yarrowfield Maritime Holdings - SOW-2026-027 amendment A6.docx",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": "SOW-2026-027",
+      "duplicate_of": null,
+      "fields": {
+        "amendment_ref": {
+          "value": "SOW-2026-027-A6",
+          "where": "page 1, summary table"
+        },
+        "sow_ref": {
+          "value": "SOW-2026-027",
+          "where": "page 1, summary table"
+        },
+        "client_name": {
+          "value": "Yarrowfield Maritime Holdings",
+          "where": "page 1, summary table"
+        },
+        "effective_date": {
+          "value": "2026-08-31",
+          "where": "page 1, summary table"
+        },
+        "engagement_name": {
+          "value": "Payments Migration",
+          "where": "page 1, summary table"
+        },
+        "ceiling_hours": {
+          "value": "1900.00",
+          "where": "page 1, revised ceiling table"
+        },
+        "ceiling_amount": {
+          "value": "120138.58",
+          "where": "page 1, revised ceiling table"
+        },
+        "end_date": {
+          "value": "2026-09-29",
+          "where": "page 1, revised ceiling table"
+        },
+        "revised_ceiling_hours": {
+          "value": "2318.00",
+          "where": "page 1, revised ceiling table"
+        },
+        "revised_ceiling_amount": {
+          "value": "146569.07",
+          "where": "page 1, revised ceiling table"
+        },
+        "revised_end_date": {
+          "value": "2026-12-25",
+          "where": "page 1, revised ceiling table"
+        }
+      },
+      "mess_cases": [
+        4
+      ]
+    },
+    {
+      "document_id": "STM-2026-101",
+      "document_type": "statement",
+      "source_file": "Statement of account - Ashcombe Transit Corporation - Aug 2026.xlsx",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "statement_ref": {
+          "value": "STM-2026-101",
+          "where": "Statement tab, header block, cells A6:B10"
+        },
+        "client_name": {
+          "value": "Ashcombe Transit Corporation",
+          "where": "Statement tab, header block, cells A6:B10"
+        },
+        "statement_date": {
+          "value": "2026-08-31",
+          "where": "Statement tab, header block, cells A6:B10"
+        },
+        "billing_period": {
+          "value": "2026-08",
+          "where": "Statement tab, header block, cells A6:B10"
+        },
+        "total_outstanding": {
+          "value": "174022.40",
+          "where": "Statement tab, cell E17",
+          "expected_confidence": "unreadable",
+          "note": "the cell holds an uncalculated =SUM() with no cached result, so no figure is stored in the file; it can be recomputed from the rows but it is not asserted"
+        },
+        "invoice_count": {
+          "value": 3,
+          "where": "Statement tab, cell E18",
+          "expected_confidence": "unreadable",
+          "note": "the cell holds an uncalculated =COUNT() with no cached result; the rows can be counted but the document states no total"
+        }
+      }
+    },
+    {
+      "document_id": "STM-2026-102",
+      "document_type": "statement",
+      "source_file": "Statement of account - Eastgate Financial Collective - Aug 2026.xlsx",
+      "pages": [
+        1,
+        1
+      ],
+      "supersedes": null,
+      "duplicate_of": null,
+      "fields": {
+        "statement_ref": {
+          "value": "STM-2026-102",
+          "where": "Statement tab, header block, cells A6:B10"
+        },
+        "client_name": {
+          "value": "Eastgate Financial Collective",
+          "where": "Statement tab, header block, cells A6:B10"
+        },
+        "statement_date": {
+          "value": "2026-08-31",
+          "where": "Statement tab, header block, cells A6:B10"
+        },
+        "billing_period": {
+          "value": "2026-08",
+          "where": "Statement tab, header block, cells A6:B10"
+        },
+        "total_outstanding": {
+          "value": "75188.70",
+          "where": "Statement tab, cell E16",
+          "expected_confidence": "unreadable",
+          "note": "the cell holds an uncalculated =SUM() with no cached result, so no figure is stored in the file; it can be recomputed from the rows but it is not asserted"
+        },
+        "invoice_count": {
+          "value": 2,
+          "where": "Statement tab, cell E17",
+          "expected_confidence": "unreadable",
+          "note": "the cell holds an uncalculated =COUNT() with no cached result; the rows can be counted but the document states no total"
+        }
+      }
+    }
+  ]
+}
