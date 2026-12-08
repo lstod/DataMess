@@ -1618,8 +1618,8 @@ def render_report_md(report: dict[str, Any]) -> str:
 
     def stat_cells(s: dict[str, Any]) -> list[str]:
         if s["na"]:
-            return [s["na"], s["na"], str(s["n"])]
-        return [seconds(s["median"]), seconds(s["p95"]), str(s["n"])]
+            return [s["na"], s["na"], count(s["n"], report["pages"]["total"])]
+        return [seconds(s["median"]), seconds(s["p95"]), count(s["n"], report["pages"]["total"])]
 
     pp = t["per_page"]
     rows = [
@@ -1634,7 +1634,7 @@ def render_report_md(report: dict[str, Any]) -> str:
     L += ["## Time per page and machine load", "",
           "Sequential on the shared M2; vision includes the network. Retried rows are excluded, and so are the "
           "pages they touch from the paired figures.", ""]
-    L += _table(["Stage", "Measure", "Median", "`p95`", "Rows"], rows) + [""]
+    L += _table(["Stage", "Measure", "Median", "`p95`", "Pages measured"], rows) + [""]
     L += [
         "- Retried rows excluded: " + ", ".join(f"`{k}` {v}" for k, v in t["excluded_retried"].items()) + ".",
         "- Pages excluded from paired figures: " + ", ".join(f"`{k}` {v}" for k, v in t["excluded_pages"].items())
@@ -1644,12 +1644,12 @@ def render_report_md(report: dict[str, Any]) -> str:
     rows = []
     for stage, s in t["load1"].items():
         if s["na"]:
-            rows.append([f"`{stage}`", s["na"], s["na"], s["na"], str(s["rows_at_or_below_3"]), str(s["n"])])
+            rows.append([f"`{stage}`", s["na"], s["na"], s["na"], count(s["rows_at_or_below_3"], s["n"])])
         else:
             rows.append([f"`{stage}`", load(s["min"]), load(s["median"]), load(s["max"]),
-                         str(s["rows_at_or_below_3"]), str(s["n"])])
-    L += _table(["Stage", "Lowest `load1`", "Median `load1`", "Highest `load1`", "Rows at or below the threshold",
-                 "Rows"], rows) + [""]
+                         count(s["rows_at_or_below_3"], s["n"])])
+    L += _table(["Stage", "Lowest `load1`", "Median `load1`", "Highest `load1`", "Rows at or below the threshold"],
+                rows) + [""]
     g = t["gate"]
     L += [
         f"The threshold is a one-minute load average of {RULES['time']['load1_threshold']}. "

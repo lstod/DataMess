@@ -134,6 +134,7 @@ FORMAT_SOURCES = {
     "load": 'f"{x:.1f}"',
 }
 NUMERIC_TOKEN = re.compile(r"-?\d[\d,]*\.?\d*%?")
+COUNT_TOKEN = re.compile(r"(?<![\d.,/])(\d+)/(\d+)(?![\d.,/])")
 
 CONTRADICTS = "but answers fewer declared fields correctly"
 SEPARATES = "but {run} answers more declared fields correctly"
@@ -447,6 +448,22 @@ def check_units(checks: Checks) -> None:
     registered = {k: v for k, v in c.RULES["render"].items() if k in FORMAT_SOURCES}
     checks.add("units: RULES registers exactly the restated format strings", registered == FORMAT_SOURCES,
                str(sorted(set(registered.items()) ^ set(FORMAT_SOURCES.items())))[:150] or "7 formats")
+
+    R = {"seeds": [31001], "pages": {"total": 8},
+         "results": {"c": {"value": 0.875, "ci": [0.5291, 0.9776], "k": 7, "n": 8, "na": None}},
+         "time": {"per_page": {"vision": {"wall_s": {"median": 1.0, "p95": 2.0, "n": 8, "na": None}}},
+                  "load1": {"vision": {"min": 1.0, "median": 2.0, "max": 3.0, "rows_at_or_below_3": 5, "n": 8,
+                                       "na": None}}}}
+    got = stray_tokens("| `a` | 87.5% (52.9\u201397.8), 7/8 | 8/8 | 5/8 | 1.00 s |", R)
+    checks.add("units: AC-29 a cell, a time n/pages and a load count/n pass the draft token rule", got == [], str(got))
+    got = stray_tokens("| `a` | 8 |", R)
+    checks.add("units: AC-29 a bare integer in a draft table row is stray", got == ["8"], str(got))
+    got = stray_tokens("| `a` | 3/7 |", R)
+    checks.add("units: AC-29 a k/n that is no report pair is stray", got == ["3/7"], str(got))
+    got = stray_tokens("| `a` | 31001 |", R)
+    checks.add("units: AC-29 a seed number is allowed", got == [], str(got))
+    got = stray_tokens("Rows: 8", R)
+    checks.add("units: AC-29 numbers outside table rows are not checked", got == [], str(got))
 
     printed = compare("--print-rules-sha256", "--root", "/nonexistent", "--corpus-root", "/nonexistent")
     want = hashlib.sha256(canonical.encode()).hexdigest()
@@ -877,8 +894,6 @@ def allowed_tokens(report: dict[str, Any]) -> set[str]:
         if isinstance(x, (int, float)):
             for name in ("percentage", "money", "seconds", "load", "delta"):
                 add(FORMATS[name](x))
-            if isinstance(x, int):
-                tokens.add(str(x))
         elif isinstance(x, list):
             if len(x) == 2 and all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in x):
                 add(FORMATS["interval"](*x))
@@ -890,6 +905,44 @@ def allowed_tokens(report: dict[str, Any]) -> set[str]:
 
     walk(report)
     return tokens
+
+
+def allowed_counts(report: dict[str, Any]) -> set[str]:
+    counts: set[str] = set()
+
+    def is_int(v: Any) -> bool:
+        return isinstance(v, int) and not isinstance(v, bool)
+
+    def walk(x: Any) -> None:
+        if isinstance(x, dict):
+            if is_int(x.get("k")) and is_int(x.get("n")):
+                counts.add(FORMATS["count"](x["k"], x["n"]))
+            if is_int(x.get("rows_at_or_below_3")) and is_int(x.get("n")):
+                counts.add(FORMATS["count"](x["rows_at_or_below_3"], x["n"]))
+            for v in x.values():
+                walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+
+    walk(report)
+    for stage in report["time"]["per_page"].values():
+        for measure in stage.values():
+            if is_int(measure.get("n")):
+                counts.add(FORMATS["count"](measure["n"], report["pages"]["total"]))
+    return counts
+
+
+def stray_tokens(text: str, report: dict[str, Any]) -> list[str]:
+    tokens, counts = allowed_tokens(report), allowed_counts(report)
+    stray = []
+    for line in text.splitlines():
+        if line.startswith("|"):
+            bare = re.sub(r"`[^`]*`", "", line)
+            stray += [m.group(0) for m in COUNT_TOKEN.finditer(bare) if m.group(0) not in counts]
+            bare = COUNT_TOKEN.sub(" ", bare)
+            stray += [t for t in NUMERIC_TOKEN.findall(bare) if t not in tokens]
+    return stray
 
 
 def section(md: str, title: str) -> str:
@@ -918,13 +971,7 @@ def assert_drafts(checks: Checks, p: str, report: dict[str, Any], drafts: Path, 
         return
     md, row = md_path.read_text(), row_path.read_text()
 
-    allowed = allowed_tokens(report)
-    stray = []
-    for text in (md, row):
-        for line in text.splitlines():
-            if line.startswith("|"):
-                bare = re.sub(r"`[^`]*`", "", line)
-                stray += [t for t in NUMERIC_TOKEN.findall(bare) if t not in allowed]
+    stray = stray_tokens(md, report) + stray_tokens(row, report)
     table_rows = sum(1 for t in (md, row) for line in t.splitlines() if line.startswith("|"))
     checks.add(f"{p}AC-29 every numeric token in a table row is a §4 format of a report leaf, or a seed",
                not stray, f"stray {sorted(set(stray))[:8]}" if stray else f"{table_rows} table rows")
