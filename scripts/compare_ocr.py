@@ -298,7 +298,7 @@ RULES: dict[str, Any] = {
 # Not part of RULES: re-checked on the day the report is made (spec §4). A changed figure moves the
 # old one, with its date, to prices_superseded; a date-only re-check supersedes nothing.
 PRICES: dict[str, Any] = {
-    "checked": "2026-12-07",
+    "checked": "2026-12-08",
     "ec2_c7g_large_us_east_1": {
         "instance": "c7g.large",
         "region": "us-east-1",
@@ -310,7 +310,7 @@ PRICES: dict[str, Any] = {
         "url": "https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/ec2/USD/current/"
         "ec2-ondemand-without-sec-sel/US%20East%20(N.%20Virginia)/Linux/index.json",
         "page": "https://aws.amazon.com/ec2/pricing/on-demand/",
-        "checked": "2026-12-07",
+        "checked": "2026-12-08",
     },
     "azure_read": {
         "meter": "S0 Read Pages",
@@ -321,7 +321,7 @@ PRICES: dict[str, Any] = {
         "url": "https://prices.azure.com/api/retail/prices?$filter=armRegionName eq 'eastus' and "
         "contains(productName,'Document Intelligence')",
         "page": "https://azure.microsoft.com/en-us/pricing/details/ai-document-intelligence/",
-        "checked": "2026-12-07",
+        "checked": "2026-12-08",
     },
     "azure_prebuilt": {
         "meter": "S0 Pre-built Pages",
@@ -331,7 +331,7 @@ PRICES: dict[str, Any] = {
         "url": "https://prices.azure.com/api/retail/prices?$filter=armRegionName eq 'eastus' and "
         "contains(productName,'Document Intelligence')",
         "page": "https://azure.microsoft.com/en-us/pricing/details/ai-document-intelligence/",
-        "checked": "2026-12-07",
+        "checked": "2026-12-08",
     },
     "prices_superseded": [],
 }
