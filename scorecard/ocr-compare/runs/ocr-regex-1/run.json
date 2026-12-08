@@ -1,0 +1,53 @@
+{
+  "run_id": "ocr-regex-1",
+  "pipeline": "ocr_regex",
+  "purpose": "test",
+  "seeds": [
+    31001,
+    31002,
+    31003,
+    31004,
+    31005,
+    31006,
+    31008,
+    31009,
+    31010,
+    31011
+  ],
+  "started_at": "2026-12-08T06:47:28.506Z",
+  "finished_at": "2026-12-08T06:47:29.838Z",
+  "git_head": "10b7b5c0d3e48555748cd72400adb9093ac1730a",
+  "manifests_commit": "94bdc533b46c5884ba94d6ef2941276b17a7e7d0",
+  "compare_rules_sha256": "583711b9b3ec1d654876057ff31b6d155a9e6e3ea9e5e2e5c4a39e5370de9fe1",
+  "compare_rules_commit": "8a602d429dde9ad4242156ac17771ea808f5fe87",
+  "guarded_commit": "8edf9bbef3b6836d9a7a9e03d034589b5577e494",
+  "rehearsal_commit": "10b7b5c0d3e48555748cd72400adb9093ac1730a",
+  "guarded_changes_after_rehearsal": [],
+  "thresholds_sha256": "de28804139a78111c48e2dd80aadd9fec215d3306e0fc38e04823c77353bd5f2",
+  "pixel_reference_sha256": "e25595c174bf5be0f955fb35df2eca6d8e37c2e525aa1a9878ce2f8b3bdc7df6",
+  "prompt_sha256s": null,
+  "image_id": "sha256:d5d7c95cfda7252efe70bb52bcd93b7b0909a9ec11dbb1422e25f8e142cd9e4d",
+  "model_requested": null,
+  "models_returned": [],
+  "params": {
+    "field_lists": {
+      "invoice": 13,
+      "remittance": 5,
+      "out_of_scope": 0
+    },
+    "rules_sha256": "3030f471fcbc68ff1da11303abfd652367311bb603e88013841dd3b4b6db3502"
+  },
+  "sdk": null,
+  "counts": {
+    "pages": 220,
+    "records": 220,
+    "failures_by_kind": {},
+    "repairs": 0,
+    "retried_attempts": 0,
+    "resumed": 0
+  },
+  "disclosures": [
+    "one API call per page (plus at most one repair turn), not the Cowork fan-out with classification",
+    "document_type, document_id and the envelope are stamped from the manifest for every pipeline"
+  ]
+}

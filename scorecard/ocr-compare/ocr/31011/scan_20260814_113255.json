@@ -1,0 +1,386 @@
+{
+  "ts": "2026-12-08T06:46:42.089Z",
+  "seed": 31011,
+  "source_file": "scan_20260814_113255.pdf",
+  "page": 1,
+  "page_sha256": "30f6c9e555751e1b908fe9316bbd5cdcf681a609a671726b2492f850361ba261",
+  "tesseract_version": "tesseract 5.5.0",
+  "image_id": "sha256:d5d7c95cfda7252efe70bb52bcd93b7b0909a9ec11dbb1422e25f8e142cd9e4d",
+  "psm": 3,
+  "oem": 1,
+  "dpi": 200,
+  "attempts": 1,
+  "tsv_sha256": "e59f14ff4a4ec6b4c13f673d5dfeeb3ac492ae53a62864d4e4aa814eceeaf311",
+  "wall_s": 0.565,
+  "engine_wall_s": 0.369,
+  "cpu_s": 0.377,
+  "load1": 3.07,
+  "text": "CITY OF LONDON PARKING\nBay 41, Aldermanbury Square\n09/08/2026 14:00\nTariff B 2h 30m 11.40\nTOTAL 11.40\nCARD VISA ****4417 CONTACTLESS",
+  "lines": [
+    {
+      "n": 1,
+      "x": 196,
+      "y": 298,
+      "text": "CITY OF LONDON PARKING",
+      "confs": [
+        97,
+        97,
+        97,
+        97
+      ]
+    },
+    {
+      "n": 2,
+      "x": 197,
+      "y": 336,
+      "text": "Bay 41, Aldermanbury Square",
+      "confs": [
+        97,
+        93,
+        92,
+        97
+      ]
+    },
+    {
+      "n": 3,
+      "x": 199,
+      "y": 370,
+      "text": "09/08/2026 14:00",
+      "confs": [
+        89,
+        91
+      ]
+    },
+    {
+      "n": 4,
+      "x": 199,
+      "y": 449,
+      "text": "Tariff B 2h 30m 11.40",
+      "confs": [
+        91,
+        91,
+        97,
+        96,
+        95
+      ]
+    },
+    {
+      "n": 5,
+      "x": 195,
+      "y": 536,
+      "text": "TOTAL 11.40",
+      "confs": [
+        96,
+        71
+      ]
+    },
+    {
+      "n": 6,
+      "x": 200,
+      "y": 591,
+      "text": "CARD VISA ****4417 CONTACTLESS",
+      "confs": [
+        95,
+        89,
+        87,
+        86
+      ]
+    }
+  ],
+  "words": [
+    {
+      "text": "CITY",
+      "conf": 96.548004,
+      "bbox": [
+        196,
+        301,
+        75,
+        21
+      ],
+      "block": 1,
+      "par": 1,
+      "line": 1,
+      "word": 1
+    },
+    {
+      "text": "OF",
+      "conf": 96.662964,
+      "bbox": [
+        288,
+        300,
+        40,
+        22
+      ],
+      "block": 1,
+      "par": 1,
+      "line": 1,
+      "word": 2
+    },
+    {
+      "text": "LONDON",
+      "conf": 96.98143,
+      "bbox": [
+        344,
+        299,
+        112,
+        21
+      ],
+      "block": 1,
+      "par": 1,
+      "line": 1,
+      "word": 3
+    },
+    {
+      "text": "PARKING",
+      "conf": 96.920334,
+      "bbox": [
+        473,
+        298,
+        129,
+        22
+      ],
+      "block": 1,
+      "par": 1,
+      "line": 1,
+      "word": 4
+    },
+    {
+      "text": "Bay",
+      "conf": 96.854683,
+      "bbox": [
+        197,
+        339,
+        41,
+        20
+      ],
+      "block": 1,
+      "par": 1,
+      "line": 2,
+      "word": 1
+    },
+    {
+      "text": "41,",
+      "conf": 93.298683,
+      "bbox": [
+        252,
+        337,
+        35,
+        20
+      ],
+      "block": 1,
+      "par": 1,
+      "line": 2,
+      "word": 2
+    },
+    {
+      "text": "Aldermanbury",
+      "conf": 91.840462,
+      "bbox": [
+        304,
+        336,
+        161,
+        21
+      ],
+      "block": 1,
+      "par": 1,
+      "line": 2,
+      "word": 3
+    },
+    {
+      "text": "Square",
+      "conf": 96.613129,
+      "bbox": [
+        479,
+        336,
+        79,
+        25
+      ],
+      "block": 1,
+      "par": 1,
+      "line": 2,
+      "word": 4
+    },
+    {
+      "text": "09/08/2026",
+      "conf": 88.78862,
+      "bbox": [
+        199,
+        370,
+        132,
+        21
+      ],
+      "block": 1,
+      "par": 1,
+      "line": 3,
+      "word": 1
+    },
+    {
+      "text": "14:00",
+      "conf": 90.921219,
+      "bbox": [
+        373,
+        370,
+        64,
+        18
+      ],
+      "block": 1,
+      "par": 1,
+      "line": 3,
+      "word": 2
+    },
+    {
+      "text": "Tariff",
+      "conf": 90.682213,
+      "bbox": [
+        199,
+        453,
+        89,
+        19
+      ],
+      "block": 3,
+      "par": 1,
+      "line": 1,
+      "word": 1
+    },
+    {
+      "text": "B",
+      "conf": 90.682213,
+      "bbox": [
+        304,
+        454,
+        16,
+        17
+      ],
+      "block": 3,
+      "par": 1,
+      "line": 1,
+      "word": 2
+    },
+    {
+      "text": "2h",
+      "conf": 96.683731,
+      "bbox": [
+        349,
+        452,
+        30,
+        19
+      ],
+      "block": 3,
+      "par": 1,
+      "line": 1,
+      "word": 3
+    },
+    {
+      "text": "30m",
+      "conf": 96.250504,
+      "bbox": [
+        395,
+        451,
+        45,
+        20
+      ],
+      "block": 3,
+      "par": 1,
+      "line": 1,
+      "word": 4
+    },
+    {
+      "text": "11.40",
+      "conf": 94.864044,
+      "bbox": [
+        613,
+        449,
+        73,
+        23
+      ],
+      "block": 3,
+      "par": 1,
+      "line": 1,
+      "word": 5
+    },
+    {
+      "text": "TOTAL",
+      "conf": 95.659065,
+      "bbox": [
+        195,
+        536,
+        93,
+        36
+      ],
+      "block": 5,
+      "par": 1,
+      "line": 1,
+      "word": 1
+    },
+    {
+      "text": "11.40",
+      "conf": 71.138206,
+      "bbox": [
+        601,
+        536,
+        87,
+        22
+      ],
+      "block": 5,
+      "par": 1,
+      "line": 1,
+      "word": 2
+    },
+    {
+      "text": "CARD",
+      "conf": 94.90715,
+      "bbox": [
+        200,
+        594,
+        54,
+        20
+      ],
+      "block": 6,
+      "par": 1,
+      "line": 1,
+      "word": 1
+    },
+    {
+      "text": "VISA",
+      "conf": 89.10656,
+      "bbox": [
+        279,
+        592,
+        57,
+        29
+      ],
+      "block": 6,
+      "par": 1,
+      "line": 1,
+      "word": 2
+    },
+    {
+      "text": "****4417",
+      "conf": 87.218307,
+      "bbox": [
+        347,
+        592,
+        105,
+        17
+      ],
+      "block": 6,
+      "par": 1,
+      "line": 1,
+      "word": 3
+    },
+    {
+      "text": "CONTACTLESS",
+      "conf": 85.943481,
+      "bbox": [
+        493,
+        591,
+        147,
+        17
+      ],
+      "block": 6,
+      "par": 1,
+      "line": 1,
+      "word": 4
+    }
+  ]
+}
