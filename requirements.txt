@@ -5,6 +5,7 @@
 # Nothing here shells out to a system binary. That is a constraint rather than a coincidence
 # — a public repo that needs poppler or LibreOffice installed is an install failure waiting
 # for somebody else's machine, and it is why pdf2image is deliberately absent.
+# One exception, outside this file: scorecard/ocr-compare runs Tesseract 5.5.0 in the digest-pinned image docker/tesseract/, never on the host.
 
 # The invoice and remittance renderer, step 2. Also the spike's, at step 0.
 reportlab==5.0.1
@@ -35,3 +36,7 @@ matplotlib==3.11.1
 # Step 7's load. The most cuttable dependency in the file — cutting step 7 costs this line
 # and a --csv flag.
 psycopg[binary]==3.3.4
+
+# The OCR comparison's model calls, scripts/vision_extract.py -> scorecard/ocr-compare/. Repo-side only; no
+# Skill imports it, and nothing in the corpus or the scorecard depends on it.
+anthropic==2.18.0
