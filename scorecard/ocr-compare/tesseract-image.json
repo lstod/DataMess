@@ -1,0 +1,57 @@
+{
+  "tag": "docmess-tesseract:5.5.0",
+  "image_id": "sha256:d5d7c95cfda7252efe70bb52bcd93b7b0909a9ec11dbb1422e25f8e142cd9e4d",
+  "base": "debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0",
+  "tesseract_version": "tesseract 5.5.0",
+  "packages": {
+    "tesseract-ocr": "5.5.0-1+b1",
+    "tesseract-ocr-eng": "1:4.1.0-2",
+    "libtesseract5": "5.5.0-1+b1",
+    "libleptonica6": "1.84.1-4"
+  },
+  "input_mode": "stdin",
+  "cpu_source": "cgroup cpu.stat",
+  "ocr_page_sh_sha256": "6c74ee89f50f74d7c1966858521e31c20f925b347b715034490a63c6fb5da89c",
+  "oem": 1,
+  "lang": "eng",
+  "dpi": 200,
+  "determinism": [
+    {
+      "page": "42/scan_20260814_115456.pdf#1",
+      "psm": 3,
+      "tsv_sha256": [
+        "2104d07afe6a6a398452cbe7b2be7e61f969860d6370dd1e61e36b6e2d53624b",
+        "2104d07afe6a6a398452cbe7b2be7e61f969860d6370dd1e61e36b6e2d53624b"
+      ],
+      "equal": true
+    },
+    {
+      "page": "42/scan_20260814_120638.pdf#1",
+      "psm": 3,
+      "tsv_sha256": [
+        "203d67d61e02409f295e4018c483cce87dc2f6458ff2c2e6b4a1b0cdba2a32ff",
+        "203d67d61e02409f295e4018c483cce87dc2f6458ff2c2e6b4a1b0cdba2a32ff"
+      ],
+      "equal": true
+    },
+    {
+      "page": "42/scan_20260814_115456.pdf#1",
+      "psm": 3,
+      "tsv_sha256": [
+        "2104d07afe6a6a398452cbe7b2be7e61f969860d6370dd1e61e36b6e2d53624b",
+        "2104d07afe6a6a398452cbe7b2be7e61f969860d6370dd1e61e36b6e2d53624b"
+      ],
+      "equal": true
+    },
+    {
+      "page": "42/scan_20260814_120638.pdf#1",
+      "psm": 3,
+      "tsv_sha256": [
+        "203d67d61e02409f295e4018c483cce87dc2f6458ff2c2e6b4a1b0cdba2a32ff",
+        "203d67d61e02409f295e4018c483cce87dc2f6458ff2c2e6b4a1b0cdba2a32ff"
+      ],
+      "equal": true
+    }
+  ],
+  "recorded_at": "2026-12-08T05:38:59.214Z"
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "anthropic_pricing",
+    "url": "https://docs.claude.com/en/docs/about-claude/pricing",
+    "fetched": "2026-12-07",
+    "quote": "| Model | Input | Output | 5m writes | 1h writes | Hits and refreshes | ... | Claude Sonnet 5.5 | $2 / MTok | $10 / MTok | $2.50 / MTok | $4 / MTok | $0.10 / MTok |"
+  },
+  {
+    "id": "vision_token_formula",
+    "url": "https://docs.claude.com/en/docs/build-with-claude/vision",
+    "fetched": "2026-12-07",
+    "quote": "An image, therefore, costs ⌈width / 28⌉ × ⌈height / 28⌉ visual tokens."
+  },
+  {
+    "id": "vision_resize_cap",
+    "url": "https://docs.claude.com/en/docs/build-with-claude/vision",
+    "fetched": "2026-12-07",
+    "quote": "| High-resolution | Claude 4.7 and later models | 2,576 px | 4,784 |"
+  },
+  {
+    "id": "image_size_limit",
+    "url": "https://docs.claude.com/en/docs/build-with-claude/vision",
+    "fetched": "2026-12-07",
+    "quote": "10\u00a0MB (base64-encoded) on the Claude API"
+  },
+  {
+    "id": "pypi_anthropic",
+    "url": "https://pypi.org/project/anthropic/",
+    "fetched": "2026-12-07",
+    "quote": "pip index versions anthropic -> anthropic (2.18.0)"
+  }
+]
