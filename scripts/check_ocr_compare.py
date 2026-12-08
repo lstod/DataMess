@@ -242,7 +242,7 @@ def first_line(text: str) -> str:
 
 
 def compare(*args: Any) -> subprocess.CompletedProcess:
-    return subprocess.run([sys.executable, str(COMPARE), *map(str, args)], capture_output=True, text=True)
+    return subprocess.run([sys.executable, str(COMPARE), *map(str, args)], capture_output=True, text=True, cwd=REPO)
 
 
 def argv_text(*args: Any) -> str:
