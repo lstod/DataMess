@@ -1,0 +1,2363 @@
+{
+  "ts": "2026-12-08T05:45:01.648Z",
+  "seed": 9001,
+  "source_file": "scan_20260814_119640.pdf",
+  "page": 1,
+  "page_sha256": "2a85f5249405207f93c55945c88c2e35e1acb91ed14c45a5016737d76c68f1a7",
+  "tesseract_version": "tesseract 5.5.0",
+  "image_id": "sha256:d5d7c95cfda7252efe70bb52bcd93b7b0909a9ec11dbb1422e25f8e142cd9e4d",
+  "psm": 3,
+  "oem": 1,
+  "dpi": 200,
+  "attempts": 1,
+  "tsv_sha256": "15b41654fd792b1e523b3d30a3685ac8980d58b1c62fc1a8e1c2bb5e1e92d9d9",
+  "wall_s": 1.561,
+  "engine_wall_s": 1.295,
+  "cpu_s": 1.307,
+  "load1": 5.0,
+  "text": "Hollingsworth Advisory Partners. LLP\n4th Floor, Cranmere House\n18-22 Gresham Street\nLondon EC2V 7AN\nINVOICE\nBILL TO\nOakhaven Retail Group\nMarlowe Point, Norwich NR1 1AA\nInvoice number\nINV-2026-1421\nEngagement SOW-2026-026\nPurchase order PO-85082\nBilling period June 2026\nIssue date 03 July 2026\nPayment due 02 August 2026\nDESCRIPTION HOURS’ RATE AMOUNT (GBP)\nTest strategy , 100.60 148.80 14,969.28\nHypercare support 25.10 264.75 6,645.22\nData migration plan 44.70 148.80 6,651.36\nSolution design 40.40 452.40 18,276.96\nBenefits case ; 39.70 452.40 17,960.28\nSubtotal ~ 64,503.10\nLess retainer applied on account -13,688.35\nNet 50,814.75\nVAT at 20% 10,162.95\nTOTAL DUE _ 60,977.70\nPayment terms: Net 30 days from date of issue.\nSterling account 41-08-27 / 60294417. IBAN GB94 SLNG 4108 2760 2944 17\nPlease quote INV-2026-1421 and PO-85082 with payment.\nRegistered in England & Wales, OC# 419 8802. VAT GB 284 5591 03",
+  "lines": [
+    {
+      "n": 1,
+      "x": 179,
+      "y": 157,
+      "text": "Hollingsworth Advisory Partners. LLP",
+      "confs": [
+        96,
+        97,
+        58,
+        58
+      ]
+    },
+    {
+      "n": 2,
+      "x": 176,
+      "y": 212,
+      "text": "4th Floor, Cranmere House",
+      "confs": [
+        97,
+        93,
+        93,
+        97
+      ]
+    },
+    {
+      "n": 3,
+      "x": 178,
+      "y": 242,
+      "text": "18-22 Gresham Street",
+      "confs": [
+        97,
+        97,
+        96
+      ]
+    },
+    {
+      "n": 4,
+      "x": 177,
+      "y": 273,
+      "text": "London EC2V 7AN",
+      "confs": [
+        93,
+        92,
+        90
+      ]
+    },
+    {
+      "n": 5,
+      "x": 1236,
+      "y": 146,
+      "text": "INVOICE",
+      "confs": [
+        95
+      ]
+    },
+    {
+      "n": 6,
+      "x": 225,
+      "y": 400,
+      "text": "BILL TO",
+      "confs": [
+        97,
+        96
+      ]
+    },
+    {
+      "n": 7,
+      "x": 224,
+      "y": 453,
+      "text": "Oakhaven Retail Group",
+      "confs": [
+        93,
+        96,
+        96
+      ]
+    },
+    {
+      "n": 8,
+      "x": 225,
+      "y": 512,
+      "text": "Marlowe Point, Norwich NR1 1AA",
+      "confs": [
+        96,
+        96,
+        93,
+        82,
+        82
+      ]
+    },
+    {
+      "n": 9,
+      "x": 225,
+      "y": 588,
+      "text": "Invoice number",
+      "confs": [
+        96,
+        96
+      ]
+    },
+    {
+      "n": 10,
+      "x": 1217,
+      "y": 590,
+      "text": "INV-2026-1421",
+      "confs": [
+        92
+      ]
+    },
+    {
+      "n": 11,
+      "x": 224,
+      "y": 643,
+      "text": "Engagement SOW-2026-026",
+      "confs": [
+        97,
+        92
+      ]
+    },
+    {
+      "n": 12,
+      "x": 224,
+      "y": 711,
+      "text": "Purchase order PO-85082",
+      "confs": [
+        96,
+        97,
+        91
+      ]
+    },
+    {
+      "n": 13,
+      "x": 224,
+      "y": 772,
+      "text": "Billing period June 2026",
+      "confs": [
+        97,
+        96,
+        97,
+        97
+      ]
+    },
+    {
+      "n": 14,
+      "x": 224,
+      "y": 833,
+      "text": "Issue date 03 July 2026",
+      "confs": [
+        95,
+        96,
+        96,
+        96,
+        97
+      ]
+    },
+    {
+      "n": 15,
+      "x": 223,
+      "y": 889,
+      "text": "Payment due 02 August 2026",
+      "confs": [
+        97,
+        97,
+        97,
+        97,
+        97
+      ]
+    },
+    {
+      "n": 16,
+      "x": 223,
+      "y": 1003,
+      "text": "DESCRIPTION HOURS’ RATE AMOUNT (GBP)",
+      "confs": [
+        97,
+        55,
+        93,
+        96,
+        95
+      ]
+    },
+    {
+      "n": 17,
+      "x": 221,
+      "y": 1084,
+      "text": "Test strategy , 100.60 148.80 14,969.28",
+      "confs": [
+        97,
+        97,
+        0,
+        95,
+        95,
+        42
+      ]
+    },
+    {
+      "n": 18,
+      "x": 223,
+      "y": 1143,
+      "text": "Hypercare support 25.10 264.75 6,645.22",
+      "confs": [
+        90,
+        97,
+        87,
+        87,
+        97
+      ]
+    },
+    {
+      "n": 19,
+      "x": 222,
+      "y": 1200,
+      "text": "Data migration plan 44.70 148.80 6,651.36",
+      "confs": [
+        97,
+        97,
+        97,
+        95,
+        95,
+        96
+      ]
+    },
+    {
+      "n": 20,
+      "x": 221,
+      "y": 1258,
+      "text": "Solution design 40.40 452.40 18,276.96",
+      "confs": [
+        97,
+        96,
+        93,
+        93,
+        96
+      ]
+    },
+    {
+      "n": 21,
+      "x": 222,
+      "y": 1307,
+      "text": "Benefits case ; 39.70 452.40 17,960.28",
+      "confs": [
+        97,
+        97,
+        57,
+        91,
+        95,
+        97
+      ]
+    },
+    {
+      "n": 22,
+      "x": 1048,
+      "y": 1451,
+      "text": "Subtotal ~ 64,503.10",
+      "confs": [
+        96,
+        37,
+        97
+      ]
+    },
+    {
+      "n": 23,
+      "x": 698,
+      "y": 1520,
+      "text": "Less retainer applied on account -13,688.35",
+      "confs": [
+        96,
+        96,
+        97,
+        96,
+        97,
+        92
+      ]
+    },
+    {
+      "n": 24,
+      "x": 1117,
+      "y": 1586,
+      "text": "Net 50,814.75",
+      "confs": [
+        97,
+        96
+      ]
+    },
+    {
+      "n": 25,
+      "x": 992,
+      "y": 1651,
+      "text": "VAT at 20% 10,162.95",
+      "confs": [
+        96,
+        96,
+        96,
+        96
+      ]
+    },
+    {
+      "n": 26,
+      "x": 918,
+      "y": 1724,
+      "text": "TOTAL DUE _ 60,977.70",
+      "confs": [
+        95,
+        87,
+        84,
+        97
+      ]
+    },
+    {
+      "n": 27,
+      "x": 220,
+      "y": 1896,
+      "text": "Payment terms: Net 30 days from date of issue.",
+      "confs": [
+        97,
+        96,
+        96,
+        97,
+        97,
+        97,
+        96,
+        97,
+        96
+      ]
+    },
+    {
+      "n": 28,
+      "x": 219,
+      "y": 1940,
+      "text": "Sterling account 41-08-27 / 60294417. IBAN GB94 SLNG 4108 2760 2944 17",
+      "confs": [
+        96,
+        97,
+        93,
+        93,
+        93,
+        89,
+        89,
+        93,
+        96,
+        96,
+        96,
+        97
+      ]
+    },
+    {
+      "n": 29,
+      "x": 220,
+      "y": 1982,
+      "text": "Please quote INV-2026-1421 and PO-85082 with payment.",
+      "confs": [
+        96,
+        93,
+        93,
+        93,
+        92,
+        96,
+        97
+      ]
+    },
+    {
+      "n": 30,
+      "x": 171,
+      "y": 2197,
+      "text": "Registered in England & Wales, OC# 419 8802. VAT GB 284 5591 03",
+      "confs": [
+        96,
+        97,
+        93,
+        93,
+        93,
+        93,
+        97,
+        97,
+        96,
+        96,
+        96,
+        95,
+        90
+      ]
+    }
+  ],
+  "words": [
+    {
+      "text": "Hollingsworth",
+      "conf": 96.13269,
+      "bbox": [
+        179,
+        157,
+        273,
+        40
+      ],
+      "block": 1,
+      "par": 1,
+      "line": 1,
+      "word": 1
+    },
+    {
+      "text": "Advisory",
+      "conf": 96.512878,
+      "bbox": [
+        466,
+        158,
+        177,
+        40
+      ],
+      "block": 1,
+      "par": 1,
+      "line": 1,
+      "word": 2
+    },
+    {
+      "text": "Partners.",
+      "conf": 58.351521,
+      "bbox": [
+        658,
+        158,
+        172,
+        32
+      ],
+      "block": 1,
+      "par": 1,
+      "line": 1,
+      "word": 3
+    },
+    {
+      "text": "LLP",
+      "conf": 58.351521,
+      "bbox": [
+        840,
+        159,
+        73,
+        30
+      ],
+      "block": 1,
+      "par": 1,
+      "line": 1,
+      "word": 4
+    },
+    {
+      "text": "4th",
+      "conf": 96.920746,
+      "bbox": [
+        176,
+        212,
+        32,
+        17
+      ],
+      "block": 2,
+      "par": 1,
+      "line": 1,
+      "word": 1
+    },
+    {
+      "text": "Floor,",
+      "conf": 93.303757,
+      "bbox": [
+        217,
+        212,
+        57,
+        20
+      ],
+      "block": 2,
+      "par": 1,
+      "line": 1,
+      "word": 2
+    },
+    {
+      "text": "Cranmere",
+      "conf": 92.616898,
+      "bbox": [
+        283,
+        212,
+        104,
+        18
+      ],
+      "block": 2,
+      "par": 1,
+      "line": 1,
+      "word": 3
+    },
+    {
+      "text": "House",
+      "conf": 96.675583,
+      "bbox": [
+        396,
+        212,
+        65,
+        18
+      ],
+      "block": 2,
+      "par": 1,
+      "line": 1,
+      "word": 4
+    },
+    {
+      "text": "18-22",
+      "conf": 96.823746,
+      "bbox": [
+        178,
+        242,
+        57,
+        17
+      ],
+      "block": 2,
+      "par": 1,
+      "line": 2,
+      "word": 1
+    },
+    {
+      "text": "Gresham",
+      "conf": 96.86216,
+      "bbox": [
+        244,
+        242,
+        95,
+        18
+      ],
+      "block": 2,
+      "par": 1,
+      "line": 2,
+      "word": 2
+    },
+    {
+      "text": "Street",
+      "conf": 96.366531,
+      "bbox": [
+        348,
+        242,
+        62,
+        18
+      ],
+      "block": 2,
+      "par": 1,
+      "line": 2,
+      "word": 3
+    },
+    {
+      "text": "London",
+      "conf": 93.291901,
+      "bbox": [
+        177,
+        273,
+        76,
+        18
+      ],
+      "block": 2,
+      "par": 1,
+      "line": 3,
+      "word": 1
+    },
+    {
+      "text": "EC2V",
+      "conf": 92.239937,
+      "bbox": [
+        263,
+        273,
+        60,
+        18
+      ],
+      "block": 2,
+      "par": 1,
+      "line": 3,
+      "word": 2
+    },
+    {
+      "text": "7AN",
+      "conf": 89.893341,
+      "bbox": [
+        330,
+        273,
+        44,
+        18
+      ],
+      "block": 2,
+      "par": 1,
+      "line": 3,
+      "word": 3
+    },
+    {
+      "text": "INVOICE",
+      "conf": 95.400581,
+      "bbox": [
+        1236,
+        146,
+        245,
+        46
+      ],
+      "block": 3,
+      "par": 1,
+      "line": 1,
+      "word": 1
+    },
+    {
+      "text": "BILL",
+      "conf": 96.538651,
+      "bbox": [
+        225,
+        400,
+        65,
+        22
+      ],
+      "block": 5,
+      "par": 1,
+      "line": 1,
+      "word": 1
+    },
+    {
+      "text": "TO",
+      "conf": 96.455132,
+      "bbox": [
+        300,
+        400,
+        41,
+        23
+      ],
+      "block": 5,
+      "par": 1,
+      "line": 1,
+      "word": 2
+    },
+    {
+      "text": "Oakhaven",
+      "conf": 93.015289,
+      "bbox": [
+        224,
+        453,
+        161,
+        28
+      ],
+      "block": 5,
+      "par": 1,
+      "line": 2,
+      "word": 1
+    },
+    {
+      "text": "Retail",
+      "conf": 96.424301,
+      "bbox": [
+        400,
+        454,
+        87,
+        28
+      ],
+      "block": 5,
+      "par": 1,
+      "line": 2,
+      "word": 2
+    },
+    {
+      "text": "Group",
+      "conf": 96.346069,
+      "bbox": [
+        501,
+        454,
+        98,
+        39
+      ],
+      "block": 5,
+      "par": 1,
+      "line": 2,
+      "word": 3
+    },
+    {
+      "text": "Marlowe",
+      "conf": 95.976814,
+      "bbox": [
+        225,
+        512,
+        112,
+        23
+      ],
+      "block": 5,
+      "par": 1,
+      "line": 3,
+      "word": 1
+    },
+    {
+      "text": "Point,",
+      "conf": 96.197868,
+      "bbox": [
+        349,
+        512,
+        74,
+        27
+      ],
+      "block": 5,
+      "par": 1,
+      "line": 3,
+      "word": 2
+    },
+    {
+      "text": "Norwich",
+      "conf": 93.267769,
+      "bbox": [
+        436,
+        513,
+        107,
+        23
+      ],
+      "block": 5,
+      "par": 1,
+      "line": 3,
+      "word": 3
+    },
+    {
+      "text": "NR1",
+      "conf": 81.513641,
+      "bbox": [
+        556,
+        513,
+        53,
+        22
+      ],
+      "block": 5,
+      "par": 1,
+      "line": 3,
+      "word": 4
+    },
+    {
+      "text": "1AA",
+      "conf": 81.513641,
+      "bbox": [
+        627,
+        513,
+        54,
+        23
+      ],
+      "block": 5,
+      "par": 1,
+      "line": 3,
+      "word": 5
+    },
+    {
+      "text": "Invoice",
+      "conf": 96.135323,
+      "bbox": [
+        225,
+        588,
+        93,
+        23
+      ],
+      "block": 6,
+      "par": 1,
+      "line": 1,
+      "word": 1
+    },
+    {
+      "text": "number",
+      "conf": 96.458862,
+      "bbox": [
+        330,
+        588,
+        102,
+        23
+      ],
+      "block": 6,
+      "par": 1,
+      "line": 1,
+      "word": 2
+    },
+    {
+      "text": "INV-2026-1421",
+      "conf": 91.783905,
+      "bbox": [
+        1217,
+        590,
+        213,
+        24
+      ],
+      "block": 7,
+      "par": 1,
+      "line": 1,
+      "word": 1
+    },
+    {
+      "text": "Engagement",
+      "conf": 96.878159,
+      "bbox": [
+        224,
+        643,
+        172,
+        39
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 1,
+      "word": 1
+    },
+    {
+      "text": "SOW-2026-026",
+      "conf": 91.930344,
+      "bbox": [
+        1210,
+        650,
+        224,
+        26
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 1,
+      "word": 2
+    },
+    {
+      "text": "Purchase",
+      "conf": 96.474579,
+      "bbox": [
+        224,
+        711,
+        126,
+        23
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 2,
+      "word": 1
+    },
+    {
+      "text": "order",
+      "conf": 96.842072,
+      "bbox": [
+        361,
+        711,
+        71,
+        23
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 2,
+      "word": 2
+    },
+    {
+      "text": "PO-85082",
+      "conf": 90.876549,
+      "bbox": [
+        1289,
+        713,
+        144,
+        25
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 2,
+      "word": 3
+    },
+    {
+      "text": "Billing",
+      "conf": 96.917412,
+      "bbox": [
+        224,
+        772,
+        78,
+        29
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 3,
+      "word": 1
+    },
+    {
+      "text": "period",
+      "conf": 96.472572,
+      "bbox": [
+        314,
+        772,
+        81,
+        29
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 3,
+      "word": 2
+    },
+    {
+      "text": "June",
+      "conf": 96.786148,
+      "bbox": [
+        1278,
+        774,
+        74,
+        24
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 3,
+      "word": 3
+    },
+    {
+      "text": "2026",
+      "conf": 96.664879,
+      "bbox": [
+        1363,
+        774,
+        71,
+        25
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 3,
+      "word": 4
+    },
+    {
+      "text": "Issue",
+      "conf": 95.154099,
+      "bbox": [
+        224,
+        833,
+        70,
+        23
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 4,
+      "word": 1
+    },
+    {
+      "text": "date",
+      "conf": 96.461189,
+      "bbox": [
+        304,
+        833,
+        58,
+        23
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 4,
+      "word": 2
+    },
+    {
+      "text": "03",
+      "conf": 96.221573,
+      "bbox": [
+        1244,
+        835,
+        34,
+        24
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 4,
+      "word": 3
+    },
+    {
+      "text": "July",
+      "conf": 96.12616,
+      "bbox": [
+        1288,
+        835,
+        64,
+        31
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 4,
+      "word": 4
+    },
+    {
+      "text": "2026",
+      "conf": 96.629074,
+      "bbox": [
+        1363,
+        835,
+        70,
+        25
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 4,
+      "word": 5
+    },
+    {
+      "text": "Payment",
+      "conf": 96.931725,
+      "bbox": [
+        223,
+        889,
+        109,
+        42
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 5,
+      "word": 1
+    },
+    {
+      "text": "due",
+      "conf": 96.8396,
+      "bbox": [
+        352,
+        895,
+        49,
+        32
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 5,
+      "word": 2
+    },
+    {
+      "text": "02",
+      "conf": 96.51609,
+      "bbox": [
+        1197,
+        897,
+        33,
+        24
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 5,
+      "word": 3
+    },
+    {
+      "text": "August",
+      "conf": 96.688011,
+      "bbox": [
+        1241,
+        897,
+        111,
+        31
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 5,
+      "word": 4
+    },
+    {
+      "text": "2026",
+      "conf": 96.587837,
+      "bbox": [
+        1363,
+        897,
+        70,
+        25
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 5,
+      "word": 5
+    },
+    {
+      "text": "DESCRIPTION",
+      "conf": 96.576408,
+      "bbox": [
+        223,
+        1003,
+        205,
+        38
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 6,
+      "word": 1
+    },
+    {
+      "text": "HOURS’",
+      "conf": 54.668217,
+      "bbox": [
+        923,
+        1007,
+        125,
+        25
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 6,
+      "word": 2
+    },
+    {
+      "text": "RATE",
+      "conf": 93.160118,
+      "bbox": [
+        1086,
+        1010,
+        80,
+        22
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 6,
+      "word": 3
+    },
+    {
+      "text": "AMOUNT",
+      "conf": 95.931396,
+      "bbox": [
+        1203,
+        1010,
+        135,
+        23
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 6,
+      "word": 4
+    },
+    {
+      "text": "(GBP)",
+      "conf": 95.347603,
+      "bbox": [
+        1348,
+        1010,
+        84,
+        29
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 6,
+      "word": 5
+    },
+    {
+      "text": "Test",
+      "conf": 96.603279,
+      "bbox": [
+        221,
+        1084,
+        63,
+        25
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 7,
+      "word": 1
+    },
+    {
+      "text": "strategy",
+      "conf": 96.511902,
+      "bbox": [
+        294,
+        1086,
+        114,
+        30
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 7,
+      "word": 2
+    },
+    {
+      "text": ",",
+      "conf": 0.0,
+      "bbox": [
+        651,
+        1115,
+        5,
+        5
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 7,
+      "word": 3
+    },
+    {
+      "text": "100.60",
+      "conf": 94.5299,
+      "bbox": [
+        936,
+        1087,
+        94,
+        24
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 7,
+      "word": 4
+    },
+    {
+      "text": "148.80",
+      "conf": 94.5299,
+      "bbox": [
+        1071,
+        1087,
+        95,
+        25
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 7,
+      "word": 5
+    },
+    {
+      "text": "14,969.28",
+      "conf": 42.481796,
+      "bbox": [
+        1278,
+        1088,
+        154,
+        38
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 7,
+      "word": 6
+    },
+    {
+      "text": "Hypercare",
+      "conf": 89.948799,
+      "bbox": [
+        223,
+        1143,
+        146,
+        30
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 8,
+      "word": 1
+    },
+    {
+      "text": "support",
+      "conf": 96.647713,
+      "bbox": [
+        380,
+        1144,
+        107,
+        29
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 8,
+      "word": 2
+    },
+    {
+      "text": "25.10",
+      "conf": 87.411133,
+      "bbox": [
+        951,
+        1145,
+        79,
+        24
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 8,
+      "word": 3
+    },
+    {
+      "text": "264.75",
+      "conf": 87.411133,
+      "bbox": [
+        1069,
+        1145,
+        97,
+        25
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 8,
+      "word": 4
+    },
+    {
+      "text": "6,645.22",
+      "conf": 96.623985,
+      "bbox": [
+        1308,
+        1146,
+        124,
+        28
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 8,
+      "word": 5
+    },
+    {
+      "text": "Data",
+      "conf": 96.774399,
+      "bbox": [
+        222,
+        1200,
+        65,
+        25
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 9,
+      "word": 1
+    },
+    {
+      "text": "migration",
+      "conf": 96.720764,
+      "bbox": [
+        300,
+        1201,
+        130,
+        31
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 9,
+      "word": 2
+    },
+    {
+      "text": "plan",
+      "conf": 96.643082,
+      "bbox": [
+        442,
+        1201,
+        58,
+        31
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 9,
+      "word": 3
+    },
+    {
+      "text": "44.70",
+      "conf": 94.665825,
+      "bbox": [
+        950,
+        1203,
+        80,
+        24
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 9,
+      "word": 4
+    },
+    {
+      "text": "148.80",
+      "conf": 94.759041,
+      "bbox": [
+        1071,
+        1203,
+        95,
+        25
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 9,
+      "word": 5
+    },
+    {
+      "text": "6,651.36",
+      "conf": 95.860909,
+      "bbox": [
+        1308,
+        1204,
+        124,
+        28
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 9,
+      "word": 6
+    },
+    {
+      "text": "Solution",
+      "conf": 96.585709,
+      "bbox": [
+        221,
+        1258,
+        114,
+        25
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 10,
+      "word": 1
+    },
+    {
+      "text": "design",
+      "conf": 96.312668,
+      "bbox": [
+        348,
+        1259,
+        92,
+        31
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 10,
+      "word": 2
+    },
+    {
+      "text": "40.40",
+      "conf": 93.199265,
+      "bbox": [
+        950,
+        1261,
+        80,
+        24
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 10,
+      "word": 3
+    },
+    {
+      "text": "452.40",
+      "conf": 93.199265,
+      "bbox": [
+        1068,
+        1261,
+        97,
+        25
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 10,
+      "word": 4
+    },
+    {
+      "text": "18,276.96",
+      "conf": 95.907379,
+      "bbox": [
+        1292,
+        1262,
+        140,
+        28
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 10,
+      "word": 5
+    },
+    {
+      "text": "Benefits",
+      "conf": 96.800751,
+      "bbox": [
+        222,
+        1315,
+        114,
+        25
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 11,
+      "word": 1
+    },
+    {
+      "text": "case",
+      "conf": 96.941696,
+      "bbox": [
+        348,
+        1321,
+        66,
+        19
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 11,
+      "word": 2
+    },
+    {
+      "text": ";",
+      "conf": 57.220078,
+      "bbox": [
+        755,
+        1345,
+        5,
+        5
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 11,
+      "word": 3
+    },
+    {
+      "text": "39.70",
+      "conf": 90.792419,
+      "bbox": [
+        951,
+        1318,
+        79,
+        24
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 11,
+      "word": 4
+    },
+    {
+      "text": "452.40",
+      "conf": 95.299744,
+      "bbox": [
+        1067,
+        1307,
+        103,
+        36
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 11,
+      "word": 5
+    },
+    {
+      "text": "17,960.28",
+      "conf": 96.932434,
+      "bbox": [
+        1291,
+        1319,
+        141,
+        28
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 11,
+      "word": 6
+    },
+    {
+      "text": "Subtotal",
+      "conf": 96.087402,
+      "bbox": [
+        1048,
+        1451,
+        116,
+        41
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 12,
+      "word": 1
+    },
+    {
+      "text": "~",
+      "conf": 36.844372,
+      "bbox": [
+        1262,
+        1459,
+        3,
+        3
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 12,
+      "word": 2
+    },
+    {
+      "text": "64,503.10",
+      "conf": 96.681839,
+      "bbox": [
+        1289,
+        1457,
+        142,
+        28
+      ],
+      "block": 11,
+      "par": 1,
+      "line": 12,
+      "word": 3
+    },
+    {
+      "text": "Less",
+      "conf": 96.135941,
+      "bbox": [
+        698,
+        1520,
+        66,
+        24
+      ],
+      "block": 11,
+      "par": 2,
+      "line": 1,
+      "word": 1
+    },
+    {
+      "text": "retainer",
+      "conf": 96.491959,
+      "bbox": [
+        775,
+        1521,
+        109,
+        24
+      ],
+      "block": 11,
+      "par": 2,
+      "line": 1,
+      "word": 2
+    },
+    {
+      "text": "applied",
+      "conf": 96.614098,
+      "bbox": [
+        894,
+        1521,
+        101,
+        30
+      ],
+      "block": 11,
+      "par": 2,
+      "line": 1,
+      "word": 3
+    },
+    {
+      "text": "on",
+      "conf": 96.459778,
+      "bbox": [
+        1008,
+        1527,
+        33,
+        18
+      ],
+      "block": 11,
+      "par": 2,
+      "line": 1,
+      "word": 4
+    },
+    {
+      "text": "account",
+      "conf": 96.504288,
+      "bbox": [
+        1053,
+        1522,
+        113,
+        24
+      ],
+      "block": 11,
+      "par": 2,
+      "line": 1,
+      "word": 5
+    },
+    {
+      "text": "-13,688.35",
+      "conf": 92.483231,
+      "bbox": [
+        1278,
+        1522,
+        153,
+        28
+      ],
+      "block": 11,
+      "par": 2,
+      "line": 1,
+      "word": 6
+    },
+    {
+      "text": "Net",
+      "conf": 96.998451,
+      "bbox": [
+        1117,
+        1586,
+        48,
+        25
+      ],
+      "block": 11,
+      "par": 3,
+      "line": 1,
+      "word": 1
+    },
+    {
+      "text": "50,814.75",
+      "conf": 95.886414,
+      "bbox": [
+        1289,
+        1587,
+        142,
+        28
+      ],
+      "block": 11,
+      "par": 3,
+      "line": 1,
+      "word": 2
+    },
+    {
+      "text": "VAT",
+      "conf": 95.957291,
+      "bbox": [
+        992,
+        1651,
+        63,
+        24
+      ],
+      "block": 11,
+      "par": 4,
+      "line": 1,
+      "word": 1
+    },
+    {
+      "text": "at",
+      "conf": 95.957291,
+      "bbox": [
+        1065,
+        1652,
+        26,
+        23
+      ],
+      "block": 11,
+      "par": 4,
+      "line": 1,
+      "word": 2
+    },
+    {
+      "text": "20%",
+      "conf": 96.234528,
+      "bbox": [
+        1101,
+        1651,
+        63,
+        25
+      ],
+      "block": 11,
+      "par": 4,
+      "line": 1,
+      "word": 3
+    },
+    {
+      "text": "10,162.95",
+      "conf": 96.01078,
+      "bbox": [
+        1290,
+        1652,
+        141,
+        28
+      ],
+      "block": 11,
+      "par": 4,
+      "line": 1,
+      "word": 4
+    },
+    {
+      "text": "TOTAL",
+      "conf": 94.945457,
+      "bbox": [
+        918,
+        1728,
+        142,
+        33
+      ],
+      "block": 11,
+      "par": 5,
+      "line": 1,
+      "word": 1
+    },
+    {
+      "text": "DUE",
+      "conf": 87.405655,
+      "bbox": [
+        1076,
+        1730,
+        87,
+        32
+      ],
+      "block": 11,
+      "par": 5,
+      "line": 1,
+      "word": 2
+    },
+    {
+      "text": "_",
+      "conf": 83.613808,
+      "bbox": [
+        1177,
+        1724,
+        26,
+        51
+      ],
+      "block": 11,
+      "par": 5,
+      "line": 1,
+      "word": 3
+    },
+    {
+      "text": "60,977.70",
+      "conf": 96.598396,
+      "bbox": [
+        1240,
+        1730,
+        190,
+        39
+      ],
+      "block": 11,
+      "par": 5,
+      "line": 1,
+      "word": 4
+    },
+    {
+      "text": "Payment",
+      "conf": 96.534691,
+      "bbox": [
+        220,
+        1896,
+        112,
+        28
+      ],
+      "block": 12,
+      "par": 1,
+      "line": 1,
+      "word": 1
+    },
+    {
+      "text": "terms:",
+      "conf": 96.364532,
+      "bbox": [
+        340,
+        1897,
+        78,
+        21
+      ],
+      "block": 12,
+      "par": 1,
+      "line": 1,
+      "word": 2
+    },
+    {
+      "text": "Net",
+      "conf": 96.465286,
+      "bbox": [
+        430,
+        1897,
+        43,
+        21
+      ],
+      "block": 12,
+      "par": 1,
+      "line": 1,
+      "word": 3
+    },
+    {
+      "text": "30",
+      "conf": 96.967743,
+      "bbox": [
+        482,
+        1897,
+        30,
+        21
+      ],
+      "block": 12,
+      "par": 1,
+      "line": 1,
+      "word": 4
+    },
+    {
+      "text": "days",
+      "conf": 96.693054,
+      "bbox": [
+        522,
+        1897,
+        59,
+        27
+      ],
+      "block": 12,
+      "par": 1,
+      "line": 1,
+      "word": 5
+    },
+    {
+      "text": "from",
+      "conf": 96.847382,
+      "bbox": [
+        591,
+        1897,
+        56,
+        22
+      ],
+      "block": 12,
+      "par": 1,
+      "line": 1,
+      "word": 6
+    },
+    {
+      "text": "date",
+      "conf": 96.230759,
+      "bbox": [
+        657,
+        1898,
+        55,
+        21
+      ],
+      "block": 12,
+      "par": 1,
+      "line": 1,
+      "word": 7
+    },
+    {
+      "text": "of",
+      "conf": 97.011276,
+      "bbox": [
+        721,
+        1897,
+        25,
+        22
+      ],
+      "block": 12,
+      "par": 1,
+      "line": 1,
+      "word": 8
+    },
+    {
+      "text": "issue.",
+      "conf": 96.450401,
+      "bbox": [
+        755,
+        1898,
+        71,
+        22
+      ],
+      "block": 12,
+      "par": 1,
+      "line": 1,
+      "word": 9
+    },
+    {
+      "text": "Sterling",
+      "conf": 95.65892,
+      "bbox": [
+        219,
+        1940,
+        95,
+        28
+      ],
+      "block": 13,
+      "par": 1,
+      "line": 1,
+      "word": 1
+    },
+    {
+      "text": "account",
+      "conf": 96.906845,
+      "bbox": [
+        325,
+        1942,
+        100,
+        20
+      ],
+      "block": 13,
+      "par": 1,
+      "line": 1,
+      "word": 2
+    },
+    {
+      "text": "41-08-27",
+      "conf": 93.265579,
+      "bbox": [
+        433,
+        1941,
+        115,
+        22
+      ],
+      "block": 13,
+      "par": 1,
+      "line": 1,
+      "word": 3
+    },
+    {
+      "text": "/",
+      "conf": 93.252045,
+      "bbox": [
+        557,
+        1941,
+        8,
+        21
+      ],
+      "block": 13,
+      "par": 1,
+      "line": 1,
+      "word": 4
+    },
+    {
+      "text": "60294417.",
+      "conf": 93.104843,
+      "bbox": [
+        574,
+        1941,
+        133,
+        22
+      ],
+      "block": 13,
+      "par": 1,
+      "line": 1,
+      "word": 5
+    },
+    {
+      "text": "IBAN",
+      "conf": 89.128647,
+      "bbox": [
+        728,
+        1942,
+        63,
+        21
+      ],
+      "block": 13,
+      "par": 1,
+      "line": 1,
+      "word": 6
+    },
+    {
+      "text": "GB94",
+      "conf": 89.128647,
+      "bbox": [
+        802,
+        1942,
+        72,
+        22
+      ],
+      "block": 13,
+      "par": 1,
+      "line": 1,
+      "word": 7
+    },
+    {
+      "text": "SLNG",
+      "conf": 92.773033,
+      "bbox": [
+        884,
+        1942,
+        76,
+        22
+      ],
+      "block": 13,
+      "par": 1,
+      "line": 1,
+      "word": 8
+    },
+    {
+      "text": "4108",
+      "conf": 96.495422,
+      "bbox": [
+        970,
+        1943,
+        63,
+        21
+      ],
+      "block": 13,
+      "par": 1,
+      "line": 1,
+      "word": 9
+    },
+    {
+      "text": "2760",
+      "conf": 96.349144,
+      "bbox": [
+        1042,
+        1943,
+        63,
+        21
+      ],
+      "block": 13,
+      "par": 1,
+      "line": 1,
+      "word": 10
+    },
+    {
+      "text": "2944",
+      "conf": 96.349144,
+      "bbox": [
+        1115,
+        1943,
+        62,
+        22
+      ],
+      "block": 13,
+      "par": 1,
+      "line": 1,
+      "word": 11
+    },
+    {
+      "text": "17",
+      "conf": 96.895821,
+      "bbox": [
+        1189,
+        1943,
+        28,
+        21
+      ],
+      "block": 13,
+      "par": 1,
+      "line": 1,
+      "word": 12
+    },
+    {
+      "text": "Please",
+      "conf": 96.133293,
+      "bbox": [
+        220,
+        1982,
+        85,
+        23
+      ],
+      "block": 14,
+      "par": 1,
+      "line": 1,
+      "word": 1
+    },
+    {
+      "text": "quote",
+      "conf": 93.237503,
+      "bbox": [
+        315,
+        1984,
+        70,
+        26
+      ],
+      "block": 14,
+      "par": 1,
+      "line": 1,
+      "word": 2
+    },
+    {
+      "text": "INV-2026-1421",
+      "conf": 92.738098,
+      "bbox": [
+        397,
+        1984,
+        188,
+        22
+      ],
+      "block": 14,
+      "par": 1,
+      "line": 1,
+      "word": 3
+    },
+    {
+      "text": "and",
+      "conf": 93.298355,
+      "bbox": [
+        599,
+        1984,
+        46,
+        22
+      ],
+      "block": 14,
+      "par": 1,
+      "line": 1,
+      "word": 4
+    },
+    {
+      "text": "PO-85082",
+      "conf": 91.689819,
+      "bbox": [
+        657,
+        1984,
+        128,
+        22
+      ],
+      "block": 14,
+      "par": 1,
+      "line": 1,
+      "word": 5
+    },
+    {
+      "text": "with",
+      "conf": 96.418816,
+      "bbox": [
+        794,
+        1985,
+        50,
+        22
+      ],
+      "block": 14,
+      "par": 1,
+      "line": 1,
+      "word": 6
+    },
+    {
+      "text": "payment.",
+      "conf": 96.702194,
+      "bbox": [
+        855,
+        1986,
+        115,
+        27
+      ],
+      "block": 14,
+      "par": 1,
+      "line": 1,
+      "word": 7
+    },
+    {
+      "text": "Registered",
+      "conf": 96.320648,
+      "bbox": [
+        171,
+        2197,
+        92,
+        18
+      ],
+      "block": 15,
+      "par": 1,
+      "line": 1,
+      "word": 1
+    },
+    {
+      "text": "in",
+      "conf": 96.927956,
+      "bbox": [
+        270,
+        2197,
+        13,
+        14
+      ],
+      "block": 15,
+      "par": 1,
+      "line": 1,
+      "word": 2
+    },
+    {
+      "text": "England",
+      "conf": 93.104378,
+      "bbox": [
+        291,
+        2197,
+        69,
+        19
+      ],
+      "block": 15,
+      "par": 1,
+      "line": 1,
+      "word": 3
+    },
+    {
+      "text": "&",
+      "conf": 93.104378,
+      "bbox": [
+        367,
+        2197,
+        12,
+        15
+      ],
+      "block": 15,
+      "par": 1,
+      "line": 1,
+      "word": 4
+    },
+    {
+      "text": "Wales,",
+      "conf": 93.300117,
+      "bbox": [
+        385,
+        2197,
+        58,
+        17
+      ],
+      "block": 15,
+      "par": 1,
+      "line": 1,
+      "word": 5
+    },
+    {
+      "text": "OC#",
+      "conf": 93.041069,
+      "bbox": [
+        450,
+        2197,
+        40,
+        15
+      ],
+      "block": 15,
+      "par": 1,
+      "line": 1,
+      "word": 6
+    },
+    {
+      "text": "419",
+      "conf": 96.897835,
+      "bbox": [
+        495,
+        2198,
+        32,
+        14
+      ],
+      "block": 15,
+      "par": 1,
+      "line": 1,
+      "word": 7
+    },
+    {
+      "text": "8802.",
+      "conf": 96.576279,
+      "bbox": [
+        533,
+        2198,
+        47,
+        15
+      ],
+      "block": 15,
+      "par": 1,
+      "line": 1,
+      "word": 8
+    },
+    {
+      "text": "VAT",
+      "conf": 96.328201,
+      "bbox": [
+        593,
+        2198,
+        37,
+        14
+      ],
+      "block": 15,
+      "par": 1,
+      "line": 1,
+      "word": 9
+    },
+    {
+      "text": "GB",
+      "conf": 96.328201,
+      "bbox": [
+        636,
+        2198,
+        27,
+        15
+      ],
+      "block": 15,
+      "par": 1,
+      "line": 1,
+      "word": 10
+    },
+    {
+      "text": "284",
+      "conf": 96.364395,
+      "bbox": [
+        670,
+        2198,
+        31,
+        15
+      ],
+      "block": 15,
+      "par": 1,
+      "line": 1,
+      "word": 11
+    },
+    {
+      "text": "5591",
+      "conf": 94.880135,
+      "bbox": [
+        708,
+        2199,
+        39,
+        14
+      ],
+      "block": 15,
+      "par": 1,
+      "line": 1,
+      "word": 12
+    },
+    {
+      "text": "03",
+      "conf": 89.903938,
+      "bbox": [
+        756,
+        2199,
+        21,
+        14
+      ],
+      "block": 15,
+      "par": 1,
+      "line": 1,
+      "word": 13
+    }
+  ]
+}

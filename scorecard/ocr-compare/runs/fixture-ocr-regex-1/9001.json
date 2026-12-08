@@ -1,0 +1,1572 @@
+[
+  {
+    "source_file": "scan_20260814_113255.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-0997",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-0997",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=1311 y=376 px (label 'Invoice number')"
+      },
+      "client_name": {
+        "value": "Northfield Utilities Collective",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 7 at x=165 y=438 px (label 'BILL TO')"
+      },
+      "engagement_ref": {
+        "value": "SOW-2026-008",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 7 at x=1307 y=412 px (label 'Engagement')"
+      },
+      "purchase_order": {
+        "value": "PO-23236",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 23 at x=513 y=1321 px (label 'Please quote')"
+      },
+      "billing_period": {
+        "value": "2026-06",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 9 at x=1357 y=489 px (label 'Billing period')"
+      },
+      "issue_date": {
+        "value": "2026-07-09",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 10 at x=1333 y=525 px (label 'Issue date')"
+      },
+      "due_date": {
+        "value": "2026-08-08",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 11 at x=1300 y=562 px (label 'Payment due')"
+      },
+      "subtotal": {
+        "value": "77485.32",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 16 at x=1367 y=901 px (label 'Subtotal')"
+      },
+      "retainer_credit": {
+        "value": "-13466.99",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 17 at x=1359 y=951 px (label 'Less retainer applied on account')"
+      },
+      "net_amount": {
+        "value": "64018.33",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 18 at x=1368 y=1001 px (label 'Net')"
+      },
+      "tax_amount": {
+        "value": "12803.67",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 19 at x=1370 y=1051 px (label 'VAT at 20%')"
+      },
+      "total_due": {
+        "value": "76822.00",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 20 at x=1333 y=1112 px (label 'TOTAL DUE')"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 21 at x=338 y=1258 px (label 'Payment terms')"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_113535.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1001",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1001",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 5 at x=1332 y=396 px (label 'Invoice number')"
+      },
+      "client_name": {
+        "value": "Northfield Utilities Collective",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=185 y=421 px (label 'BILL TO')"
+      },
+      "engagement_ref": {
+        "value": "SOW-2026-008",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=1327 y=431 px (label 'Engagement')"
+      },
+      "purchase_order": {
+        "value": "PO-57568",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 7 at x=1384 y=468 px (label 'Purchase order')"
+      },
+      "billing_period": {
+        "value": "2026-07",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 8 at x=1384 y=505 px (label 'Billing period')"
+      },
+      "issue_date": {
+        "value": "2026-08-07",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 9 at x=1317 y=540 px (label 'Issue date')"
+      },
+      "due_date": {
+        "value": "2026-09-06",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 10 at x=1276 y=575 px (label 'Payment due')"
+      },
+      "subtotal": {
+        "value": "73113.93",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 16 at x=1373 y=962 px (label 'Subtotal')"
+      },
+      "retainer_credit": {
+        "value": "-12199.85",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 17 at x=1364 y=1012 px (label 'Less retainer applied on account')"
+      },
+      "net_amount": {
+        "value": "60914.08",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 18 at x=1371 y=1047 px (label 'Net')"
+      },
+      "tax_amount": {
+        "value": "12182.82",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 19 at x=1373 y=1112 px (label 'VAT at 20%')"
+      },
+      "total_due": {
+        "value": "73096.90",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 20 at x=1333 y=1172 px (label 'TOTAL DUE')"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 21 at x=335 y=1288 px (label 'Payment terms')"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_113730.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1025",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1025",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=1322 y=389 px (label 'Invoice number')"
+      },
+      "client_name": {
+        "value": "Merrivale Media Corporation",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 7 at x=176 y=429 px (label 'BILL TO')"
+      },
+      "engagement_ref": {
+        "value": "SOW-2026-009",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 7 at x=1318 y=425 px (label 'Engagement')"
+      },
+      "purchase_order": {
+        "value": "PO-30384",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 23 at x=511 y=1317 px (label 'Please quote')"
+      },
+      "billing_period": {
+        "value": "2026-07",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 9 at x=1375 y=497 px (label 'Billing period')"
+      },
+      "issue_date": {
+        "value": "2026-08-07",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 10 at x=1309 y=533 px (label 'Issue date')"
+      },
+      "due_date": {
+        "value": "2026-09-06",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 11 at x=1268 y=569 px (label 'Payment due')"
+      },
+      "subtotal": {
+        "value": "50184.93",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 16 at x=1371 y=910 px (label 'Subtotal')"
+      },
+      "retainer_credit": {
+        "value": "-7655.26",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 17 at x=1376 y=960 px (label 'Less retainer applied on account')"
+      },
+      "net_amount": {
+        "value": "42529.67",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 18 at x=1370 y=1010 px (label 'Net')"
+      },
+      "tax_amount": {
+        "value": "8505.93",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 19 at x=1384 y=1060 px (label 'VAT at 20%')"
+      },
+      "total_due": {
+        "value": "51035.60",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 20 at x=1334 y=1121 px (label 'TOTAL DUE')"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 21 at x=336 y=1250 px (label 'Payment terms')"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_114181.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1065",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1065",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 5 at x=1324 y=390 px (label 'Invoice number')"
+      },
+      "client_name": {
+        "value": "Fernhollow Utilities Collective",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=177 y=428 px (label 'BILL TO')"
+      },
+      "engagement_ref": {
+        "value": "SOW-2025-012",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=1319 y=426 px (label 'Engagement')"
+      },
+      "purchase_order": {
+        "value": "PO-48066",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 22 at x=510 y=1317 px (label 'Please quote')"
+      },
+      "billing_period": {
+        "value": "2026-07",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 8 at x=1376 y=498 px (label 'Billing period')"
+      },
+      "issue_date": {
+        "value": "2026-08-04",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 9 at x=1310 y=534 px (label 'Issue date')"
+      },
+      "due_date": {
+        "value": "2026-09-03",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 10 at x=1269 y=570 px (label 'Payment due')"
+      },
+      "subtotal": {
+        "value": "21813.75",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 15 at x=1371 y=911 px (label 'Subtotal')"
+      },
+      "retainer_credit": {
+        "value": "-3800.22",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 16 at x=1376 y=961 px (label 'Less retainer applied on account')"
+      },
+      "net_amount": {
+        "value": "18013.53",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 17 at x=1372 y=1011 px (label 'Net')"
+      },
+      "tax_amount": {
+        "value": "3602.71",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 18 at x=1385 y=1061 px (label 'VAT at 20%')"
+      },
+      "total_due": {
+        "value": "21616.24",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 19 at x=1333 y=1122 px (label 'TOTAL DUE')"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 20 at x=336 y=1250 px (label 'Payment terms')"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_114881.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1241",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1241",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 5 at x=1319 y=387 px (label 'Invoice number')"
+      },
+      "client_name": {
+        "value": "Northfield Utilities Collective",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=172 y=426 px (label 'BILL TO')"
+      },
+      "engagement_ref": {
+        "value": "SOW-2026-020",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=1314 y=423 px (label 'Engagement')"
+      },
+      "purchase_order": {
+        "value": "PO-36529",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 22 at x=511 y=1319 px (label 'Please quote')"
+      },
+      "billing_period": {
+        "value": "2026-06",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 8 at x=1364 y=495 px (label 'Billing period')"
+      },
+      "issue_date": {
+        "value": "2026-07-07",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 9 at x=1340 y=531 px (label 'Issue date')"
+      },
+      "due_date": {
+        "value": "2026-08-06",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 10 at x=1306 y=567 px (label 'Payment due')"
+      },
+      "subtotal": {
+        "value": "24774.41",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 15 at x=1369 y=908 px (label 'Subtotal')"
+      },
+      "retainer_credit": {
+        "value": "-3443.33",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 16 at x=1375 y=958 px (label 'Less retainer applied on account')"
+      },
+      "net_amount": {
+        "value": "21331.08",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 17 at x=1369 y=1008 px (label 'Net')"
+      },
+      "tax_amount": {
+        "value": "4266.22",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 18 at x=1383 y=1058 px (label 'VAT at 20%')"
+      },
+      "total_due": {
+        "value": "25597.30",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 19 at x=1333 y=1119 px (label 'TOTAL DUE')"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 20 at x=337 y=1253 px (label 'Payment terms')"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_115702.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1245",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1245",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 5 at x=1315 y=384 px (label 'Invoice number')"
+      },
+      "client_name": {
+        "value": "Northfield Utilities Collective",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=168 y=435 px (label 'BILL TO')"
+      },
+      "engagement_ref": {
+        "value": "SOW-2026-020",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=1311 y=419 px (label 'Engagement')"
+      },
+      "purchase_order": {
+        "value": "PO-92796",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 22 at x=512 y=1320 px (label 'Please quote')"
+      },
+      "billing_period": {
+        "value": "2026-07",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 8 at x=1369 y=492 px (label 'Billing period')"
+      },
+      "issue_date": {
+        "value": "2026-08-05",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 9 at x=1303 y=529 px (label 'Issue date')"
+      },
+      "due_date": {
+        "value": "2026-09-04",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 10 at x=1262 y=565 px (label 'Payment due')"
+      },
+      "subtotal": {
+        "value": "33953.82",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 15 at x=1368 y=904 px (label 'Subtotal')"
+      },
+      "retainer_credit": {
+        "value": "-6343.24",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 16 at x=1374 y=954 px (label 'Less retainer applied on account')"
+      },
+      "net_amount": {
+        "value": "27610.58",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 17 at x=1369 y=1004 px (label 'Net')"
+      },
+      "tax_amount": {
+        "value": null,
+        "confidence": "unreadable",
+        "reason": "not found on page"
+      },
+      "total_due": {
+        "value": "33132.70",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 19 at x=1333 y=1115 px (label 'TOTAL DUE')"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 20 at x=337 y=1255 px (label 'Payment terms')"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_115939.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1325",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1325",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 5 at x=1309 y=379 px (label 'Invoice number')"
+      },
+      "client_name": {
+        "value": "Pentland Insurance Corporation",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=164 y=439 px (label 'BILL TO')"
+      },
+      "engagement_ref": {
+        "value": "SOW-2025-022",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=1306 y=411 px (label 'Engagement')"
+      },
+      "purchase_order": {
+        "value": "PO-38292",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 22 at x=513 y=1321 px (label 'Please quote')"
+      },
+      "billing_period": {
+        "value": "2026-05",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 8 at x=1367 y=488 px (label 'Billing period')"
+      },
+      "issue_date": {
+        "value": "2026-06-05",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 9 at x=1325 y=525 px (label 'Issue date')"
+      },
+      "due_date": {
+        "value": "2026-07-05",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 10 at x=1333 y=561 px (label 'Payment due')"
+      },
+      "subtotal": {
+        "value": "41155.16",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 15 at x=1366 y=900 px (label 'Subtotal')"
+      },
+      "retainer_credit": {
+        "value": "-3375.58",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 16 at x=1372 y=950 px (label 'Less retainer applied on account')"
+      },
+      "net_amount": {
+        "value": "37779.58",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 17 at x=1368 y=1000 px (label 'Net')"
+      },
+      "tax_amount": {
+        "value": "7555.92",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 18 at x=1383 y=1050 px (label 'VAT at 20%')"
+      },
+      "total_due": {
+        "value": "45335.50",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 19 at x=1332 y=1111 px (label 'TOTAL DUE')"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 20 at x=338 y=1258 px (label 'Payment terms')"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_116446.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1329",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1329",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 7 at x=1326 y=392 px (label 'Invoice number')"
+      },
+      "client_name": {
+        "value": "Pentland Insurance Corporation",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 8 at x=179 y=426 px (label 'BILL TO')"
+      },
+      "engagement_ref": {
+        "value": "SOW-2025-022",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 8 at x=1321 y=427 px (label 'Engagement')"
+      },
+      "purchase_order": {
+        "value": "PO-56729",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 24 at x=510 y=1316 px (label 'Please quote')"
+      },
+      "billing_period": {
+        "value": "2026-06",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 10 at x=1370 y=500 px (label 'Billing period')"
+      },
+      "issue_date": {
+        "value": "2026-07-08",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 11 at x=1346 y=536 px (label 'Issue date')"
+      },
+      "due_date": {
+        "value": "2026-08-07",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 12 at x=1311 y=572 px (label 'Payment due')"
+      },
+      "subtotal": {
+        "value": "23830.62",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 17 at x=1371 y=913 px (label 'Subtotal')"
+      },
+      "retainer_credit": {
+        "value": "-5077.87",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 18 at x=1377 y=963 px (label 'Less retainer applied on account')"
+      },
+      "net_amount": {
+        "value": "18752.75",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 19 at x=1373 y=1013 px (label 'Net')"
+      },
+      "tax_amount": {
+        "value": "3750.55",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 20 at x=1385 y=1063 px (label 'VAT at 20%')"
+      },
+      "total_due": {
+        "value": "22503.30",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 21 at x=1333 y=1124 px (label 'TOTAL DUE')"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 22 at x=336 y=1248 px (label 'Payment terms')"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_117034.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1357",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1357",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 16 at x=1325 y=391 px (label 'Invoice number')"
+      },
+      "client_name": {
+        "value": "Merrivale Media Corporation",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 7 at x=178 y=427 px (label 'BILL TO')"
+      },
+      "engagement_ref": {
+        "value": "SOW-2026-024",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 17 at x=1317 y=417 px (label 'Engagement')"
+      },
+      "purchase_order": {
+        "value": "PO-57293",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 18 at x=1377 y=463 px (label 'Purchase order')"
+      },
+      "billing_period": {
+        "value": "2026-05",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 19 at x=1380 y=499 px (label 'Billing period')"
+      },
+      "issue_date": {
+        "value": "2026-06-03",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 20 at x=1337 y=535 px (label 'Issue date')"
+      },
+      "due_date": {
+        "value": "2026-07-03",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 21 at x=1345 y=571 px (label 'Payment due')"
+      },
+      "subtotal": {
+        "value": "32751.78",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 30 at x=1371 y=912 px (label 'Subtotal')"
+      },
+      "retainer_credit": {
+        "value": "-1562.86",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 31 at x=1376 y=962 px (label 'Less retainer applied on account')"
+      },
+      "net_amount": {
+        "value": "31188.92",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 32 at x=1371 y=1012 px (label 'Net')"
+      },
+      "tax_amount": {
+        "value": "6237.78",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 33 at x=1384 y=1062 px (label 'VAT at 20%')"
+      },
+      "total_due": {
+        "value": "37426.70",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 34 at x=1334 y=1123 px (label 'TOTAL DUE')"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 26 at x=336 y=1249 px (label 'Payment terms')"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_117627.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1365",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1365",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 15 at x=1327 y=392 px (label 'Invoice number')"
+      },
+      "client_name": {
+        "value": "Merrivale Media Corporation",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 7 at x=179 y=426 px (label 'BILL TO')"
+      },
+      "engagement_ref": {
+        "value": "SOW-2026-024",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 16 at x=1322 y=428 px (label 'Engagement')"
+      },
+      "purchase_order": {
+        "value": "PO-36361",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 17 at x=1379 y=464 px (label 'Purchase order')"
+      },
+      "billing_period": {
+        "value": "2026-07",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 18 at x=1379 y=500 px (label 'Billing period')"
+      },
+      "issue_date": {
+        "value": "2026-08-04",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 19 at x=1312 y=536 px (label 'Issue date')"
+      },
+      "due_date": {
+        "value": "2026-09-03",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 20 at x=1271 y=572 px (label 'Payment due')"
+      },
+      "subtotal": {
+        "value": "45528.88",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 25 at x=1371 y=914 px (label 'Subtotal')"
+      },
+      "retainer_credit": {
+        "value": "-4140.30",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 26 at x=1377 y=964 px (label 'Less retainer applied on account')"
+      },
+      "net_amount": {
+        "value": "41388.58",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 27 at x=1370 y=1014 px (label 'Net')"
+      },
+      "tax_amount": {
+        "value": "8277.72",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 28 at x=1385 y=1064 px (label 'VAT at 20%')"
+      },
+      "total_due": {
+        "value": "49666.30",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 30 at x=1333 y=1124 px (label 'TOTAL DUE')"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 29 at x=336 y=1248 px (label 'Payment terms')"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_117959.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1389",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1389",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=1311 y=380 px (label 'Invoice number')"
+      },
+      "client_name": {
+        "value": "Fermhollow Utilities Collective",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 7 at x=165 y=438 px (label 'BILL TO')"
+      },
+      "engagement_ref": {
+        "value": "SOW-2025-025",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 7 at x=1307 y=412 px (label 'Engagement')"
+      },
+      "purchase_order": {
+        "value": "PO-25347",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 24 at x=513 y=1365 px (label 'Please quote')"
+      },
+      "billing_period": {
+        "value": "2026-05",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 9 at x=1368 y=489 px (label 'Billing period')"
+      },
+      "issue_date": {
+        "value": "2026-06-07",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 10 at x=1326 y=526 px (label 'Issue date')"
+      },
+      "due_date": {
+        "value": "2026-07-07",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 11 at x=1334 y=562 px (label 'Payment due')"
+      },
+      "subtotal": {
+        "value": "21958.89",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 17 at x=1367 y=945 px (label 'Subtotal')"
+      },
+      "retainer_credit": {
+        "value": "-4665.81",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 18 at x=1373 y=995 px (label 'Less retainer applied on account')"
+      },
+      "net_amount": {
+        "value": "17293.08",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 19 at x=1370 y=1046 px (label 'Net')"
+      },
+      "tax_amount": {
+        "value": "3458.62",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 20 at x=1384 y=1096 px (label 'VAT at 20%')"
+      },
+      "total_due": {
+        "value": "20751.70",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 21 at x=1333 y=1156 px (label 'TOTAL DUE')"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 22 at x=338 y=1302 px (label 'Payment terms')"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_118435.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1397",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1397",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=1311 y=380 px (label 'Invoice number')"
+      },
+      "client_name": {
+        "value": "Fernhollow Utilities Collective",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 7 at x=165 y=438 px (label 'BILL TO')"
+      },
+      "engagement_ref": {
+        "value": "SOW-2025-025",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 7 at x=1307 y=412 px (label 'Engagement')"
+      },
+      "purchase_order": {
+        "value": "PO-73082",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 24 at x=513 y=1365 px (label 'Please quote')"
+      },
+      "billing_period": {
+        "value": "2026-07",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 9 at x=1365 y=489 px (label 'Billing period')"
+      },
+      "issue_date": {
+        "value": "2026-08-04",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 10 at x=1299 y=526 px (label 'Issue date')"
+      },
+      "due_date": {
+        "value": "2026-09-03",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 11 at x=1259 y=562 px (label 'Payment due')"
+      },
+      "subtotal": {
+        "value": "33370.21",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 17 at x=1368 y=945 px (label 'Subtotal')"
+      },
+      "retainer_credit": {
+        "value": "-3324.04",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 18 at x=1373 y=995 px (label 'Less retainer applied on account')"
+      },
+      "net_amount": {
+        "value": "30046.17",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 19 at x=1369 y=1046 px (label 'Net')"
+      },
+      "tax_amount": {
+        "value": "6009.23",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 20 at x=1383 y=1096 px (label 'VAT at 20%')"
+      },
+      "total_due": {
+        "value": "36055.40",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 21 at x=1334 y=1156 px (label 'TOTAL DUE')"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 22 at x=338 y=1302 px (label 'Payment terms')"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_118746.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1417",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1417",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 5 at x=1319 y=386 px (label 'Invoice number')"
+      },
+      "client_name": {
+        "value": "Oakhaven Retail Group",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=171 y=432 px (label 'BILL TO')"
+      },
+      "engagement_ref": {
+        "value": "SOW-2026-026",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=1314 y=418 px (label 'Engagement')"
+      },
+      "purchase_order": {
+        "value": "PO-40560",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 22 at x=511 y=1319 px (label 'Please quote')"
+      },
+      "billing_period": {
+        "value": "2026-05",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 8 at x=1374 y=495 px (label 'Billing period')"
+      },
+      "issue_date": {
+        "value": "2026-06-04",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 9 at x=1332 y=531 px (label 'Issue date')"
+      },
+      "due_date": {
+        "value": "2026-07-04",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 10 at x=1340 y=567 px (label 'Payment due')"
+      },
+      "subtotal": {
+        "value": "42373.18",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 15 at x=1368 y=907 px (label 'Subtotal')"
+      },
+      "retainer_credit": {
+        "value": "-7039.76",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 16 at x=1375 y=957 px (label 'Less retainer applied on account')"
+      },
+      "net_amount": {
+        "value": "35333.42",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 17 at x=1370 y=1007 px (label 'Net')"
+      },
+      "tax_amount": {
+        "value": "7066.68",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 18 at x=1384 y=1057 px (label 'VAT at 20%')"
+      },
+      "total_due": {
+        "value": "42400.10",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 19 at x=1333 y=1118 px (label 'TOTAL DUE')"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 20 at x=337 y=1253 px (label 'Payment terms')"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_119640.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1421",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1421",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 10 at x=1217 y=590 px (label 'Invoice number')"
+      },
+      "client_name": {
+        "value": "Oakhaven Retail Group",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 7 at x=224 y=453 px (label 'BILL TO')"
+      },
+      "engagement_ref": {
+        "value": "SOW-2026-026",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 11 at x=1210 y=650 px (label 'Engagement')"
+      },
+      "purchase_order": {
+        "value": "PO-85082",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 12 at x=1289 y=713 px (label 'Purchase order')"
+      },
+      "billing_period": {
+        "value": "2026-06",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 13 at x=1278 y=774 px (label 'Billing period')"
+      },
+      "issue_date": {
+        "value": "2026-07-03",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 14 at x=1244 y=835 px (label 'Issue date')"
+      },
+      "due_date": {
+        "value": "2026-08-02",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 15 at x=1197 y=897 px (label 'Payment due')"
+      },
+      "subtotal": {
+        "value": "64503.10",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 22 at x=1289 y=1457 px (label 'Subtotal')"
+      },
+      "retainer_credit": {
+        "value": "-13688.35",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 23 at x=1278 y=1522 px (label 'Less retainer applied on account')"
+      },
+      "net_amount": {
+        "value": "50814.75",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 24 at x=1289 y=1587 px (label 'Net')"
+      },
+      "tax_amount": {
+        "value": "10162.95",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 25 at x=1290 y=1652 px (label 'VAT at 20%')"
+      },
+      "total_due": {
+        "value": "60977.70",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 26 at x=1240 y=1730 px (label 'TOTAL DUE')"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 27 at x=430 y=1897 px (label 'Payment terms')"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_120227.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1449",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1449",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 5 at x=1321 y=375 px (label 'Invoice number')"
+      },
+      "client_name": {
+        "value": "Havelock Energy Holdings",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=175 y=438 px (label 'BILL TO')"
+      },
+      "engagement_ref": {
+        "value": "SOW-2025-027",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=1317 y=411 px (label 'Engagement')"
+      },
+      "purchase_order": {
+        "value": null,
+        "confidence": "unreadable",
+        "reason": "not found on page"
+      },
+      "billing_period": {
+        "value": "2026-05",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 8 at x=1378 y=488 px (label 'Billing period')"
+      },
+      "issue_date": {
+        "value": "2026-06-09",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 9 at x=1336 y=525 px (label 'Issue date')"
+      },
+      "due_date": {
+        "value": "2026-07-09",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 10 at x=1344 y=561 px (label 'Payment due')"
+      },
+      "subtotal": {
+        "value": null,
+        "confidence": "unreadable",
+        "reason": "not found on page"
+      },
+      "retainer_credit": {
+        "value": null,
+        "confidence": "unreadable",
+        "reason": "not found on page"
+      },
+      "net_amount": {
+        "value": null,
+        "confidence": "unreadable",
+        "reason": "not found on page"
+      },
+      "tax_amount": {
+        "value": null,
+        "confidence": "unreadable",
+        "reason": "not found on page"
+      },
+      "total_due": {
+        "value": null,
+        "confidence": "unreadable",
+        "reason": "not found on page"
+      },
+      "payment_terms": {
+        "value": null,
+        "confidence": "unreadable",
+        "reason": "not found on page"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_120932.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1453",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1453",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 5 at x=1318 y=386 px (label 'Invoice number')"
+      },
+      "client_name": {
+        "value": "Havelock Energy Holdings",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=171 y=433 px (label 'BILL TO')"
+      },
+      "engagement_ref": {
+        "value": "SOW-2025-027",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=1313 y=422 px (label 'Engagement')"
+      },
+      "purchase_order": {
+        "value": "PO-16862",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 23 at x=512 y=1363 px (label 'Please quote')"
+      },
+      "billing_period": {
+        "value": "2026-06",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 8 at x=1363 y=494 px (label 'Billing period')"
+      },
+      "issue_date": {
+        "value": "2026-07-06",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 9 at x=1339 y=530 px (label 'Issue date')"
+      },
+      "due_date": {
+        "value": "2026-08-05",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 10 at x=1305 y=566 px (label 'Payment due')"
+      },
+      "subtotal": {
+        "value": "78915.91",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 16 at x=1369 y=951 px (label 'Subtotal')"
+      },
+      "retainer_credit": {
+        "value": "-16266.24",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 17 at x=1361 y=1001 px (label 'Less retainer applied on account')"
+      },
+      "net_amount": {
+        "value": "62649.67",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 18 at x=1370 y=1052 px (label 'Net')"
+      },
+      "tax_amount": {
+        "value": "12529.93",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 19 at x=1372 y=1102 px (label 'VAT at 20%')"
+      },
+      "total_due": {
+        "value": "75179.60",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 20 at x=1333 y=1162 px (label 'TOTAL DUE')"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 21 at x=337 y=1297 px (label 'Payment terms')"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_121455.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1457",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1457",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 5 at x=1327 y=393 px (label 'Invoice number')"
+      },
+      "client_name": {
+        "value": "Havelock Energy Holdings",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=180 y=425 px (label 'BILL TO')"
+      },
+      "engagement_ref": {
+        "value": "SOW-2025-027",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=1323 y=428 px (label 'Engagement')"
+      },
+      "purchase_order": {
+        "value": "PO-31562",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 22 at x=510 y=1315 px (label 'Please quote')"
+      },
+      "billing_period": {
+        "value": "2026-07",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 8 at x=1379 y=501 px (label 'Billing period')"
+      },
+      "issue_date": {
+        "value": "2026-08-07",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 9 at x=1313 y=537 px (label 'Issue date')"
+      },
+      "due_date": {
+        "value": "2026-09-06",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 10 at x=1267 y=572 px (label 'Payment due')"
+      },
+      "subtotal": {
+        "value": "80073.47",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 15 at x=1372 y=914 px (label 'Subtotal')"
+      },
+      "retainer_credit": {
+        "value": "-16020.55",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 16 at x=1363 y=964 px (label 'Less retainer applied on account')"
+      },
+      "net_amount": {
+        "value": "64052.92",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 17 at x=1371 y=1000 px (label 'Net')"
+      },
+      "tax_amount": {
+        "value": "12810.58",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 18 at x=1373 y=1064 px (label 'VAT at 20%')"
+      },
+      "total_due": {
+        "value": "76863.50",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 19 at x=1334 y=1125 px (label 'TOTAL DUE')"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 20 at x=336 y=1247 px (label 'Payment terms')"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_121846.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1477",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1477",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=1322 y=389 px (label 'Invoice number')"
+      },
+      "client_name": {
+        "value": "Pentland Insurance Corporation",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 7 at x=176 y=429 px (label 'BILL TO')"
+      },
+      "engagement_ref": {
+        "value": "SOW-2026-028",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 7 at x=1318 y=425 px (label 'Engagement')"
+      },
+      "purchase_order": {
+        "value": "PO-70866",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 24 at x=511 y=1361 px (label 'Please quote')"
+      },
+      "billing_period": {
+        "value": "2026-06",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 9 at x=1367 y=497 px (label 'Billing period')"
+      },
+      "issue_date": {
+        "value": "2026-07-06",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 10 at x=1343 y=533 px (label 'Issue date')"
+      },
+      "due_date": {
+        "value": "2026-08-05",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 11 at x=1309 y=569 px (label 'Payment due')"
+      },
+      "subtotal": {
+        "value": "54958.36",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 17 at x=1371 y=954 px (label 'Subtotal')"
+      },
+      "retainer_credit": {
+        "value": "-5881.86",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 18 at x=1376 y=1004 px (label 'Less retainer applied on account')"
+      },
+      "net_amount": {
+        "value": "49076.50",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 19 at x=1369 y=1055 px (label 'Net')"
+      },
+      "tax_amount": {
+        "value": "9815.30",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 20 at x=1384 y=1105 px (label 'VAT at 20%')"
+      },
+      "total_due": {
+        "value": "58891.80",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 21 at x=1334 y=1165 px (label 'TOTAL DUE')"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 22 at x=336 y=1294 px (label 'Payment terms')"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_122697.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "remittance",
+    "document_id": "REM-2026-3835",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "remittance_ref": {
+        "value": "REM-2026-3835",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 5 at x=1304 y=385 px (label 'Advice number')"
+      },
+      "client_name": {
+        "value": "Vantage Financial Collective",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=169 y=431 px (label 'PAYMENT RECEIVED FROM')"
+      },
+      "payment_date": {
+        "value": "2026-08-24",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=1304 y=422 px (label 'Payment date')"
+      },
+      "amount_paid": {
+        "value": "32765.20",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 10 at x=1331 y=744 px (label 'TOTAL PAID')"
+      },
+      "invoices_settled": {
+        "value": [
+          "INV-2026-1285"
+        ],
+        "confidence": "high",
+        "evidence": "page 1, OCR line 9 at x=172 y=655 px (label 'INVOICE ... SETTLED')"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_123327.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "remittance",
+    "document_id": "REM-2026-5863",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "remittance_ref": {
+        "value": "REM-2026-5863",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 8 at x=1317 y=394 px (label 'Advice number')"
+      },
+      "client_name": {
+        "value": "Merrivale Media Corporation",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 9 at x=183 y=420 px (label 'PAYMENT RECEIVED FROM')"
+      },
+      "payment_date": {
+        "value": "2026-08-20",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 9 at x=1316 y=430 px (label 'Payment date')"
+      },
+      "amount_paid": {
+        "value": "153317.90",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 18 at x=1320 y=837 px (label 'TOTAL PAID')"
+      },
+      "invoices_settled": {
+        "value": [
+          "INV-2026-1509",
+          "INV-2026-1361",
+          "INV-2026-1021"
+        ],
+        "confidence": "high",
+        "evidence": "page 1, OCR line 12 at x=181 y=645 px (label 'INVOICE ... SETTLED')"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_123526.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "remittance",
+    "document_id": "REM-2026-6547",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "remittance_ref": {
+        "value": "REM-2026-6547",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 8 at x=1312 y=391 px (label 'Advice number')"
+      },
+      "client_name": {
+        "value": "Fernhollow Utilities Collective",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 9 at x=179 y=424 px (label 'PAYMENT RECEIVED FROM')"
+      },
+      "payment_date": {
+        "value": "2026-08-15",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 9 at x=1312 y=427 px (label 'Payment date')"
+      },
+      "amount_paid": {
+        "value": "246969.50",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 15 at x=1316 y=834 px (label 'TOTAL PAID')"
+      },
+      "invoices_settled": {
+        "value": [
+          "INV-2026-1389",
+          "INV-2026-1393",
+          "INV-2026-1521"
+        ],
+        "confidence": "high",
+        "evidence": "page 1, OCR line 12 at x=177 y=649 px (label 'INVOICE ... SETTLED')"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_123933.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "remittance",
+    "document_id": "REM-2026-6553",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "remittance_ref": {
+        "value": "REM-2026-6553",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 10 at x=1302 y=384 px (label 'Advice number')"
+      },
+      "client_name": {
+        "value": "Dunmarch Maritime Group",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 7 at x=169 y=427 px (label 'PAYMENT RECEIVED FROM')"
+      },
+      "payment_date": {
+        "value": "2026-08-31",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 11 at x=1302 y=421 px (label 'Payment date')"
+      },
+      "amount_paid": {
+        "value": "250045.94",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 17 at x=1312 y=827 px (label 'TOTAL PAID')"
+      },
+      "invoices_settled": {
+        "value": [
+          "INV-2026-1045",
+          "INV-2026-1073",
+          "INV-2026-1049"
+        ],
+        "confidence": "high",
+        "evidence": "page 1, OCR line 14 at x=171 y=656 px (label 'INVOICE ... SETTLED')"
+      }
+    }
+  }
+]

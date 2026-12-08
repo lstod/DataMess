@@ -1,0 +1,537 @@
+{
+  "ts": "2026-12-08T05:44:09.066Z",
+  "seed": 42,
+  "source_file": "scan_20260814_113255.pdf",
+  "page": 1,
+  "page_sha256": "eb06d0335e86186e1d38fd26975e59a83f28c1bf30a8d4590564b32393ce379f",
+  "tesseract_version": "tesseract 5.5.0",
+  "image_id": "sha256:d5d7c95cfda7252efe70bb52bcd93b7b0909a9ec11dbb1422e25f8e142cd9e4d",
+  "psm": 3,
+  "oem": 1,
+  "dpi": 200,
+  "attempts": 1,
+  "tsv_sha256": "5b73287a674ede453d3e3a2b9dad456bb5c5df966c7290a96c02594d5513c5cf",
+  "wall_s": 0.929,
+  "engine_wall_s": 0.444,
+  "cpu_s": 0.459,
+  "load1": 6.12,
+  "text": "CITY OF LONDON PARKING :\nBay 41, Aldermanbury Square =\n09/08/2026 14:00\nbales . oe\nTariff B 2h 30m 11.40\nTOTAL 11.40\nCARD VISA ****4417 CONTACTLESS\nVAT INCLUDED WHERE APPLICABLE",
+  "lines": [
+    {
+      "n": 1,
+      "x": 200,
+      "y": 292,
+      "text": "CITY OF LONDON PARKING :",
+      "confs": [
+        97,
+        96,
+        97,
+        80,
+        49
+      ]
+    },
+    {
+      "n": 2,
+      "x": 200,
+      "y": 333,
+      "text": "Bay 41, Aldermanbury Square =",
+      "confs": [
+        96,
+        93,
+        93,
+        96,
+        42
+      ]
+    },
+    {
+      "n": 3,
+      "x": 202,
+      "y": 362,
+      "text": "09/08/2026 14:00",
+      "confs": [
+        84,
+        84
+      ]
+    },
+    {
+      "n": 4,
+      "x": 612,
+      "y": 404,
+      "text": "bales . oe",
+      "confs": [
+        24,
+        52,
+        57
+      ]
+    },
+    {
+      "n": 5,
+      "x": 201,
+      "y": 448,
+      "text": "Tariff B 2h 30m 11.40",
+      "confs": [
+        90,
+        92,
+        95,
+        96,
+        96
+      ]
+    },
+    {
+      "n": 6,
+      "x": 196,
+      "y": 532,
+      "text": "TOTAL 11.40",
+      "confs": [
+        95,
+        95
+      ]
+    },
+    {
+      "n": 7,
+      "x": 202,
+      "y": 590,
+      "text": "CARD VISA ****4417 CONTACTLESS",
+      "confs": [
+        96,
+        92,
+        92,
+        83
+      ]
+    },
+    {
+      "n": 8,
+      "x": 201,
+      "y": 620,
+      "text": "VAT INCLUDED WHERE APPLICABLE",
+      "confs": [
+        97,
+        96,
+        95,
+        96
+      ]
+    }
+  ],
+  "words": [
+    {
+      "text": "CITY",
+      "conf": 96.709167,
+      "bbox": [
+        200,
+        298,
+        76,
+        22
+      ],
+      "block": 1,
+      "par": 1,
+      "line": 1,
+      "word": 1
+    },
+    {
+      "text": "OF",
+      "conf": 96.416389,
+      "bbox": [
+        292,
+        299,
+        38,
+        20
+      ],
+      "block": 1,
+      "par": 1,
+      "line": 1,
+      "word": 2
+    },
+    {
+      "text": "LONDON",
+      "conf": 96.570374,
+      "bbox": [
+        347,
+        297,
+        112,
+        22
+      ],
+      "block": 1,
+      "par": 1,
+      "line": 1,
+      "word": 3
+    },
+    {
+      "text": "PARKING",
+      "conf": 79.654831,
+      "bbox": [
+        476,
+        292,
+        143,
+        27
+      ],
+      "block": 1,
+      "par": 1,
+      "line": 1,
+      "word": 4
+    },
+    {
+      "text": ":",
+      "conf": 48.636314,
+      "bbox": [
+        1566,
+        297,
+        4,
+        3
+      ],
+      "block": 1,
+      "par": 1,
+      "line": 1,
+      "word": 5
+    },
+    {
+      "text": "Bay",
+      "conf": 96.33387,
+      "bbox": [
+        200,
+        337,
+        42,
+        19
+      ],
+      "block": 1,
+      "par": 1,
+      "line": 2,
+      "word": 1
+    },
+    {
+      "text": "41,",
+      "conf": 93.300797,
+      "bbox": [
+        255,
+        336,
+        35,
+        19
+      ],
+      "block": 1,
+      "par": 1,
+      "line": 2,
+      "word": 2
+    },
+    {
+      "text": "Aldermanbury",
+      "conf": 92.512352,
+      "bbox": [
+        307,
+        334,
+        161,
+        21
+      ],
+      "block": 1,
+      "par": 1,
+      "line": 2,
+      "word": 3
+    },
+    {
+      "text": "Square",
+      "conf": 96.460892,
+      "bbox": [
+        481,
+        335,
+        79,
+        20
+      ],
+      "block": 1,
+      "par": 1,
+      "line": 2,
+      "word": 4
+    },
+    {
+      "text": "=",
+      "conf": 42.359852,
+      "bbox": [
+        878,
+        333,
+        5,
+        5
+      ],
+      "block": 1,
+      "par": 1,
+      "line": 2,
+      "word": 5
+    },
+    {
+      "text": "09/08/2026",
+      "conf": 83.562965,
+      "bbox": [
+        202,
+        362,
+        132,
+        26
+      ],
+      "block": 1,
+      "par": 1,
+      "line": 3,
+      "word": 1
+    },
+    {
+      "text": "14:00",
+      "conf": 83.562965,
+      "bbox": [
+        376,
+        368,
+        64,
+        18
+      ],
+      "block": 1,
+      "par": 1,
+      "line": 3,
+      "word": 2
+    },
+    {
+      "text": "bales",
+      "conf": 24.31529,
+      "bbox": [
+        612,
+        404,
+        45,
+        28
+      ],
+      "block": 3,
+      "par": 1,
+      "line": 1,
+      "word": 1
+    },
+    {
+      "text": ".",
+      "conf": 52.490234,
+      "bbox": [
+        1308,
+        411,
+        6,
+        10
+      ],
+      "block": 3,
+      "par": 1,
+      "line": 1,
+      "word": 2
+    },
+    {
+      "text": "oe",
+      "conf": 57.084351,
+      "bbox": [
+        1507,
+        414,
+        23,
+        6
+      ],
+      "block": 3,
+      "par": 1,
+      "line": 1,
+      "word": 3
+    },
+    {
+      "text": "Tariff",
+      "conf": 90.342628,
+      "bbox": [
+        201,
+        450,
+        90,
+        21
+      ],
+      "block": 4,
+      "par": 1,
+      "line": 1,
+      "word": 1
+    },
+    {
+      "text": "B",
+      "conf": 91.976631,
+      "bbox": [
+        306,
+        451,
+        15,
+        19
+      ],
+      "block": 4,
+      "par": 1,
+      "line": 1,
+      "word": 2
+    },
+    {
+      "text": "2h",
+      "conf": 94.70211,
+      "bbox": [
+        352,
+        450,
+        30,
+        19
+      ],
+      "block": 4,
+      "par": 1,
+      "line": 1,
+      "word": 3
+    },
+    {
+      "text": "30m",
+      "conf": 96.43219,
+      "bbox": [
+        397,
+        450,
+        46,
+        19
+      ],
+      "block": 4,
+      "par": 1,
+      "line": 1,
+      "word": 4
+    },
+    {
+      "text": "11.40",
+      "conf": 96.089706,
+      "bbox": [
+        616,
+        448,
+        72,
+        20
+      ],
+      "block": 4,
+      "par": 1,
+      "line": 1,
+      "word": 5
+    },
+    {
+      "text": "TOTAL",
+      "conf": 95.324738,
+      "bbox": [
+        196,
+        532,
+        92,
+        38
+      ],
+      "block": 6,
+      "par": 1,
+      "line": 1,
+      "word": 1
+    },
+    {
+      "text": "11.40",
+      "conf": 94.941299,
+      "bbox": [
+        608,
+        536,
+        82,
+        22
+      ],
+      "block": 6,
+      "par": 1,
+      "line": 1,
+      "word": 2
+    },
+    {
+      "text": "CARD",
+      "conf": 96.438385,
+      "bbox": [
+        202,
+        592,
+        54,
+        16
+      ],
+      "block": 7,
+      "par": 1,
+      "line": 1,
+      "word": 1
+    },
+    {
+      "text": "VISA",
+      "conf": 91.969292,
+      "bbox": [
+        281,
+        592,
+        56,
+        16
+      ],
+      "block": 7,
+      "par": 1,
+      "line": 1,
+      "word": 2
+    },
+    {
+      "text": "****4417",
+      "conf": 91.969292,
+      "bbox": [
+        350,
+        590,
+        105,
+        18
+      ],
+      "block": 7,
+      "par": 1,
+      "line": 1,
+      "word": 3
+    },
+    {
+      "text": "CONTACTLESS",
+      "conf": 83.495872,
+      "bbox": [
+        495,
+        591,
+        147,
+        17
+      ],
+      "block": 7,
+      "par": 1,
+      "line": 1,
+      "word": 4
+    },
+    {
+      "text": "VAT",
+      "conf": 96.561485,
+      "bbox": [
+        201,
+        624,
+        41,
+        17
+      ],
+      "block": 7,
+      "par": 1,
+      "line": 2,
+      "word": 1
+    },
+    {
+      "text": "INCLUDED",
+      "conf": 96.451996,
+      "bbox": [
+        256,
+        624,
+        108,
+        18
+      ],
+      "block": 7,
+      "par": 1,
+      "line": 2,
+      "word": 2
+    },
+    {
+      "text": "WHERE",
+      "conf": 95.345619,
+      "bbox": [
+        377,
+        620,
+        68,
+        30
+      ],
+      "block": 7,
+      "par": 1,
+      "line": 2,
+      "word": 3
+    },
+    {
+      "text": "APPLICABLE",
+      "conf": 96.200478,
+      "bbox": [
+        457,
+        620,
+        135,
+        30
+      ],
+      "block": 7,
+      "par": 1,
+      "line": 2,
+      "word": 4
+    }
+  ]
+}

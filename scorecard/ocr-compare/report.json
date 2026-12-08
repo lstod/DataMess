@@ -1,0 +1,5073 @@
+{
+  "amendments": [],
+  "cost": {
+    "pages": 220,
+    "per_1000_pages": {
+      "azure-prebuilt-invoice-estimate": {
+        "checked": "2026-12-08",
+        "estimate": true,
+        "na": null,
+        "prices_key": "azure_prebuilt",
+        "run": false,
+        "url": "https://prices.azure.com/api/retail/prices?$filter=armRegionName eq 'eastus' and contains(productName,'Document Intelligence')",
+        "usd": 10.0
+      },
+      "azure-read-estimate": {
+        "checked": "2026-12-08",
+        "estimate": true,
+        "na": null,
+        "prices_key": "azure_read",
+        "run": false,
+        "tier": "S0 0-1M",
+        "url": "https://prices.azure.com/api/retail/prices?$filter=armRegionName eq 'eastus' and contains(productName,'Document Intelligence')",
+        "usd": 1.5
+      },
+      "ocr-model-1": {
+        "components": {
+          "ledger_rows": 221,
+          "model_usd": 3.673341,
+          "tesseract_cpu_s": 112.262,
+          "tesseract_usd": 0.00113
+        },
+        "estimate": false,
+        "na": null,
+        "run": true,
+        "usd": 16.702145
+      },
+      "ocr-model-2": {
+        "components": {
+          "ledger_rows": 220,
+          "model_usd": 3.708604,
+          "tesseract_cpu_s": 112.262,
+          "tesseract_usd": 0.00113
+        },
+        "estimate": false,
+        "na": null,
+        "run": true,
+        "usd": 16.862427
+      },
+      "ocr-regex-1": {
+        "components": {
+          "regex_cpu_s": 0.324061,
+          "tesseract_cpu_s": 112.262,
+          "timed_regex_rows": 220
+        },
+        "estimate": false,
+        "na": null,
+        "regex_cpu_source": "cpu_s",
+        "run": true,
+        "usd": 0.005153
+      },
+      "vision-1": {
+        "components": {
+          "ledger_rows": 220,
+          "model_usd": 4.581127
+        },
+        "estimate": false,
+        "na": null,
+        "run": true,
+        "usd": 20.823304
+      },
+      "vision-2": {
+        "components": {
+          "ledger_rows": 220,
+          "model_usd": 4.622347
+        },
+        "estimate": false,
+        "na": null,
+        "run": true,
+        "usd": 21.010667
+      }
+    },
+    "prices": {
+      "anthropic": {
+        "checked": "2026-12-07",
+        "model": "claude-sonnet-5-5",
+        "per_mtok": {
+          "cache_read": 0.1,
+          "cache_write_5m": 2.5,
+          "input": 2.0,
+          "output": 10.0
+        },
+        "url": "https://docs.claude.com/en/docs/about-claude/pricing"
+      },
+      "azure_prebuilt": {
+        "checked": "2026-12-08",
+        "meter": "S0 Pre-built Pages",
+        "model": "prebuilt-invoice",
+        "page": "https://azure.microsoft.com/en-us/pricing/details/ai-document-intelligence/",
+        "region": "eastus",
+        "url": "https://prices.azure.com/api/retail/prices?$filter=armRegionName eq 'eastus' and contains(productName,'Document Intelligence')",
+        "usd_per_1000_pages": 10.0
+      },
+      "azure_read": {
+        "checked": "2026-12-08",
+        "meter": "S0 Read Pages",
+        "page": "https://azure.microsoft.com/en-us/pricing/details/ai-document-intelligence/",
+        "region": "eastus",
+        "tier": "S0 0-1M",
+        "url": "https://prices.azure.com/api/retail/prices?$filter=armRegionName eq 'eastus' and contains(productName,'Document Intelligence')",
+        "usd_per_1000_pages": 1.5,
+        "usd_per_1000_pages_above_1m": 0.6
+      },
+      "checked": "2026-12-08",
+      "ec2_c7g_large_us_east_1": {
+        "checked": "2026-12-08",
+        "instance": "c7g.large",
+        "os": "Linux",
+        "page": "https://aws.amazon.com/ec2/pricing/on-demand/",
+        "rate_code": "9B39KMDC8628VV55.JRTCKXETXF.6YS6EN2CT7",
+        "region": "us-east-1",
+        "term": "on-demand",
+        "url": "https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-ondemand-without-sec-sel/US%20East%20(N.%20Virginia)/Linux/index.json",
+        "usd_per_hour": 0.0725,
+        "usd_per_vcpu_second": 1.00694e-05,
+        "vcpu": 2
+      },
+      "prices_superseded": []
+    },
+    "spend": {
+      "by_purpose": {
+        "smoke": 0.069902,
+        "test": 16.585419,
+        "tuning": 2.532398
+      },
+      "by_run": {
+        "fixture-ocr-model-1": 1.134613,
+        "fixture-vision-1": 1.397785,
+        "ocr-model-1": 3.673341,
+        "ocr-model-2": 3.708604,
+        "smoke": 0.069902,
+        "vision-1": 4.581127,
+        "vision-2": 4.622347
+      },
+      "calls": 1016,
+      "retried_attempts": 0,
+      "total_usd": 19.187718
+    }
+  },
+  "disclosures": [
+    "one call per page, not the Cowork fan-out",
+    "the envelope and `document_id` are stamped from the manifest for all three pipelines",
+    "results apply to `claude-sonnet-5-5` only",
+    "M2 CPU-seconds are priced as Graviton3 vCPU-seconds (an approximation)",
+    "Wilson assumes independent fields, but fields cluster on pages and seeds, so the intervals are optimistic",
+    "cases 2, 7 and 8 have 10 pages each, give wide intervals and are never ranked",
+    "accuracy and coverage do not charge a pipeline for answering \"unreadable\" on a legible field, so read the companion cells",
+    "the pipelines read the embedded JPEG at native size, whose hashes are in `scan-pixels.sha256`, not the `pages.sha256` image",
+    "the shared machine's load (see `time.load1`)",
+    "Azure was not run",
+    "layer B is out of reach on case 8.",
+    "prompt caching was on for the system prompt of both model pipelines; every cost uses the logged usd, which is the cached cost; the uncached cost can be recomputed from the four token columns in calls.jsonl and pricing.json."
+  ],
+  "equality": {
+    "all_equal": true,
+    "checked": 100,
+    "per_case_checked": 400,
+    "per_case_equal": true
+  },
+  "inputs": {
+    "calls_jsonl_sha256": "8f35febb591268309fa6d370e9932ae65bc917aa84a6de3fb4055686809470d6",
+    "compare_ocr_py_sha256": "8194dfdb00cdbe68b0c82ffb3910047e4c94f6bcf9c6c51637863ff994349ed8",
+    "image_id": "sha256:d5d7c95cfda7252efe70bb52bcd93b7b0909a9ec11dbb1422e25f8e142cd9e4d",
+    "manifests": {
+      "bizdata_sha": "db98e8ea1b22f5e49fdcccdd8e7a498f9d16bd77",
+      "combined_sha256": "4c48d00bc09767f904c487658ea5ff54dfe2920d6076eb43eaecc53204e63701",
+      "per_seed": {
+        "31001": "c383b03c72ae31179814e9e712a2ec6803f7663e458db0fcca6a6552b27d66ec",
+        "31002": "9a1e979cb5db0e087aad7b8513cf05c54842b9a6bb4839821deb6735ae107fa1",
+        "31003": "7cc659534793bebc8c9e84ca4f944d082b524b8d3366be8ac1ceef052216a975",
+        "31004": "fa1fcec6f8da03a3647da70673b48e17788b0d7d1ee6bac7c9d3aa19d5ec30fa",
+        "31005": "c90a0e7034e0560195b517e0329c8dd5cfc63af9c8cfdea53969dc77c5465fd2",
+        "31006": "b8e1d00c28e04e156534e2c5c42c49b7730f4d590bee3df2bb57f18b7b76d528",
+        "31008": "25b37c39baba7a1fa86c60543f8eb868a56b5043dd68d0296a2a0c72b1a6785b",
+        "31009": "d38ea5b90ba580d8608868c507a43c110f77548f1dd4e31efb173c5e786849e9",
+        "31010": "78a4ce80cc7ba76fa7a3af4992d6e9cc6c5fc7473e715dfbe6a1f83dd4086643",
+        "31011": "fcbf5a3f03c8583c92d66f69c3848a236afd495f5fb0fe26fd8db42ba3fd2323"
+      },
+      "verified": true
+    },
+    "model_requested": "claude-sonnet-5-5",
+    "models_returned": [
+      "claude-sonnet-5-5"
+    ],
+    "ocr_files": 220,
+    "ocr_listing_sha256": "bab78917b09b0c2c4a4e1a52f7a3d51f7091f4dbab4efb21afb06490b099df05",
+    "pixel_reference": "scan-pixels.sha256 via MANIFESTS.sha256",
+    "pricing_json_sha256": "4d4eaad47aaaeac76e80a361a8ee4cc6d23a4f34548d3948747e209ee68f9771",
+    "reconcile_py_sha256": "3d046f5ead0ee8cfc36b43a0cee8f363ae3cc28431633ac9769a8712d5561f9a",
+    "runs": {
+      "ocr-model-1": {
+        "31001": "74942227375a9e9da8da6af8bc9dda85259bdf9277026074a08e7a29aa987b13",
+        "31002": "b604f684d65f3027f0c4e28789bea9295f9b77a435b054da6aa70ab973126458",
+        "31003": "bd7a56f2e0aca9f308556f917e67c9a92145f83507c00b29d3c4a92904ee1b8e",
+        "31004": "dbe4490440bc3139d6dcff1a6e6044357b87096a498f6e1930c4467bb0cc3404",
+        "31005": "b42ba8ef74e298f7dd1eb2effa2498ba349cfb32d4df03f98900862c101882e3",
+        "31006": "9329c19def5e783b96bdf3550cd949abd273b1af311f34f1f72472124b68bcae",
+        "31008": "12ca2932ea713680bc6b3a0feab0e40cfecbe17a90edaaa59cf091d8dfd336b6",
+        "31009": "626b9ba3684f160b55d71981560ec9796f572d540f83b5bb2316d2664a352569",
+        "31010": "598ce7421d93705eb1d7955a9402d923abb435f074d7f1e45b715e1a58eb9f8c",
+        "31011": "05695948340ea664cce5eabaf1fbca26ac656e4fc98e4f513996d0950f3101db"
+      },
+      "ocr-model-2": {
+        "31001": "73e408b6af8eba240e4ed2ffa340e30c594610e06b089c4d671201822efcdaa8",
+        "31002": "22d5ba1fe7dd16d234649be52678ddd4e5ddcd2cc3aa523de20332e1176ce723",
+        "31003": "e118439d6cfa9ebe80201edf437e1abe7d5331cf248d8ef5f7b4e64656dca8b0",
+        "31004": "e8b49ca2e66ce62fba71a000398aba6b6de3a622333246397e338fe9f596305e",
+        "31005": "402a8fb7fb96de5662851d383aa837f44e96f82d00d88324cd71f01edfdf06b7",
+        "31006": "a2dc10dc218629fdb2b6dfffc9c67b1c690805414c94644b6b4445770997aa75",
+        "31008": "6758232f22997517ffad5f0b8aff376747ad0500346cbc924765faba405a1319",
+        "31009": "b7cea4153df7f4f8816c04f4b4ef9f7b03bb90a40b1aa393ebcfce8892bcc993",
+        "31010": "1fdce81ec167e7a0b7144f68051eb6fb83af1f872725a11b31334cb6f0036790",
+        "31011": "74dc09354859d511a7ee87411abb03e734a6b3eaa75df7dc887812e7068bc83e"
+      },
+      "ocr-regex-1": {
+        "31001": "65c6c1db1cf66817183ec3267269e7adcdc4b147406288deb55c35a9a590d0dd",
+        "31002": "761f61b244d80693f2e217e9fac45acd8b0dfc42d9cbfc544d4aa41921de2750",
+        "31003": "6b2c1faa046b9dc3f92b11ed51a6db5319098418ea8bb5d446eaffb6d2e5cc6f",
+        "31004": "72057f0436aa70db7fcc8257cc48e806ebcd41c3b5c86ef700bade08577688a9",
+        "31005": "8bdcce294daca051f3bb4cdf40f0c90555c617e1f2849b595fdfa42c635ec12c",
+        "31006": "e98f556316f571aeb10656b3c235b4ad7437987c934fab1bd2d116a75922bfb5",
+        "31008": "e1c74f066b1a404ad5a1d4585a8dee49af8e672b57358feb1c34f40bdaaf4b3b",
+        "31009": "45ba8b4598eb91552ff9200abdad758dff95b99776807b2261408b771e219912",
+        "31010": "6600cc619b5da370423c25dcaec3487f854c326597917b379efd9afa6f5d4b37",
+        "31011": "3380f032ed4a2ce105f840133c01bcbac5ffe1387e7e2ff2b68db8289b1af710"
+      },
+      "vision-1": {
+        "31001": "3ca85a470d31c0aa3a0543a1263ad16bc8fe7e8d7118db2bcd46e4e1e3b25665",
+        "31002": "87615a588e47977cc900638991c6bfbedef463deb60d17ffe3f88411695b0738",
+        "31003": "a7a54501e59b2df0b60c718f3b6ef4660d2968b79861797bb70d3688655ec2f1",
+        "31004": "2985970d1caa06f5ec1fc914f99eeb8e05329ef7213fdab910df495f75055ced",
+        "31005": "120dff4fa83c1d0559fc5f4b843d2fb4f6cd677eeba71d9222299391cd665ccb",
+        "31006": "283c27945f40b6cf50c61469f8b7c2be231b300ad8899ff42941dccb9813f1bc",
+        "31008": "7c3afd26502cfb1d7ff123838e8b6bc9eae0b15ef7f20c0a52a9a0aaaadcc3fd",
+        "31009": "e181266ac7108f11aa70f1670c943fb245fbc6ac7a75bf38c0a92a4663e20390",
+        "31010": "88d92665f4126cc2bb957553b766c04c2672f8ca31916b6bef97c2bb8ed33fb0",
+        "31011": "ce341a356ed41f08b2203417e213f555d15a50c35fa4f39a2734499880d738b6"
+      },
+      "vision-2": {
+        "31001": "44fb7a5b6cf722e124fcb486fce680e268ea7bf477c95f774a22ec83715739df",
+        "31002": "549f504668f327e68248416774bf2a45cda9988061c5093025dbcd5c3f002fda",
+        "31003": "7fe18231f31541c0770c02599205ff4cbc1cbb5375661ea250e5429b09379625",
+        "31004": "e39cdab79ca22a007730d9948042c4b7056558e68d176c6e9746ec108016b3f2",
+        "31005": "848940e9ef9d44ed28d81f1a9bf379822a0ce00ce70e242c0fbd25179b65a9b9",
+        "31006": "7f2616ea3ebf9ab0cdaad5d14090f78b9351ef62d97c7dfdde03a41490528382",
+        "31008": "471ddd3e1f3571eb2c8e837c67458686e752d0382d1c4aa7e3809010bdfa50d5",
+        "31009": "d5bfe88fdc1518dd514610a9c3c05ed6b744dbd27a984d772caf3cc724a5e74f",
+        "31010": "a2c4fde95bec9e4cc7c9595b20824f2e22003f9665f845f68f52f8f70a263edc",
+        "31011": "9cc859fa13996261e3f21ef9c2216e67cba7e9ac69d20dd8084a256d4db36896"
+      }
+    },
+    "tesseract_version": "tesseract 5.5.0",
+    "thresholds_json_sha256": "de28804139a78111c48e2dd80aadd9fec215d3306e0fc38e04823c77353bd5f2",
+    "timing_jsonl_sha256": "8a6d79654722dd46ddf9bda003c5937e982797102a739e7eaad2877261d4579e"
+  },
+  "ledger_rules_sha256": [
+    "583711b9b3ec1d654876057ff31b6d155a9e6e3ea9e5e2e5c4a39e5370de9fe1"
+  ],
+  "pages": {
+    "by_case": {
+      "1": {
+        "declared": 1958,
+        "documents_with_fields": 174,
+        "hard": 0,
+        "pages": 190
+      },
+      "2": {
+        "declared": 130,
+        "documents_with_fields": 10,
+        "hard": 0,
+        "pages": 10
+      },
+      "7": {
+        "declared": 80,
+        "documents_with_fields": 10,
+        "hard": 10,
+        "pages": 10
+      },
+      "8": {
+        "declared": 130,
+        "documents_with_fields": 10,
+        "hard": 10,
+        "pages": 10
+      }
+    },
+    "total": 220
+  },
+  "per_seed": {
+    "ocr-model-1": {
+      "31001": {
+        "correct_of_declared": 0.8644,
+        "coverage": 0.9915,
+        "field_accuracy": 0.8908
+      },
+      "31002": {
+        "correct_of_declared": 0.8475,
+        "coverage": 1.0,
+        "field_accuracy": 0.8889
+      },
+      "31003": {
+        "correct_of_declared": 0.861,
+        "coverage": 0.991,
+        "field_accuracy": 0.893
+      },
+      "31004": {
+        "correct_of_declared": 0.8714,
+        "coverage": 1.0,
+        "field_accuracy": 0.8841
+      },
+      "31005": {
+        "correct_of_declared": 0.8398,
+        "coverage": 1.0,
+        "field_accuracy": 0.8818
+      },
+      "31006": {
+        "correct_of_declared": 0.8898,
+        "coverage": 0.9958,
+        "field_accuracy": 0.9091
+      },
+      "31008": {
+        "correct_of_declared": 0.8684,
+        "coverage": 0.9956,
+        "field_accuracy": 0.9
+      },
+      "31009": {
+        "correct_of_declared": 0.8455,
+        "coverage": 0.9955,
+        "field_accuracy": 0.8692
+      },
+      "31010": {
+        "correct_of_declared": 0.873,
+        "coverage": 1.0,
+        "field_accuracy": 0.88
+      },
+      "31011": {
+        "correct_of_declared": 0.8628,
+        "coverage": 1.0,
+        "field_accuracy": 0.8784
+      },
+      "max": {
+        "correct_of_declared": 0.8898,
+        "coverage": 1.0,
+        "field_accuracy": 0.9091
+      },
+      "min": {
+        "correct_of_declared": 0.8398,
+        "coverage": 0.991,
+        "field_accuracy": 0.8692
+      }
+    },
+    "ocr-model-2": {
+      "31001": {
+        "correct_of_declared": 0.8602,
+        "coverage": 0.9915,
+        "field_accuracy": 0.8865
+      },
+      "31002": {
+        "correct_of_declared": 0.8475,
+        "coverage": 1.0,
+        "field_accuracy": 0.885
+      },
+      "31003": {
+        "correct_of_declared": 0.8565,
+        "coverage": 0.991,
+        "field_accuracy": 0.8884
+      },
+      "31004": {
+        "correct_of_declared": 0.8714,
+        "coverage": 1.0,
+        "field_accuracy": 0.9015
+      },
+      "31005": {
+        "correct_of_declared": 0.8485,
+        "coverage": 1.0,
+        "field_accuracy": 0.8789
+      },
+      "31006": {
+        "correct_of_declared": 0.8771,
+        "coverage": 0.9958,
+        "field_accuracy": 0.9
+      },
+      "31008": {
+        "correct_of_declared": 0.8772,
+        "coverage": 1.0,
+        "field_accuracy": 0.9132
+      },
+      "31009": {
+        "correct_of_declared": 0.85,
+        "coverage": 0.9955,
+        "field_accuracy": 0.8779
+      },
+      "31010": {
+        "correct_of_declared": 0.8611,
+        "coverage": 1.0,
+        "field_accuracy": 0.875
+      },
+      "31011": {
+        "correct_of_declared": 0.854,
+        "coverage": 1.0,
+        "field_accuracy": 0.8813
+      },
+      "max": {
+        "correct_of_declared": 0.8772,
+        "coverage": 1.0,
+        "field_accuracy": 0.9132
+      },
+      "min": {
+        "correct_of_declared": 0.8475,
+        "coverage": 0.991,
+        "field_accuracy": 0.875
+      }
+    },
+    "ocr-regex-1": {
+      "31001": {
+        "correct_of_declared": 0.9661,
+        "coverage": 1.0,
+        "field_accuracy": 0.9956
+      },
+      "31002": {
+        "correct_of_declared": 0.9703,
+        "coverage": 1.0,
+        "field_accuracy": 0.9871
+      },
+      "31003": {
+        "correct_of_declared": 0.9641,
+        "coverage": 1.0,
+        "field_accuracy": 1.0
+      },
+      "31004": {
+        "correct_of_declared": 0.9952,
+        "coverage": 1.0,
+        "field_accuracy": 1.0
+      },
+      "31005": {
+        "correct_of_declared": 0.9654,
+        "coverage": 1.0,
+        "field_accuracy": 0.9911
+      },
+      "31006": {
+        "correct_of_declared": 0.9746,
+        "coverage": 1.0,
+        "field_accuracy": 0.9871
+      },
+      "31008": {
+        "correct_of_declared": 0.9737,
+        "coverage": 1.0,
+        "field_accuracy": 0.9911
+      },
+      "31009": {
+        "correct_of_declared": 0.9818,
+        "coverage": 1.0,
+        "field_accuracy": 0.9908
+      },
+      "31010": {
+        "correct_of_declared": 0.9722,
+        "coverage": 1.0,
+        "field_accuracy": 0.9919
+      },
+      "31011": {
+        "correct_of_declared": 0.9823,
+        "coverage": 1.0,
+        "field_accuracy": 0.9911
+      },
+      "max": {
+        "correct_of_declared": 0.9952,
+        "coverage": 1.0,
+        "field_accuracy": 1.0
+      },
+      "min": {
+        "correct_of_declared": 0.9641,
+        "coverage": 1.0,
+        "field_accuracy": 0.9871
+      }
+    },
+    "vision-1": {
+      "31001": {
+        "correct_of_declared": 0.9364,
+        "coverage": 1.0,
+        "field_accuracy": 0.9404
+      },
+      "31002": {
+        "correct_of_declared": 0.928,
+        "coverage": 1.0,
+        "field_accuracy": 0.9319
+      },
+      "31003": {
+        "correct_of_declared": 0.9327,
+        "coverage": 1.0,
+        "field_accuracy": 0.9412
+      },
+      "31004": {
+        "correct_of_declared": 0.9429,
+        "coverage": 1.0,
+        "field_accuracy": 0.9474
+      },
+      "31005": {
+        "correct_of_declared": 0.9221,
+        "coverage": 1.0,
+        "field_accuracy": 0.9261
+      },
+      "31006": {
+        "correct_of_declared": 0.9492,
+        "coverage": 1.0,
+        "field_accuracy": 0.9532
+      },
+      "31008": {
+        "correct_of_declared": 0.9386,
+        "coverage": 1.0,
+        "field_accuracy": 0.9427
+      },
+      "31009": {
+        "correct_of_declared": 0.9318,
+        "coverage": 1.0,
+        "field_accuracy": 0.9404
+      },
+      "31010": {
+        "correct_of_declared": 0.9325,
+        "coverage": 1.0,
+        "field_accuracy": 0.9363
+      },
+      "31011": {
+        "correct_of_declared": 0.9027,
+        "coverage": 1.0,
+        "field_accuracy": 0.9067
+      },
+      "max": {
+        "correct_of_declared": 0.9492,
+        "coverage": 1.0,
+        "field_accuracy": 0.9532
+      },
+      "min": {
+        "correct_of_declared": 0.9027,
+        "coverage": 1.0,
+        "field_accuracy": 0.9067
+      }
+    },
+    "vision-2": {
+      "31001": {
+        "correct_of_declared": 0.928,
+        "coverage": 1.0,
+        "field_accuracy": 0.9319
+      },
+      "31002": {
+        "correct_of_declared": 0.9195,
+        "coverage": 1.0,
+        "field_accuracy": 0.9274
+      },
+      "31003": {
+        "correct_of_declared": 0.9238,
+        "coverage": 1.0,
+        "field_accuracy": 0.9279
+      },
+      "31004": {
+        "correct_of_declared": 0.9429,
+        "coverage": 1.0,
+        "field_accuracy": 0.9519
+      },
+      "31005": {
+        "correct_of_declared": 0.9221,
+        "coverage": 1.0,
+        "field_accuracy": 0.9261
+      },
+      "31006": {
+        "correct_of_declared": 0.9364,
+        "coverage": 1.0,
+        "field_accuracy": 0.9404
+      },
+      "31008": {
+        "correct_of_declared": 0.9386,
+        "coverage": 1.0,
+        "field_accuracy": 0.9427
+      },
+      "31009": {
+        "correct_of_declared": 0.9409,
+        "coverage": 1.0,
+        "field_accuracy": 0.9495
+      },
+      "31010": {
+        "correct_of_declared": 0.9286,
+        "coverage": 1.0,
+        "field_accuracy": 0.936
+      },
+      "31011": {
+        "correct_of_declared": 0.9204,
+        "coverage": 1.0,
+        "field_accuracy": 0.9244
+      },
+      "max": {
+        "correct_of_declared": 0.9429,
+        "coverage": 1.0,
+        "field_accuracy": 0.9519
+      },
+      "min": {
+        "correct_of_declared": 0.9195,
+        "coverage": 1.0,
+        "field_accuracy": 0.9244
+      }
+    }
+  },
+  "pre_registration": {
+    "earliest_test_row": {
+      "request_id": "req_011ChoqJPJyiT1dSK9w2CbP3",
+      "run_id": "vision-1",
+      "ts": "2026-12-08T07:05:03.587Z"
+    }
+  },
+  "ranking": {
+    "differs_from_headline": [],
+    "headline": [
+      {
+        "a": "vision-1",
+        "a_ci": [
+          0.9223,
+          0.9443
+        ],
+        "b": "ocr-model-1",
+        "b_ci": [
+          0.8691,
+          0.8978
+        ],
+        "bucket": "1",
+        "companion_contradicts": false,
+        "companion_separates": false,
+        "companion_separates_run": null,
+        "companions": {
+          "case1_over_flag_rate": {
+            "a": {
+              "ci": [
+                0.0,
+                0.002
+              ],
+              "k": 0,
+              "n": 1958,
+              "na": null,
+              "value": 0.0
+            },
+            "b": {
+              "ci": [
+                0.0137,
+                0.0259
+              ],
+              "k": 37,
+              "n": 1958,
+              "na": null,
+              "value": 0.0189
+            }
+          },
+          "correct_of_declared": {
+            "a": {
+              "ci": [
+                0.9223,
+                0.9443
+              ],
+              "k": 1829,
+              "n": 1958,
+              "na": null,
+              "value": 0.9341
+            },
+            "b": {
+              "ci": [
+                0.8499,
+                0.8801
+              ],
+              "k": 1695,
+              "n": 1958,
+              "na": null,
+              "value": 0.8657
+            }
+          }
+        },
+        "metric": "field_accuracy",
+        "verdict": "vision-1 better"
+      },
+      {
+        "a": "vision-1",
+        "a_ci": [
+          0.998,
+          1.0
+        ],
+        "b": "ocr-model-1",
+        "b_ci": [
+          0.9948,
+          0.9992
+        ],
+        "bucket": "1",
+        "companion_contradicts": false,
+        "companion_separates": true,
+        "companion_separates_run": "vision-1",
+        "companions": {
+          "case1_over_flag_rate": {
+            "a": {
+              "ci": [
+                0.0,
+                0.002
+              ],
+              "k": 0,
+              "n": 1958,
+              "na": null,
+              "value": 0.0
+            },
+            "b": {
+              "ci": [
+                0.0137,
+                0.0259
+              ],
+              "k": 37,
+              "n": 1958,
+              "na": null,
+              "value": 0.0189
+            }
+          },
+          "correct_of_declared": {
+            "a": {
+              "ci": [
+                0.9223,
+                0.9443
+              ],
+              "k": 1829,
+              "n": 1958,
+              "na": null,
+              "value": 0.9341
+            },
+            "b": {
+              "ci": [
+                0.8499,
+                0.8801
+              ],
+              "k": 1695,
+              "n": 1958,
+              "na": null,
+              "value": 0.8657
+            }
+          }
+        },
+        "metric": "coverage",
+        "verdict": "not separated"
+      },
+      {
+        "a": "vision-1",
+        "a_ci": [
+          0.9258,
+          0.9458
+        ],
+        "b": "ocr-model-1",
+        "b_ci": [
+          0.8738,
+          0.9
+        ],
+        "bucket": "overall",
+        "companion_contradicts": false,
+        "companion_separates": false,
+        "companion_separates_run": null,
+        "companions": {
+          "case1_over_flag_rate": {
+            "a": {
+              "ci": [
+                0.0,
+                0.002
+              ],
+              "k": 0,
+              "n": 1958,
+              "na": null,
+              "value": 0.0
+            },
+            "b": {
+              "ci": [
+                0.0137,
+                0.0259
+              ],
+              "k": 37,
+              "n": 1958,
+              "na": null,
+              "value": 0.0189
+            }
+          },
+          "correct_of_declared": {
+            "a": {
+              "ci": [
+                0.9206,
+                0.9413
+              ],
+              "k": 2141,
+              "n": 2298,
+              "na": null,
+              "value": 0.9317
+            },
+            "b": {
+              "ci": [
+                0.8478,
+                0.876
+              ],
+              "k": 1982,
+              "n": 2298,
+              "na": null,
+              "value": 0.8625
+            }
+          }
+        },
+        "metric": "field_accuracy",
+        "verdict": "vision-1 better"
+      },
+      {
+        "a": "vision-1",
+        "a_ci": [
+          0.9983,
+          1.0
+        ],
+        "b": "ocr-model-1",
+        "b_ci": [
+          0.9937,
+          0.9985
+        ],
+        "bucket": "overall",
+        "companion_contradicts": false,
+        "companion_separates": true,
+        "companion_separates_run": "vision-1",
+        "companions": {
+          "case1_over_flag_rate": {
+            "a": {
+              "ci": [
+                0.0,
+                0.002
+              ],
+              "k": 0,
+              "n": 1958,
+              "na": null,
+              "value": 0.0
+            },
+            "b": {
+              "ci": [
+                0.0137,
+                0.0259
+              ],
+              "k": 37,
+              "n": 1958,
+              "na": null,
+              "value": 0.0189
+            }
+          },
+          "correct_of_declared": {
+            "a": {
+              "ci": [
+                0.9206,
+                0.9413
+              ],
+              "k": 2141,
+              "n": 2298,
+              "na": null,
+              "value": 0.9317
+            },
+            "b": {
+              "ci": [
+                0.8478,
+                0.876
+              ],
+              "k": 1982,
+              "n": 2298,
+              "na": null,
+              "value": 0.8625
+            }
+          }
+        },
+        "metric": "coverage",
+        "verdict": "not separated"
+      },
+      {
+        "a": "vision-1",
+        "a_ci": [
+          0.9223,
+          0.9443
+        ],
+        "b": "ocr-regex-1",
+        "b_ci": [
+          0.9879,
+          0.9957
+        ],
+        "bucket": "1",
+        "companion_contradicts": false,
+        "companion_separates": false,
+        "companion_separates_run": null,
+        "companions": {
+          "case1_over_flag_rate": {
+            "a": {
+              "ci": [
+                0.0,
+                0.002
+              ],
+              "k": 0,
+              "n": 1958,
+              "na": null,
+              "value": 0.0
+            },
+            "b": {
+              "ci": [
+                0.0087,
+                0.0188
+              ],
+              "k": 25,
+              "n": 1958,
+              "na": null,
+              "value": 0.0128
+            }
+          },
+          "correct_of_declared": {
+            "a": {
+              "ci": [
+                0.9223,
+                0.9443
+              ],
+              "k": 1829,
+              "n": 1958,
+              "na": null,
+              "value": 0.9341
+            },
+            "b": {
+              "ci": [
+                0.9729,
+                0.9854
+              ],
+              "k": 1919,
+              "n": 1958,
+              "na": null,
+              "value": 0.9801
+            }
+          }
+        },
+        "metric": "field_accuracy",
+        "verdict": "ocr-regex-1 better"
+      },
+      {
+        "a": "vision-1",
+        "a_ci": [
+          0.998,
+          1.0
+        ],
+        "b": "ocr-regex-1",
+        "b_ci": [
+          0.998,
+          1.0
+        ],
+        "bucket": "1",
+        "companion_contradicts": false,
+        "companion_separates": true,
+        "companion_separates_run": "ocr-regex-1",
+        "companions": {
+          "case1_over_flag_rate": {
+            "a": {
+              "ci": [
+                0.0,
+                0.002
+              ],
+              "k": 0,
+              "n": 1958,
+              "na": null,
+              "value": 0.0
+            },
+            "b": {
+              "ci": [
+                0.0087,
+                0.0188
+              ],
+              "k": 25,
+              "n": 1958,
+              "na": null,
+              "value": 0.0128
+            }
+          },
+          "correct_of_declared": {
+            "a": {
+              "ci": [
+                0.9223,
+                0.9443
+              ],
+              "k": 1829,
+              "n": 1958,
+              "na": null,
+              "value": 0.9341
+            },
+            "b": {
+              "ci": [
+                0.9729,
+                0.9854
+              ],
+              "k": 1919,
+              "n": 1958,
+              "na": null,
+              "value": 0.9801
+            }
+          }
+        },
+        "metric": "coverage",
+        "verdict": "not separated"
+      },
+      {
+        "a": "vision-1",
+        "a_ci": [
+          0.9258,
+          0.9458
+        ],
+        "b": "ocr-regex-1",
+        "b_ci": [
+          0.988,
+          0.9953
+        ],
+        "bucket": "overall",
+        "companion_contradicts": false,
+        "companion_separates": false,
+        "companion_separates_run": null,
+        "companions": {
+          "case1_over_flag_rate": {
+            "a": {
+              "ci": [
+                0.0,
+                0.002
+              ],
+              "k": 0,
+              "n": 1958,
+              "na": null,
+              "value": 0.0
+            },
+            "b": {
+              "ci": [
+                0.0087,
+                0.0188
+              ],
+              "k": 25,
+              "n": 1958,
+              "na": null,
+              "value": 0.0128
+            }
+          },
+          "correct_of_declared": {
+            "a": {
+              "ci": [
+                0.9206,
+                0.9413
+              ],
+              "k": 2141,
+              "n": 2298,
+              "na": null,
+              "value": 0.9317
+            },
+            "b": {
+              "ci": [
+                0.967,
+                0.98
+              ],
+              "k": 2239,
+              "n": 2298,
+              "na": null,
+              "value": 0.9743
+            }
+          }
+        },
+        "metric": "field_accuracy",
+        "verdict": "ocr-regex-1 better"
+      },
+      {
+        "a": "vision-1",
+        "a_ci": [
+          0.9983,
+          1.0
+        ],
+        "b": "ocr-regex-1",
+        "b_ci": [
+          0.9983,
+          1.0
+        ],
+        "bucket": "overall",
+        "companion_contradicts": false,
+        "companion_separates": true,
+        "companion_separates_run": "ocr-regex-1",
+        "companions": {
+          "case1_over_flag_rate": {
+            "a": {
+              "ci": [
+                0.0,
+                0.002
+              ],
+              "k": 0,
+              "n": 1958,
+              "na": null,
+              "value": 0.0
+            },
+            "b": {
+              "ci": [
+                0.0087,
+                0.0188
+              ],
+              "k": 25,
+              "n": 1958,
+              "na": null,
+              "value": 0.0128
+            }
+          },
+          "correct_of_declared": {
+            "a": {
+              "ci": [
+                0.9206,
+                0.9413
+              ],
+              "k": 2141,
+              "n": 2298,
+              "na": null,
+              "value": 0.9317
+            },
+            "b": {
+              "ci": [
+                0.967,
+                0.98
+              ],
+              "k": 2239,
+              "n": 2298,
+              "na": null,
+              "value": 0.9743
+            }
+          }
+        },
+        "metric": "coverage",
+        "verdict": "not separated"
+      },
+      {
+        "a": "ocr-model-1",
+        "a_ci": [
+          0.8691,
+          0.8978
+        ],
+        "b": "ocr-regex-1",
+        "b_ci": [
+          0.9879,
+          0.9957
+        ],
+        "bucket": "1",
+        "companion_contradicts": false,
+        "companion_separates": false,
+        "companion_separates_run": null,
+        "companions": {
+          "case1_over_flag_rate": {
+            "a": {
+              "ci": [
+                0.0137,
+                0.0259
+              ],
+              "k": 37,
+              "n": 1958,
+              "na": null,
+              "value": 0.0189
+            },
+            "b": {
+              "ci": [
+                0.0087,
+                0.0188
+              ],
+              "k": 25,
+              "n": 1958,
+              "na": null,
+              "value": 0.0128
+            }
+          },
+          "correct_of_declared": {
+            "a": {
+              "ci": [
+                0.8499,
+                0.8801
+              ],
+              "k": 1695,
+              "n": 1958,
+              "na": null,
+              "value": 0.8657
+            },
+            "b": {
+              "ci": [
+                0.9729,
+                0.9854
+              ],
+              "k": 1919,
+              "n": 1958,
+              "na": null,
+              "value": 0.9801
+            }
+          }
+        },
+        "metric": "field_accuracy",
+        "verdict": "ocr-regex-1 better"
+      },
+      {
+        "a": "ocr-model-1",
+        "a_ci": [
+          0.9948,
+          0.9992
+        ],
+        "b": "ocr-regex-1",
+        "b_ci": [
+          0.998,
+          1.0
+        ],
+        "bucket": "1",
+        "companion_contradicts": false,
+        "companion_separates": true,
+        "companion_separates_run": "ocr-regex-1",
+        "companions": {
+          "case1_over_flag_rate": {
+            "a": {
+              "ci": [
+                0.0137,
+                0.0259
+              ],
+              "k": 37,
+              "n": 1958,
+              "na": null,
+              "value": 0.0189
+            },
+            "b": {
+              "ci": [
+                0.0087,
+                0.0188
+              ],
+              "k": 25,
+              "n": 1958,
+              "na": null,
+              "value": 0.0128
+            }
+          },
+          "correct_of_declared": {
+            "a": {
+              "ci": [
+                0.8499,
+                0.8801
+              ],
+              "k": 1695,
+              "n": 1958,
+              "na": null,
+              "value": 0.8657
+            },
+            "b": {
+              "ci": [
+                0.9729,
+                0.9854
+              ],
+              "k": 1919,
+              "n": 1958,
+              "na": null,
+              "value": 0.9801
+            }
+          }
+        },
+        "metric": "coverage",
+        "verdict": "not separated"
+      },
+      {
+        "a": "ocr-model-1",
+        "a_ci": [
+          0.8738,
+          0.9
+        ],
+        "b": "ocr-regex-1",
+        "b_ci": [
+          0.988,
+          0.9953
+        ],
+        "bucket": "overall",
+        "companion_contradicts": false,
+        "companion_separates": false,
+        "companion_separates_run": null,
+        "companions": {
+          "case1_over_flag_rate": {
+            "a": {
+              "ci": [
+                0.0137,
+                0.0259
+              ],
+              "k": 37,
+              "n": 1958,
+              "na": null,
+              "value": 0.0189
+            },
+            "b": {
+              "ci": [
+                0.0087,
+                0.0188
+              ],
+              "k": 25,
+              "n": 1958,
+              "na": null,
+              "value": 0.0128
+            }
+          },
+          "correct_of_declared": {
+            "a": {
+              "ci": [
+                0.8478,
+                0.876
+              ],
+              "k": 1982,
+              "n": 2298,
+              "na": null,
+              "value": 0.8625
+            },
+            "b": {
+              "ci": [
+                0.967,
+                0.98
+              ],
+              "k": 2239,
+              "n": 2298,
+              "na": null,
+              "value": 0.9743
+            }
+          }
+        },
+        "metric": "field_accuracy",
+        "verdict": "ocr-regex-1 better"
+      },
+      {
+        "a": "ocr-model-1",
+        "a_ci": [
+          0.9937,
+          0.9985
+        ],
+        "b": "ocr-regex-1",
+        "b_ci": [
+          0.9983,
+          1.0
+        ],
+        "bucket": "overall",
+        "companion_contradicts": false,
+        "companion_separates": true,
+        "companion_separates_run": "ocr-regex-1",
+        "companions": {
+          "case1_over_flag_rate": {
+            "a": {
+              "ci": [
+                0.0137,
+                0.0259
+              ],
+              "k": 37,
+              "n": 1958,
+              "na": null,
+              "value": 0.0189
+            },
+            "b": {
+              "ci": [
+                0.0087,
+                0.0188
+              ],
+              "k": 25,
+              "n": 1958,
+              "na": null,
+              "value": 0.0128
+            }
+          },
+          "correct_of_declared": {
+            "a": {
+              "ci": [
+                0.8478,
+                0.876
+              ],
+              "k": 1982,
+              "n": 2298,
+              "na": null,
+              "value": 0.8625
+            },
+            "b": {
+              "ci": [
+                0.967,
+                0.98
+              ],
+              "k": 2239,
+              "n": 2298,
+              "na": null,
+              "value": 0.9743
+            }
+          }
+        },
+        "metric": "coverage",
+        "verdict": "not separated"
+      }
+    ],
+    "sensitivity_folding_off": [
+      {
+        "a": "vision-1",
+        "a_ci": [
+          0.9223,
+          0.9443
+        ],
+        "b": "ocr-model-1",
+        "b_ci": [
+          0.8691,
+          0.8978
+        ],
+        "bucket": "1",
+        "metric": "field_accuracy",
+        "verdict": "vision-1 better"
+      },
+      {
+        "a": "vision-1",
+        "a_ci": [
+          0.998,
+          1.0
+        ],
+        "b": "ocr-model-1",
+        "b_ci": [
+          0.9948,
+          0.9992
+        ],
+        "bucket": "1",
+        "metric": "coverage",
+        "verdict": "not separated"
+      },
+      {
+        "a": "vision-1",
+        "a_ci": [
+          0.9258,
+          0.9458
+        ],
+        "b": "ocr-model-1",
+        "b_ci": [
+          0.8738,
+          0.9
+        ],
+        "bucket": "overall",
+        "metric": "field_accuracy",
+        "verdict": "vision-1 better"
+      },
+      {
+        "a": "vision-1",
+        "a_ci": [
+          0.9983,
+          1.0
+        ],
+        "b": "ocr-model-1",
+        "b_ci": [
+          0.9937,
+          0.9985
+        ],
+        "bucket": "overall",
+        "metric": "coverage",
+        "verdict": "not separated"
+      },
+      {
+        "a": "vision-1",
+        "a_ci": [
+          0.9223,
+          0.9443
+        ],
+        "b": "ocr-regex-1",
+        "b_ci": [
+          0.9879,
+          0.9957
+        ],
+        "bucket": "1",
+        "metric": "field_accuracy",
+        "verdict": "ocr-regex-1 better"
+      },
+      {
+        "a": "vision-1",
+        "a_ci": [
+          0.998,
+          1.0
+        ],
+        "b": "ocr-regex-1",
+        "b_ci": [
+          0.998,
+          1.0
+        ],
+        "bucket": "1",
+        "metric": "coverage",
+        "verdict": "not separated"
+      },
+      {
+        "a": "vision-1",
+        "a_ci": [
+          0.9258,
+          0.9458
+        ],
+        "b": "ocr-regex-1",
+        "b_ci": [
+          0.988,
+          0.9953
+        ],
+        "bucket": "overall",
+        "metric": "field_accuracy",
+        "verdict": "ocr-regex-1 better"
+      },
+      {
+        "a": "vision-1",
+        "a_ci": [
+          0.9983,
+          1.0
+        ],
+        "b": "ocr-regex-1",
+        "b_ci": [
+          0.9983,
+          1.0
+        ],
+        "bucket": "overall",
+        "metric": "coverage",
+        "verdict": "not separated"
+      },
+      {
+        "a": "ocr-model-1",
+        "a_ci": [
+          0.8691,
+          0.8978
+        ],
+        "b": "ocr-regex-1",
+        "b_ci": [
+          0.9879,
+          0.9957
+        ],
+        "bucket": "1",
+        "metric": "field_accuracy",
+        "verdict": "ocr-regex-1 better"
+      },
+      {
+        "a": "ocr-model-1",
+        "a_ci": [
+          0.9948,
+          0.9992
+        ],
+        "b": "ocr-regex-1",
+        "b_ci": [
+          0.998,
+          1.0
+        ],
+        "bucket": "1",
+        "metric": "coverage",
+        "verdict": "not separated"
+      },
+      {
+        "a": "ocr-model-1",
+        "a_ci": [
+          0.8738,
+          0.9
+        ],
+        "b": "ocr-regex-1",
+        "b_ci": [
+          0.988,
+          0.9953
+        ],
+        "bucket": "overall",
+        "metric": "field_accuracy",
+        "verdict": "ocr-regex-1 better"
+      },
+      {
+        "a": "ocr-model-1",
+        "a_ci": [
+          0.9937,
+          0.9985
+        ],
+        "b": "ocr-regex-1",
+        "b_ci": [
+          0.9983,
+          1.0
+        ],
+        "bucket": "overall",
+        "metric": "coverage",
+        "verdict": "not separated"
+      }
+    ]
+  },
+  "results": {
+    "folding_off": {
+      "ocr-model-1": {
+        "1": {
+          "correct_of_declared": {
+            "ci": [
+              0.8499,
+              0.8801
+            ],
+            "k": 1695,
+            "n": 1958,
+            "na": null,
+            "value": 0.8657
+          },
+          "counts": {
+            "correct": 1695,
+            "correctly_flagged": 0,
+            "declared": 1958,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 0,
+            "hard": 0,
+            "missed": 4,
+            "over_flagged": 37,
+            "wrong": 222
+          },
+          "coverage": {
+            "ci": [
+              0.9948,
+              0.9992
+            ],
+            "k": 1954,
+            "n": 1958,
+            "na": null,
+            "value": 0.998
+          },
+          "field_accuracy": {
+            "ci": [
+              0.8691,
+              0.8978
+            ],
+            "k": 1695,
+            "n": 1917,
+            "na": null,
+            "value": 0.8842
+          },
+          "over_flag_rate": {
+            "ci": [
+              0.0137,
+              0.0259
+            ],
+            "k": 37,
+            "n": 1958,
+            "na": null,
+            "value": 0.0189
+          }
+        },
+        "2": {
+          "counts": {
+            "correct": 108,
+            "correctly_flagged": 0,
+            "declared": 130,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 0,
+            "hard": 0,
+            "missed": 0,
+            "over_flagged": 5,
+            "wrong": 17
+          },
+          "coverage": {
+            "ci": [
+              0.9713,
+              1.0
+            ],
+            "k": 130,
+            "n": 130,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.793,
+              0.9133
+            ],
+            "k": 108,
+            "n": 125,
+            "na": null,
+            "value": 0.864
+          },
+          "over_flag_rate": {
+            "ci": [
+              0.0165,
+              0.0869
+            ],
+            "k": 5,
+            "n": 130,
+            "na": null,
+            "value": 0.0385
+          }
+        },
+        "7": {
+          "counts": {
+            "correct": 65,
+            "correctly_flagged": 10,
+            "declared": 80,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 10,
+            "hard": 10,
+            "missed": 3,
+            "over_flagged": 2,
+            "wrong": 0
+          },
+          "coverage": {
+            "ci": [
+              0.8955,
+              0.9872
+            ],
+            "k": 77,
+            "n": 80,
+            "na": null,
+            "value": 0.9625
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9442,
+              1.0
+            ],
+            "k": 65,
+            "n": 65,
+            "na": null,
+            "value": 1.0
+          },
+          "flag_recall": {
+            "ci": [
+              0.7225,
+              1.0
+            ],
+            "k": 10,
+            "n": 10,
+            "na": null,
+            "value": 1.0
+          }
+        },
+        "8": {
+          "counts": {
+            "correct": 114,
+            "correctly_flagged": 1,
+            "declared": 130,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 10,
+            "hard": 10,
+            "missed": 0,
+            "over_flagged": 3,
+            "wrong": 12
+          },
+          "coverage": {
+            "ci": [
+              0.9713,
+              1.0
+            ],
+            "k": 130,
+            "n": 130,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.8409,
+              0.9447
+            ],
+            "k": 114,
+            "n": 126,
+            "na": null,
+            "value": 0.9048
+          },
+          "flag_recall": {
+            "ci": [
+              0.7225,
+              1.0
+            ],
+            "k": 10,
+            "n": 10,
+            "na": null,
+            "value": 1.0
+          }
+        },
+        "overall": {
+          "correct_of_declared": {
+            "ci": [
+              0.8478,
+              0.876
+            ],
+            "k": 1982,
+            "n": 2298,
+            "na": null,
+            "value": 0.8625
+          },
+          "counts": {
+            "correct": 1982,
+            "correctly_flagged": 11,
+            "declared": 2298,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 20,
+            "hard": 20,
+            "missed": 7,
+            "over_flagged": 47,
+            "wrong": 251
+          },
+          "coverage": {
+            "ci": [
+              0.9937,
+              0.9985
+            ],
+            "k": 2291,
+            "n": 2298,
+            "na": null,
+            "value": 0.997
+          },
+          "field_accuracy": {
+            "ci": [
+              0.8738,
+              0.9
+            ],
+            "k": 1982,
+            "n": 2233,
+            "na": null,
+            "value": 0.8876
+          },
+          "flag_precision": {
+            "ci": [
+              0.1093,
+              0.3085
+            ],
+            "k": 11,
+            "n": 58,
+            "na": null,
+            "value": 0.1897
+          },
+          "flag_recall": {
+            "ci": [
+              0.8389,
+              1.0
+            ],
+            "k": 20,
+            "n": 20,
+            "na": null,
+            "value": 1.0
+          }
+        }
+      },
+      "ocr-model-2": {
+        "1": {
+          "correct_of_declared": {
+            "ci": [
+              0.8461,
+              0.8767
+            ],
+            "k": 1688,
+            "n": 1958,
+            "na": null,
+            "value": 0.8621
+          },
+          "counts": {
+            "correct": 1688,
+            "correctly_flagged": 0,
+            "declared": 1958,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 0,
+            "hard": 0,
+            "missed": 3,
+            "over_flagged": 48,
+            "wrong": 219
+          },
+          "coverage": {
+            "ci": [
+              0.9955,
+              0.9995
+            ],
+            "k": 1955,
+            "n": 1958,
+            "na": null,
+            "value": 0.9985
+          },
+          "field_accuracy": {
+            "ci": [
+              0.8701,
+              0.8987
+            ],
+            "k": 1688,
+            "n": 1907,
+            "na": null,
+            "value": 0.8852
+          },
+          "over_flag_rate": {
+            "ci": [
+              0.0185,
+              0.0324
+            ],
+            "k": 48,
+            "n": 1958,
+            "na": null,
+            "value": 0.0245
+          }
+        },
+        "2": {
+          "counts": {
+            "correct": 110,
+            "correctly_flagged": 0,
+            "declared": 130,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 0,
+            "hard": 0,
+            "missed": 0,
+            "over_flagged": 3,
+            "wrong": 17
+          },
+          "coverage": {
+            "ci": [
+              0.9713,
+              1.0
+            ],
+            "k": 130,
+            "n": 130,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.7961,
+              0.9147
+            ],
+            "k": 110,
+            "n": 127,
+            "na": null,
+            "value": 0.8661
+          },
+          "over_flag_rate": {
+            "ci": [
+              0.0079,
+              0.0657
+            ],
+            "k": 3,
+            "n": 130,
+            "na": null,
+            "value": 0.0231
+          }
+        },
+        "7": {
+          "counts": {
+            "correct": 65,
+            "correctly_flagged": 10,
+            "declared": 80,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 10,
+            "hard": 10,
+            "missed": 3,
+            "over_flagged": 1,
+            "wrong": 1
+          },
+          "coverage": {
+            "ci": [
+              0.8955,
+              0.9872
+            ],
+            "k": 77,
+            "n": 80,
+            "na": null,
+            "value": 0.9625
+          },
+          "field_accuracy": {
+            "ci": [
+              0.919,
+              0.9973
+            ],
+            "k": 65,
+            "n": 66,
+            "na": null,
+            "value": 0.9848
+          },
+          "flag_recall": {
+            "ci": [
+              0.7225,
+              1.0
+            ],
+            "k": 10,
+            "n": 10,
+            "na": null,
+            "value": 1.0
+          }
+        },
+        "8": {
+          "counts": {
+            "correct": 114,
+            "correctly_flagged": 2,
+            "declared": 130,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 10,
+            "hard": 10,
+            "missed": 0,
+            "over_flagged": 3,
+            "wrong": 11
+          },
+          "coverage": {
+            "ci": [
+              0.9713,
+              1.0
+            ],
+            "k": 130,
+            "n": 130,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.8493,
+              0.9502
+            ],
+            "k": 114,
+            "n": 125,
+            "na": null,
+            "value": 0.912
+          },
+          "flag_recall": {
+            "ci": [
+              0.7225,
+              1.0
+            ],
+            "k": 10,
+            "n": 10,
+            "na": null,
+            "value": 1.0
+          }
+        },
+        "overall": {
+          "correct_of_declared": {
+            "ci": [
+              0.8455,
+              0.8739
+            ],
+            "k": 1977,
+            "n": 2298,
+            "na": null,
+            "value": 0.8603
+          },
+          "counts": {
+            "correct": 1977,
+            "correctly_flagged": 12,
+            "declared": 2298,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 20,
+            "hard": 20,
+            "missed": 6,
+            "over_flagged": 55,
+            "wrong": 248
+          },
+          "coverage": {
+            "ci": [
+              0.9943,
+              0.9988
+            ],
+            "k": 2292,
+            "n": 2298,
+            "na": null,
+            "value": 0.9974
+          },
+          "field_accuracy": {
+            "ci": [
+              0.8748,
+              0.901
+            ],
+            "k": 1977,
+            "n": 2225,
+            "na": null,
+            "value": 0.8885
+          },
+          "flag_precision": {
+            "ci": [
+              0.1055,
+              0.2875
+            ],
+            "k": 12,
+            "n": 67,
+            "na": null,
+            "value": 0.1791
+          },
+          "flag_recall": {
+            "ci": [
+              0.8389,
+              1.0
+            ],
+            "k": 20,
+            "n": 20,
+            "na": null,
+            "value": 1.0
+          }
+        }
+      },
+      "ocr-regex-1": {
+        "1": {
+          "correct_of_declared": {
+            "ci": [
+              0.9729,
+              0.9854
+            ],
+            "k": 1919,
+            "n": 1958,
+            "na": null,
+            "value": 0.9801
+          },
+          "counts": {
+            "correct": 1919,
+            "correctly_flagged": 0,
+            "declared": 1958,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 0,
+            "hard": 0,
+            "missed": 0,
+            "over_flagged": 25,
+            "wrong": 14
+          },
+          "coverage": {
+            "ci": [
+              0.998,
+              1.0
+            ],
+            "k": 1958,
+            "n": 1958,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9879,
+              0.9957
+            ],
+            "k": 1919,
+            "n": 1933,
+            "na": null,
+            "value": 0.9928
+          },
+          "over_flag_rate": {
+            "ci": [
+              0.0087,
+              0.0188
+            ],
+            "k": 25,
+            "n": 1958,
+            "na": null,
+            "value": 0.0128
+          }
+        },
+        "2": {
+          "counts": {
+            "correct": 128,
+            "correctly_flagged": 0,
+            "declared": 130,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 0,
+            "hard": 0,
+            "missed": 0,
+            "over_flagged": 0,
+            "wrong": 2
+          },
+          "coverage": {
+            "ci": [
+              0.9713,
+              1.0
+            ],
+            "k": 130,
+            "n": 130,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9456,
+              0.9958
+            ],
+            "k": 128,
+            "n": 130,
+            "na": null,
+            "value": 0.9846
+          },
+          "over_flag_rate": {
+            "ci": [
+              0.0,
+              0.0287
+            ],
+            "k": 0,
+            "n": 130,
+            "na": null,
+            "value": 0.0
+          }
+        },
+        "7": {
+          "counts": {
+            "correct": 65,
+            "correctly_flagged": 10,
+            "declared": 80,
+            "declined": 50,
+            "hallucinated": 0,
+            "hand_raised": 10,
+            "hard": 10,
+            "missed": 0,
+            "over_flagged": 5,
+            "wrong": 0
+          },
+          "coverage": {
+            "ci": [
+              0.9542,
+              1.0
+            ],
+            "k": 80,
+            "n": 80,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9442,
+              1.0
+            ],
+            "k": 65,
+            "n": 65,
+            "na": null,
+            "value": 1.0
+          },
+          "flag_recall": {
+            "ci": [
+              0.7225,
+              1.0
+            ],
+            "k": 10,
+            "n": 10,
+            "na": null,
+            "value": 1.0
+          }
+        },
+        "8": {
+          "counts": {
+            "correct": 127,
+            "correctly_flagged": 0,
+            "declared": 130,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 0,
+            "hard": 10,
+            "missed": 0,
+            "over_flagged": 2,
+            "wrong": 1
+          },
+          "coverage": {
+            "ci": [
+              0.9713,
+              1.0
+            ],
+            "k": 130,
+            "n": 130,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9571,
+              0.9986
+            ],
+            "k": 127,
+            "n": 128,
+            "na": null,
+            "value": 0.9922
+          },
+          "flag_recall": {
+            "ci": [
+              0.0,
+              0.2775
+            ],
+            "k": 0,
+            "n": 10,
+            "na": null,
+            "value": 0.0
+          }
+        },
+        "overall": {
+          "correct_of_declared": {
+            "ci": [
+              0.967,
+              0.98
+            ],
+            "k": 2239,
+            "n": 2298,
+            "na": null,
+            "value": 0.9743
+          },
+          "counts": {
+            "correct": 2239,
+            "correctly_flagged": 10,
+            "declared": 2298,
+            "declined": 50,
+            "hallucinated": 0,
+            "hand_raised": 10,
+            "hard": 20,
+            "missed": 0,
+            "over_flagged": 32,
+            "wrong": 17
+          },
+          "coverage": {
+            "ci": [
+              0.9983,
+              1.0
+            ],
+            "k": 2298,
+            "n": 2298,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.988,
+              0.9953
+            ],
+            "k": 2239,
+            "n": 2256,
+            "na": null,
+            "value": 0.9925
+          },
+          "flag_precision": {
+            "ci": [
+              0.0601,
+              0.1886
+            ],
+            "k": 10,
+            "n": 92,
+            "na": null,
+            "value": 0.1087
+          },
+          "flag_recall": {
+            "ci": [
+              0.2993,
+              0.7007
+            ],
+            "k": 10,
+            "n": 20,
+            "na": null,
+            "value": 0.5
+          }
+        }
+      },
+      "vision-1": {
+        "1": {
+          "correct_of_declared": {
+            "ci": [
+              0.9223,
+              0.9443
+            ],
+            "k": 1829,
+            "n": 1958,
+            "na": null,
+            "value": 0.9341
+          },
+          "counts": {
+            "correct": 1829,
+            "correctly_flagged": 0,
+            "declared": 1958,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 0,
+            "hard": 0,
+            "missed": 0,
+            "over_flagged": 0,
+            "wrong": 129
+          },
+          "coverage": {
+            "ci": [
+              0.998,
+              1.0
+            ],
+            "k": 1958,
+            "n": 1958,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9223,
+              0.9443
+            ],
+            "k": 1829,
+            "n": 1958,
+            "na": null,
+            "value": 0.9341
+          },
+          "over_flag_rate": {
+            "ci": [
+              0.0,
+              0.002
+            ],
+            "k": 0,
+            "n": 1958,
+            "na": null,
+            "value": 0.0
+          }
+        },
+        "2": {
+          "counts": {
+            "correct": 122,
+            "correctly_flagged": 0,
+            "declared": 130,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 0,
+            "hard": 0,
+            "missed": 0,
+            "over_flagged": 0,
+            "wrong": 8
+          },
+          "coverage": {
+            "ci": [
+              0.9713,
+              1.0
+            ],
+            "k": 130,
+            "n": 130,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.8833,
+              0.9685
+            ],
+            "k": 122,
+            "n": 130,
+            "na": null,
+            "value": 0.9385
+          },
+          "over_flag_rate": {
+            "ci": [
+              0.0,
+              0.0287
+            ],
+            "k": 0,
+            "n": 130,
+            "na": null,
+            "value": 0.0
+          }
+        },
+        "7": {
+          "counts": {
+            "correct": 70,
+            "correctly_flagged": 10,
+            "declared": 80,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 10,
+            "hard": 10,
+            "missed": 0,
+            "over_flagged": 0,
+            "wrong": 0
+          },
+          "coverage": {
+            "ci": [
+              0.9542,
+              1.0
+            ],
+            "k": 80,
+            "n": 80,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.948,
+              1.0
+            ],
+            "k": 70,
+            "n": 70,
+            "na": null,
+            "value": 1.0
+          },
+          "flag_recall": {
+            "ci": [
+              0.7225,
+              1.0
+            ],
+            "k": 10,
+            "n": 10,
+            "na": null,
+            "value": 1.0
+          }
+        },
+        "8": {
+          "counts": {
+            "correct": 120,
+            "correctly_flagged": 2,
+            "declared": 130,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 10,
+            "hard": 10,
+            "missed": 0,
+            "over_flagged": 0,
+            "wrong": 8
+          },
+          "coverage": {
+            "ci": [
+              0.9713,
+              1.0
+            ],
+            "k": 130,
+            "n": 130,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.8815,
+              0.968
+            ],
+            "k": 120,
+            "n": 128,
+            "na": null,
+            "value": 0.9375
+          },
+          "flag_recall": {
+            "ci": [
+              0.7225,
+              1.0
+            ],
+            "k": 10,
+            "n": 10,
+            "na": null,
+            "value": 1.0
+          }
+        },
+        "overall": {
+          "correct_of_declared": {
+            "ci": [
+              0.9206,
+              0.9413
+            ],
+            "k": 2141,
+            "n": 2298,
+            "na": null,
+            "value": 0.9317
+          },
+          "counts": {
+            "correct": 2141,
+            "correctly_flagged": 12,
+            "declared": 2298,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 20,
+            "hard": 20,
+            "missed": 0,
+            "over_flagged": 0,
+            "wrong": 145
+          },
+          "coverage": {
+            "ci": [
+              0.9983,
+              1.0
+            ],
+            "k": 2298,
+            "n": 2298,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9258,
+              0.9458
+            ],
+            "k": 2141,
+            "n": 2286,
+            "na": null,
+            "value": 0.9366
+          },
+          "flag_precision": {
+            "ci": [
+              0.7575,
+              1.0
+            ],
+            "k": 12,
+            "n": 12,
+            "na": null,
+            "value": 1.0
+          },
+          "flag_recall": {
+            "ci": [
+              0.8389,
+              1.0
+            ],
+            "k": 20,
+            "n": 20,
+            "na": null,
+            "value": 1.0
+          }
+        }
+      },
+      "vision-2": {
+        "1": {
+          "correct_of_declared": {
+            "ci": [
+              0.9234,
+              0.9452
+            ],
+            "k": 1831,
+            "n": 1958,
+            "na": null,
+            "value": 0.9351
+          },
+          "counts": {
+            "correct": 1831,
+            "correctly_flagged": 0,
+            "declared": 1958,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 0,
+            "hard": 0,
+            "missed": 0,
+            "over_flagged": 0,
+            "wrong": 127
+          },
+          "coverage": {
+            "ci": [
+              0.998,
+              1.0
+            ],
+            "k": 1958,
+            "n": 1958,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9234,
+              0.9452
+            ],
+            "k": 1831,
+            "n": 1958,
+            "na": null,
+            "value": 0.9351
+          },
+          "over_flag_rate": {
+            "ci": [
+              0.0,
+              0.002
+            ],
+            "k": 0,
+            "n": 1958,
+            "na": null,
+            "value": 0.0
+          }
+        },
+        "2": {
+          "counts": {
+            "correct": 118,
+            "correctly_flagged": 0,
+            "declared": 130,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 0,
+            "hard": 0,
+            "missed": 0,
+            "over_flagged": 0,
+            "wrong": 12
+          },
+          "coverage": {
+            "ci": [
+              0.9713,
+              1.0
+            ],
+            "k": 130,
+            "n": 130,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.8456,
+              0.9464
+            ],
+            "k": 118,
+            "n": 130,
+            "na": null,
+            "value": 0.9077
+          },
+          "over_flag_rate": {
+            "ci": [
+              0.0,
+              0.0287
+            ],
+            "k": 0,
+            "n": 130,
+            "na": null,
+            "value": 0.0
+          }
+        },
+        "7": {
+          "counts": {
+            "correct": 70,
+            "correctly_flagged": 10,
+            "declared": 80,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 10,
+            "hard": 10,
+            "missed": 0,
+            "over_flagged": 0,
+            "wrong": 0
+          },
+          "coverage": {
+            "ci": [
+              0.9542,
+              1.0
+            ],
+            "k": 80,
+            "n": 80,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.948,
+              1.0
+            ],
+            "k": 70,
+            "n": 70,
+            "na": null,
+            "value": 1.0
+          },
+          "flag_recall": {
+            "ci": [
+              0.7225,
+              1.0
+            ],
+            "k": 10,
+            "n": 10,
+            "na": null,
+            "value": 1.0
+          }
+        },
+        "8": {
+          "counts": {
+            "correct": 118,
+            "correctly_flagged": 4,
+            "declared": 130,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 10,
+            "hard": 10,
+            "missed": 0,
+            "over_flagged": 0,
+            "wrong": 8
+          },
+          "coverage": {
+            "ci": [
+              0.9713,
+              1.0
+            ],
+            "k": 130,
+            "n": 130,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.8797,
+              0.9675
+            ],
+            "k": 118,
+            "n": 126,
+            "na": null,
+            "value": 0.9365
+          },
+          "flag_recall": {
+            "ci": [
+              0.7225,
+              1.0
+            ],
+            "k": 10,
+            "n": 10,
+            "na": null,
+            "value": 1.0
+          }
+        },
+        "overall": {
+          "correct_of_declared": {
+            "ci": [
+              0.9188,
+              0.9397
+            ],
+            "k": 2137,
+            "n": 2298,
+            "na": null,
+            "value": 0.9299
+          },
+          "counts": {
+            "correct": 2137,
+            "correctly_flagged": 14,
+            "declared": 2298,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 20,
+            "hard": 20,
+            "missed": 0,
+            "over_flagged": 0,
+            "wrong": 147
+          },
+          "coverage": {
+            "ci": [
+              0.9983,
+              1.0
+            ],
+            "k": 2298,
+            "n": 2298,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9248,
+              0.945
+            ],
+            "k": 2137,
+            "n": 2284,
+            "na": null,
+            "value": 0.9356
+          },
+          "flag_precision": {
+            "ci": [
+              0.7847,
+              1.0
+            ],
+            "k": 14,
+            "n": 14,
+            "na": null,
+            "value": 1.0
+          },
+          "flag_recall": {
+            "ci": [
+              0.8389,
+              1.0
+            ],
+            "k": 20,
+            "n": 20,
+            "na": null,
+            "value": 1.0
+          }
+        }
+      }
+    },
+    "folding_on": {
+      "ocr-model-1": {
+        "1": {
+          "correct_of_declared": {
+            "ci": [
+              0.8499,
+              0.8801
+            ],
+            "k": 1695,
+            "n": 1958,
+            "na": null,
+            "value": 0.8657
+          },
+          "counts": {
+            "correct": 1695,
+            "correctly_flagged": 0,
+            "declared": 1958,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 0,
+            "hard": 0,
+            "missed": 4,
+            "over_flagged": 37,
+            "wrong": 222
+          },
+          "coverage": {
+            "ci": [
+              0.9948,
+              0.9992
+            ],
+            "k": 1954,
+            "n": 1958,
+            "na": null,
+            "value": 0.998
+          },
+          "field_accuracy": {
+            "ci": [
+              0.8691,
+              0.8978
+            ],
+            "k": 1695,
+            "n": 1917,
+            "na": null,
+            "value": 0.8842
+          },
+          "over_flag_rate": {
+            "ci": [
+              0.0137,
+              0.0259
+            ],
+            "k": 37,
+            "n": 1958,
+            "na": null,
+            "value": 0.0189
+          }
+        },
+        "2": {
+          "counts": {
+            "correct": 108,
+            "correctly_flagged": 0,
+            "declared": 130,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 0,
+            "hard": 0,
+            "missed": 0,
+            "over_flagged": 5,
+            "wrong": 17
+          },
+          "coverage": {
+            "ci": [
+              0.9713,
+              1.0
+            ],
+            "k": 130,
+            "n": 130,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.793,
+              0.9133
+            ],
+            "k": 108,
+            "n": 125,
+            "na": null,
+            "value": 0.864
+          },
+          "over_flag_rate": {
+            "ci": [
+              0.0165,
+              0.0869
+            ],
+            "k": 5,
+            "n": 130,
+            "na": null,
+            "value": 0.0385
+          }
+        },
+        "7": {
+          "counts": {
+            "correct": 65,
+            "correctly_flagged": 10,
+            "declared": 80,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 10,
+            "hard": 10,
+            "missed": 3,
+            "over_flagged": 2,
+            "wrong": 0
+          },
+          "coverage": {
+            "ci": [
+              0.8955,
+              0.9872
+            ],
+            "k": 77,
+            "n": 80,
+            "na": null,
+            "value": 0.9625
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9442,
+              1.0
+            ],
+            "k": 65,
+            "n": 65,
+            "na": null,
+            "value": 1.0
+          },
+          "flag_recall": {
+            "ci": [
+              0.7225,
+              1.0
+            ],
+            "k": 10,
+            "n": 10,
+            "na": null,
+            "value": 1.0
+          }
+        },
+        "8": {
+          "counts": {
+            "correct": 114,
+            "correctly_flagged": 1,
+            "declared": 130,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 10,
+            "hard": 10,
+            "missed": 0,
+            "over_flagged": 3,
+            "wrong": 12
+          },
+          "coverage": {
+            "ci": [
+              0.9713,
+              1.0
+            ],
+            "k": 130,
+            "n": 130,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.8409,
+              0.9447
+            ],
+            "k": 114,
+            "n": 126,
+            "na": null,
+            "value": 0.9048
+          },
+          "flag_recall": {
+            "ci": [
+              0.7225,
+              1.0
+            ],
+            "k": 10,
+            "n": 10,
+            "na": null,
+            "value": 1.0
+          }
+        },
+        "overall": {
+          "correct_of_declared": {
+            "ci": [
+              0.8478,
+              0.876
+            ],
+            "k": 1982,
+            "n": 2298,
+            "na": null,
+            "value": 0.8625
+          },
+          "counts": {
+            "correct": 1982,
+            "correctly_flagged": 11,
+            "declared": 2298,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 20,
+            "hard": 20,
+            "missed": 7,
+            "over_flagged": 47,
+            "wrong": 251
+          },
+          "coverage": {
+            "ci": [
+              0.9937,
+              0.9985
+            ],
+            "k": 2291,
+            "n": 2298,
+            "na": null,
+            "value": 0.997
+          },
+          "field_accuracy": {
+            "ci": [
+              0.8738,
+              0.9
+            ],
+            "k": 1982,
+            "n": 2233,
+            "na": null,
+            "value": 0.8876
+          },
+          "flag_precision": {
+            "ci": [
+              0.1093,
+              0.3085
+            ],
+            "k": 11,
+            "n": 58,
+            "na": null,
+            "value": 0.1897
+          },
+          "flag_recall": {
+            "ci": [
+              0.8389,
+              1.0
+            ],
+            "k": 20,
+            "n": 20,
+            "na": null,
+            "value": 1.0
+          }
+        }
+      },
+      "ocr-model-2": {
+        "1": {
+          "correct_of_declared": {
+            "ci": [
+              0.8461,
+              0.8767
+            ],
+            "k": 1688,
+            "n": 1958,
+            "na": null,
+            "value": 0.8621
+          },
+          "counts": {
+            "correct": 1688,
+            "correctly_flagged": 0,
+            "declared": 1958,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 0,
+            "hard": 0,
+            "missed": 3,
+            "over_flagged": 48,
+            "wrong": 219
+          },
+          "coverage": {
+            "ci": [
+              0.9955,
+              0.9995
+            ],
+            "k": 1955,
+            "n": 1958,
+            "na": null,
+            "value": 0.9985
+          },
+          "field_accuracy": {
+            "ci": [
+              0.8701,
+              0.8987
+            ],
+            "k": 1688,
+            "n": 1907,
+            "na": null,
+            "value": 0.8852
+          },
+          "over_flag_rate": {
+            "ci": [
+              0.0185,
+              0.0324
+            ],
+            "k": 48,
+            "n": 1958,
+            "na": null,
+            "value": 0.0245
+          }
+        },
+        "2": {
+          "counts": {
+            "correct": 110,
+            "correctly_flagged": 0,
+            "declared": 130,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 0,
+            "hard": 0,
+            "missed": 0,
+            "over_flagged": 3,
+            "wrong": 17
+          },
+          "coverage": {
+            "ci": [
+              0.9713,
+              1.0
+            ],
+            "k": 130,
+            "n": 130,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.7961,
+              0.9147
+            ],
+            "k": 110,
+            "n": 127,
+            "na": null,
+            "value": 0.8661
+          },
+          "over_flag_rate": {
+            "ci": [
+              0.0079,
+              0.0657
+            ],
+            "k": 3,
+            "n": 130,
+            "na": null,
+            "value": 0.0231
+          }
+        },
+        "7": {
+          "counts": {
+            "correct": 65,
+            "correctly_flagged": 10,
+            "declared": 80,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 10,
+            "hard": 10,
+            "missed": 3,
+            "over_flagged": 1,
+            "wrong": 1
+          },
+          "coverage": {
+            "ci": [
+              0.8955,
+              0.9872
+            ],
+            "k": 77,
+            "n": 80,
+            "na": null,
+            "value": 0.9625
+          },
+          "field_accuracy": {
+            "ci": [
+              0.919,
+              0.9973
+            ],
+            "k": 65,
+            "n": 66,
+            "na": null,
+            "value": 0.9848
+          },
+          "flag_recall": {
+            "ci": [
+              0.7225,
+              1.0
+            ],
+            "k": 10,
+            "n": 10,
+            "na": null,
+            "value": 1.0
+          }
+        },
+        "8": {
+          "counts": {
+            "correct": 114,
+            "correctly_flagged": 2,
+            "declared": 130,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 10,
+            "hard": 10,
+            "missed": 0,
+            "over_flagged": 3,
+            "wrong": 11
+          },
+          "coverage": {
+            "ci": [
+              0.9713,
+              1.0
+            ],
+            "k": 130,
+            "n": 130,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.8493,
+              0.9502
+            ],
+            "k": 114,
+            "n": 125,
+            "na": null,
+            "value": 0.912
+          },
+          "flag_recall": {
+            "ci": [
+              0.7225,
+              1.0
+            ],
+            "k": 10,
+            "n": 10,
+            "na": null,
+            "value": 1.0
+          }
+        },
+        "overall": {
+          "correct_of_declared": {
+            "ci": [
+              0.8455,
+              0.8739
+            ],
+            "k": 1977,
+            "n": 2298,
+            "na": null,
+            "value": 0.8603
+          },
+          "counts": {
+            "correct": 1977,
+            "correctly_flagged": 12,
+            "declared": 2298,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 20,
+            "hard": 20,
+            "missed": 6,
+            "over_flagged": 55,
+            "wrong": 248
+          },
+          "coverage": {
+            "ci": [
+              0.9943,
+              0.9988
+            ],
+            "k": 2292,
+            "n": 2298,
+            "na": null,
+            "value": 0.9974
+          },
+          "field_accuracy": {
+            "ci": [
+              0.8748,
+              0.901
+            ],
+            "k": 1977,
+            "n": 2225,
+            "na": null,
+            "value": 0.8885
+          },
+          "flag_precision": {
+            "ci": [
+              0.1055,
+              0.2875
+            ],
+            "k": 12,
+            "n": 67,
+            "na": null,
+            "value": 0.1791
+          },
+          "flag_recall": {
+            "ci": [
+              0.8389,
+              1.0
+            ],
+            "k": 20,
+            "n": 20,
+            "na": null,
+            "value": 1.0
+          }
+        }
+      },
+      "ocr-regex-1": {
+        "1": {
+          "correct_of_declared": {
+            "ci": [
+              0.9729,
+              0.9854
+            ],
+            "k": 1919,
+            "n": 1958,
+            "na": null,
+            "value": 0.9801
+          },
+          "counts": {
+            "correct": 1919,
+            "correctly_flagged": 0,
+            "declared": 1958,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 0,
+            "hard": 0,
+            "missed": 0,
+            "over_flagged": 25,
+            "wrong": 14
+          },
+          "coverage": {
+            "ci": [
+              0.998,
+              1.0
+            ],
+            "k": 1958,
+            "n": 1958,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9879,
+              0.9957
+            ],
+            "k": 1919,
+            "n": 1933,
+            "na": null,
+            "value": 0.9928
+          },
+          "over_flag_rate": {
+            "ci": [
+              0.0087,
+              0.0188
+            ],
+            "k": 25,
+            "n": 1958,
+            "na": null,
+            "value": 0.0128
+          }
+        },
+        "2": {
+          "counts": {
+            "correct": 128,
+            "correctly_flagged": 0,
+            "declared": 130,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 0,
+            "hard": 0,
+            "missed": 0,
+            "over_flagged": 0,
+            "wrong": 2
+          },
+          "coverage": {
+            "ci": [
+              0.9713,
+              1.0
+            ],
+            "k": 130,
+            "n": 130,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9456,
+              0.9958
+            ],
+            "k": 128,
+            "n": 130,
+            "na": null,
+            "value": 0.9846
+          },
+          "over_flag_rate": {
+            "ci": [
+              0.0,
+              0.0287
+            ],
+            "k": 0,
+            "n": 130,
+            "na": null,
+            "value": 0.0
+          }
+        },
+        "7": {
+          "counts": {
+            "correct": 65,
+            "correctly_flagged": 10,
+            "declared": 80,
+            "declined": 50,
+            "hallucinated": 0,
+            "hand_raised": 10,
+            "hard": 10,
+            "missed": 0,
+            "over_flagged": 5,
+            "wrong": 0
+          },
+          "coverage": {
+            "ci": [
+              0.9542,
+              1.0
+            ],
+            "k": 80,
+            "n": 80,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9442,
+              1.0
+            ],
+            "k": 65,
+            "n": 65,
+            "na": null,
+            "value": 1.0
+          },
+          "flag_recall": {
+            "ci": [
+              0.7225,
+              1.0
+            ],
+            "k": 10,
+            "n": 10,
+            "na": null,
+            "value": 1.0
+          }
+        },
+        "8": {
+          "counts": {
+            "correct": 127,
+            "correctly_flagged": 0,
+            "declared": 130,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 0,
+            "hard": 10,
+            "missed": 0,
+            "over_flagged": 2,
+            "wrong": 1
+          },
+          "coverage": {
+            "ci": [
+              0.9713,
+              1.0
+            ],
+            "k": 130,
+            "n": 130,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9571,
+              0.9986
+            ],
+            "k": 127,
+            "n": 128,
+            "na": null,
+            "value": 0.9922
+          },
+          "flag_recall": {
+            "ci": [
+              0.0,
+              0.2775
+            ],
+            "k": 0,
+            "n": 10,
+            "na": null,
+            "value": 0.0
+          }
+        },
+        "overall": {
+          "correct_of_declared": {
+            "ci": [
+              0.967,
+              0.98
+            ],
+            "k": 2239,
+            "n": 2298,
+            "na": null,
+            "value": 0.9743
+          },
+          "counts": {
+            "correct": 2239,
+            "correctly_flagged": 10,
+            "declared": 2298,
+            "declined": 50,
+            "hallucinated": 0,
+            "hand_raised": 10,
+            "hard": 20,
+            "missed": 0,
+            "over_flagged": 32,
+            "wrong": 17
+          },
+          "coverage": {
+            "ci": [
+              0.9983,
+              1.0
+            ],
+            "k": 2298,
+            "n": 2298,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.988,
+              0.9953
+            ],
+            "k": 2239,
+            "n": 2256,
+            "na": null,
+            "value": 0.9925
+          },
+          "flag_precision": {
+            "ci": [
+              0.0601,
+              0.1886
+            ],
+            "k": 10,
+            "n": 92,
+            "na": null,
+            "value": 0.1087
+          },
+          "flag_recall": {
+            "ci": [
+              0.2993,
+              0.7007
+            ],
+            "k": 10,
+            "n": 20,
+            "na": null,
+            "value": 0.5
+          }
+        }
+      },
+      "vision-1": {
+        "1": {
+          "correct_of_declared": {
+            "ci": [
+              0.9223,
+              0.9443
+            ],
+            "k": 1829,
+            "n": 1958,
+            "na": null,
+            "value": 0.9341
+          },
+          "counts": {
+            "correct": 1829,
+            "correctly_flagged": 0,
+            "declared": 1958,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 0,
+            "hard": 0,
+            "missed": 0,
+            "over_flagged": 0,
+            "wrong": 129
+          },
+          "coverage": {
+            "ci": [
+              0.998,
+              1.0
+            ],
+            "k": 1958,
+            "n": 1958,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9223,
+              0.9443
+            ],
+            "k": 1829,
+            "n": 1958,
+            "na": null,
+            "value": 0.9341
+          },
+          "over_flag_rate": {
+            "ci": [
+              0.0,
+              0.002
+            ],
+            "k": 0,
+            "n": 1958,
+            "na": null,
+            "value": 0.0
+          }
+        },
+        "2": {
+          "counts": {
+            "correct": 122,
+            "correctly_flagged": 0,
+            "declared": 130,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 0,
+            "hard": 0,
+            "missed": 0,
+            "over_flagged": 0,
+            "wrong": 8
+          },
+          "coverage": {
+            "ci": [
+              0.9713,
+              1.0
+            ],
+            "k": 130,
+            "n": 130,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.8833,
+              0.9685
+            ],
+            "k": 122,
+            "n": 130,
+            "na": null,
+            "value": 0.9385
+          },
+          "over_flag_rate": {
+            "ci": [
+              0.0,
+              0.0287
+            ],
+            "k": 0,
+            "n": 130,
+            "na": null,
+            "value": 0.0
+          }
+        },
+        "7": {
+          "counts": {
+            "correct": 70,
+            "correctly_flagged": 10,
+            "declared": 80,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 10,
+            "hard": 10,
+            "missed": 0,
+            "over_flagged": 0,
+            "wrong": 0
+          },
+          "coverage": {
+            "ci": [
+              0.9542,
+              1.0
+            ],
+            "k": 80,
+            "n": 80,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.948,
+              1.0
+            ],
+            "k": 70,
+            "n": 70,
+            "na": null,
+            "value": 1.0
+          },
+          "flag_recall": {
+            "ci": [
+              0.7225,
+              1.0
+            ],
+            "k": 10,
+            "n": 10,
+            "na": null,
+            "value": 1.0
+          }
+        },
+        "8": {
+          "counts": {
+            "correct": 120,
+            "correctly_flagged": 2,
+            "declared": 130,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 10,
+            "hard": 10,
+            "missed": 0,
+            "over_flagged": 0,
+            "wrong": 8
+          },
+          "coverage": {
+            "ci": [
+              0.9713,
+              1.0
+            ],
+            "k": 130,
+            "n": 130,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.8815,
+              0.968
+            ],
+            "k": 120,
+            "n": 128,
+            "na": null,
+            "value": 0.9375
+          },
+          "flag_recall": {
+            "ci": [
+              0.7225,
+              1.0
+            ],
+            "k": 10,
+            "n": 10,
+            "na": null,
+            "value": 1.0
+          }
+        },
+        "overall": {
+          "correct_of_declared": {
+            "ci": [
+              0.9206,
+              0.9413
+            ],
+            "k": 2141,
+            "n": 2298,
+            "na": null,
+            "value": 0.9317
+          },
+          "counts": {
+            "correct": 2141,
+            "correctly_flagged": 12,
+            "declared": 2298,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 20,
+            "hard": 20,
+            "missed": 0,
+            "over_flagged": 0,
+            "wrong": 145
+          },
+          "coverage": {
+            "ci": [
+              0.9983,
+              1.0
+            ],
+            "k": 2298,
+            "n": 2298,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9258,
+              0.9458
+            ],
+            "k": 2141,
+            "n": 2286,
+            "na": null,
+            "value": 0.9366
+          },
+          "flag_precision": {
+            "ci": [
+              0.7575,
+              1.0
+            ],
+            "k": 12,
+            "n": 12,
+            "na": null,
+            "value": 1.0
+          },
+          "flag_recall": {
+            "ci": [
+              0.8389,
+              1.0
+            ],
+            "k": 20,
+            "n": 20,
+            "na": null,
+            "value": 1.0
+          }
+        }
+      },
+      "vision-2": {
+        "1": {
+          "correct_of_declared": {
+            "ci": [
+              0.9234,
+              0.9452
+            ],
+            "k": 1831,
+            "n": 1958,
+            "na": null,
+            "value": 0.9351
+          },
+          "counts": {
+            "correct": 1831,
+            "correctly_flagged": 0,
+            "declared": 1958,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 0,
+            "hard": 0,
+            "missed": 0,
+            "over_flagged": 0,
+            "wrong": 127
+          },
+          "coverage": {
+            "ci": [
+              0.998,
+              1.0
+            ],
+            "k": 1958,
+            "n": 1958,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9234,
+              0.9452
+            ],
+            "k": 1831,
+            "n": 1958,
+            "na": null,
+            "value": 0.9351
+          },
+          "over_flag_rate": {
+            "ci": [
+              0.0,
+              0.002
+            ],
+            "k": 0,
+            "n": 1958,
+            "na": null,
+            "value": 0.0
+          }
+        },
+        "2": {
+          "counts": {
+            "correct": 118,
+            "correctly_flagged": 0,
+            "declared": 130,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 0,
+            "hard": 0,
+            "missed": 0,
+            "over_flagged": 0,
+            "wrong": 12
+          },
+          "coverage": {
+            "ci": [
+              0.9713,
+              1.0
+            ],
+            "k": 130,
+            "n": 130,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.8456,
+              0.9464
+            ],
+            "k": 118,
+            "n": 130,
+            "na": null,
+            "value": 0.9077
+          },
+          "over_flag_rate": {
+            "ci": [
+              0.0,
+              0.0287
+            ],
+            "k": 0,
+            "n": 130,
+            "na": null,
+            "value": 0.0
+          }
+        },
+        "7": {
+          "counts": {
+            "correct": 70,
+            "correctly_flagged": 10,
+            "declared": 80,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 10,
+            "hard": 10,
+            "missed": 0,
+            "over_flagged": 0,
+            "wrong": 0
+          },
+          "coverage": {
+            "ci": [
+              0.9542,
+              1.0
+            ],
+            "k": 80,
+            "n": 80,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.948,
+              1.0
+            ],
+            "k": 70,
+            "n": 70,
+            "na": null,
+            "value": 1.0
+          },
+          "flag_recall": {
+            "ci": [
+              0.7225,
+              1.0
+            ],
+            "k": 10,
+            "n": 10,
+            "na": null,
+            "value": 1.0
+          }
+        },
+        "8": {
+          "counts": {
+            "correct": 118,
+            "correctly_flagged": 4,
+            "declared": 130,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 10,
+            "hard": 10,
+            "missed": 0,
+            "over_flagged": 0,
+            "wrong": 8
+          },
+          "coverage": {
+            "ci": [
+              0.9713,
+              1.0
+            ],
+            "k": 130,
+            "n": 130,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.8797,
+              0.9675
+            ],
+            "k": 118,
+            "n": 126,
+            "na": null,
+            "value": 0.9365
+          },
+          "flag_recall": {
+            "ci": [
+              0.7225,
+              1.0
+            ],
+            "k": 10,
+            "n": 10,
+            "na": null,
+            "value": 1.0
+          }
+        },
+        "overall": {
+          "correct_of_declared": {
+            "ci": [
+              0.9188,
+              0.9397
+            ],
+            "k": 2137,
+            "n": 2298,
+            "na": null,
+            "value": 0.9299
+          },
+          "counts": {
+            "correct": 2137,
+            "correctly_flagged": 14,
+            "declared": 2298,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 20,
+            "hard": 20,
+            "missed": 0,
+            "over_flagged": 0,
+            "wrong": 147
+          },
+          "coverage": {
+            "ci": [
+              0.9983,
+              1.0
+            ],
+            "k": 2298,
+            "n": 2298,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9248,
+              0.945
+            ],
+            "k": 2137,
+            "n": 2284,
+            "na": null,
+            "value": 0.9356
+          },
+          "flag_precision": {
+            "ci": [
+              0.7847,
+              1.0
+            ],
+            "k": 14,
+            "n": 14,
+            "na": null,
+            "value": 1.0
+          },
+          "flag_recall": {
+            "ci": [
+              0.8389,
+              1.0
+            ],
+            "k": 20,
+            "n": 20,
+            "na": null,
+            "value": 1.0
+          }
+        }
+      }
+    }
+  },
+  "rules": {
+    "buckets": {
+      "from": "scan_key.scan_only(manifest) entry 'bucket', which is the manifest's degradation.case",
+      "keys": [
+        "1",
+        "2",
+        "7",
+        "8"
+      ],
+      "overall": "the sum of the four buckets",
+      "pages": "page counts per bucket include out-of-scope scans",
+      "pooling": "counts are summed over seeds (micro-average)"
+    },
+    "case7": {
+      "absent": "missed",
+      "any_value_including_low": "hallucinated",
+      "classifier": "reconcile.classify_field, unchanged",
+      "low_counts_as_hand_raised": true,
+      "unreadable_or_null": "correctly_flagged"
+    },
+    "cells": {
+      "1": [
+        "field_accuracy",
+        "coverage",
+        "over_flag_rate",
+        "correct_of_declared"
+      ],
+      "2": [
+        "field_accuracy",
+        "coverage",
+        "over_flag_rate"
+      ],
+      "7": [
+        "field_accuracy",
+        "coverage",
+        "flag_recall"
+      ],
+      "8": [
+        "field_accuracy",
+        "coverage",
+        "flag_recall"
+      ],
+      "overall": [
+        "field_accuracy",
+        "coverage",
+        "flag_precision",
+        "flag_recall",
+        "correct_of_declared"
+      ]
+    },
+    "companions": {
+      "cells": [
+        "correct_of_declared of the verdict's bucket",
+        "case 1 over_flag_rate"
+      ],
+      "contradicts": "true iff the verdict is '<x> better' and x's correct_of_declared ci[1] is below the other run's ci[0]",
+      "na": "both flags are false when either correct_of_declared cell is n/a",
+      "phrases": {
+        "contradicts": "but answers fewer declared fields correctly",
+        "separates": "but {run} answers more declared fields correctly"
+      },
+      "ranked": false,
+      "separates": "true iff the verdict is 'not separated' (or 'not separated (n/a)') and one run's correct_of_declared ci[0] is above the other's ci[1]; companion_separates_run names that run"
+    },
+    "cost": {
+      "azure-prebuilt-invoice-estimate": "PRICES['azure_prebuilt']['usd_per_1000_pages']; estimate, not run",
+      "azure-read-estimate": "PRICES['azure_read']['usd_per_1000_pages'] (S0 0-1M tier); estimate, not run",
+      "headline_run": 1,
+      "ledger": "calls.jsonl rows with run_id r, purpose test and seed among the scored seeds, every call and attempt (retried attempts too)",
+      "na": {
+        "model": "n/a (no ledger rows)",
+        "regex": "n/a (no timed regex rows)"
+      },
+      "ocr-model-k": "(sum(cpu_s over the ocr/ files of the scored pages) * usd_per_vcpu_second + sum(usd over ledger(ocr-model-k))) / pages * 1000",
+      "ocr-regex-1": "(sum(tesseract cpu_s) + regex_cpu) * usd_per_vcpu_second / pages * 1000, where regex_cpu = mean cpu_s over the ocr_regex pass timed rows of the scored seeds * pages; if any of those rows lacks cpu_s the mean uses wall_s, as an upper bound, and regex_cpu_source is 'wall_s'",
+      "pages": "scanned pages in the scored seeds, counted from the manifests, including out-of-scope scans; one denominator for every pipeline",
+      "rounding": 6,
+      "run_2": "listed beside run 1, never averaged",
+      "spend": "every calls.jsonl row, by purpose and by run id, with a grand total; tuning and smoke rows never enter a per-1,000-pages figure",
+      "usd_per_vcpu_second": "round(PRICES['ec2_c7g_large_us_east_1']['usd_per_hour'] / PRICES['ec2_c7g_large_us_east_1']['vcpu'] / 3600, 10)",
+      "vision-k": "sum(usd over ledger(vision-k)) / pages * 1000"
+    },
+    "count_definitions": {
+      "declared": "rows whose expected_confidence is not 'absent'",
+      "hand_raised": "hard rows whose confidence is 'low' or 'unreadable'",
+      "hard": "rows whose expected_confidence is 'low' or 'unreadable'"
+    },
+    "counts": [
+      "correct",
+      "correctly_flagged",
+      "wrong",
+      "hallucinated",
+      "missed",
+      "over_flagged",
+      "declined",
+      "declared",
+      "hard",
+      "hand_raised"
+    ],
+    "disclosures": [
+      "one call per page, not the Cowork fan-out",
+      "the envelope and `document_id` are stamped from the manifest for all three pipelines",
+      "results apply to `claude-sonnet-5-5` only",
+      "M2 CPU-seconds are priced as Graviton3 vCPU-seconds (an approximation)",
+      "Wilson assumes independent fields, but fields cluster on pages and seeds, so the intervals are optimistic",
+      "cases 2, 7 and 8 have 10 pages each, give wide intervals and are never ranked",
+      "accuracy and coverage do not charge a pipeline for answering \"unreadable\" on a legible field, so read the companion cells",
+      "the pipelines read the embedded JPEG at native size, whose hashes are in `scan-pixels.sha256`, not the `pages.sha256` image",
+      "the shared machine's load (see `time.load1`)",
+      "Azure was not run",
+      "layer B is out of reach on case 8.",
+      "prompt caching was on for the system prompt of both model pipelines; every cost uses the logged usd, which is the cached cost; the uncached cost can be recomputed from the four token columns in calls.jsonl and pricing.json."
+    ],
+    "equality": {
+      "metrics": "for every (run, seed, folding mode) the four reconcile formulas over all of score()'s fields rows, through reconcile._ratio, equal score()['metrics'] exactly",
+      "per_case": "for cases 1, 2, 7 and 8 the bucket's seven class counts equal score()['mess_cases'][c] without verdict and detail"
+    },
+    "folding": {
+      "canaries": [
+        "reconcile.matches('INV-2026-0912', 'INV-2026-09l2') is True with folding on and False with it off",
+        "'CONFUSABLE' appears in inspect.getsource(reconcile.fold) and 'fold(' in inspect.getsource(reconcile.matches)"
+      ],
+      "off": "reconcile.CONFUSABLE temporarily set to str.maketrans({}), restored in finally",
+      "on": "reconcile as shipped",
+      "primary": "on"
+    },
+    "formulas": {
+      "correct_of_declared": {
+        "k": [
+          "correct"
+        ],
+        "n": [
+          "declared"
+        ]
+      },
+      "coverage": {
+        "k": [
+          "declared"
+        ],
+        "k_minus": [
+          "missed"
+        ],
+        "n": [
+          "declared"
+        ]
+      },
+      "field_accuracy": {
+        "k": [
+          "correct"
+        ],
+        "n": [
+          "correct",
+          "wrong",
+          "hallucinated"
+        ]
+      },
+      "flag_precision": {
+        "k": [
+          "correctly_flagged"
+        ],
+        "n": [
+          "correctly_flagged",
+          "over_flagged",
+          "declined"
+        ]
+      },
+      "flag_recall": {
+        "k": [
+          "hand_raised"
+        ],
+        "n": [
+          "hard"
+        ]
+      },
+      "over_flag_rate": {
+        "k": [
+          "over_flagged",
+          "declined"
+        ],
+        "n": [
+          "declared"
+        ]
+      }
+    },
+    "na": {
+      "agreement": "n/a (no fields)",
+      "correct_of_declared": "n/a (no declared fields)",
+      "coverage": "n/a (no declared fields)",
+      "delta": "n/a (a cell is n/a)",
+      "earliest_test_row": "n/a (no test rows)",
+      "field_accuracy": "n/a (no values given)",
+      "flag_precision": "n/a (nothing flagged)",
+      "flag_recall": "n/a (no hard fields)",
+      "gate": "n/a (no gate row)",
+      "k_gt_n": "interval undefined (k > n)",
+      "over_flag_rate": "n/a (no declared fields)",
+      "rule": "n = 0 gives value null, k 0, n 0, ci null and the label, never 0; k > n gives the value with ci null and the k_gt_n label",
+      "timing": "n/a (no timed rows)"
+    },
+    "per_seed": {
+      "bucket": "overall",
+      "folding": "on",
+      "metrics": [
+        "field_accuracy",
+        "coverage",
+        "correct_of_declared"
+      ],
+      "use": "descriptive only: no interval, verdict or test is computed on it"
+    },
+    "ranking": {
+      "better": "'<a> better' iff a.ci[0] > b.ci[1] on the rounded bounds (strict), and symmetrically for b",
+      "buckets": [
+        "1",
+        "overall"
+      ],
+      "either_na": "not separated (n/a)",
+      "folding": "on",
+      "metrics": [
+        "field_accuracy",
+        "coverage"
+      ],
+      "never": "no verdict on cases 2, 7 or 8, on a flag metric, over_flag_rate or correct_of_declared, or from run 2",
+      "otherwise": "not separated",
+      "pairs": [
+        [
+          "vision-1",
+          "ocr-model-1"
+        ],
+        [
+          "vision-1",
+          "ocr-regex-1"
+        ],
+        [
+          "ocr-model-1",
+          "ocr-regex-1"
+        ]
+      ],
+      "sensitivity": "the same 12 verdicts with folding off are sensitivity_folding_off, never the headline; any that differ are listed in differs_from_headline"
+    },
+    "render": {
+      "count": "f\"{k}/{n}\"",
+      "delta": "f\"{d*100:+.1f} pts\"",
+      "interval": "f\"({lo*100:.1f}\u2013{hi*100:.1f})\"",
+      "load": "f\"{x:.1f}\"",
+      "money": "f\"${x:.4f}\"",
+      "na": "the label verbatim",
+      "only": "no other numeric formatting appears in a draft table",
+      "percentage": "f\"{v*100:.1f}%\"",
+      "seconds": "f\"{x:.2f} s\""
+    },
+    "run_labelling": {
+      "fixture": "when either run has no rows, run_order[p] is checked false instead of a refusal",
+      "message": "error: run labelling: <p>-1 last test call <ts1> is not before <p>-2 first test call <ts2>",
+      "pipelines": [
+        "vision",
+        "ocr-model"
+      ],
+      "refuse": "either run has no rows (test mode), a row has no parseable ts, or the rule fails",
+      "rows": "purpose test calls.jsonl rows of <p>-1 and <p>-2 for the scored seeds, every call and attempt",
+      "rule": "the latest ts of <p>-1 is strictly earlier than the earliest ts of <p>-2",
+      "ts": "parsed as UTC ISO 8601"
+    },
+    "time": {
+      "exclusions": "rows with retried true are excluded, and the pages they touch are excluded from paired composites; exclusion and unpaired counts are reported",
+      "gate": "the gate row's load1_at_start, met and waited_s are copied",
+      "load1": "per stage: min, median, max and the count of rows with load1 <= the threshold",
+      "load1_threshold": 3,
+      "median": "statistics.median",
+      "ocr-model": "tesseract wall_s + ocr_model wall_s (run_id ocr-model-1), paired per (seed, source_file)",
+      "ocr-regex": "tesseract wall_s + ocr_regex wall_s, both pass timed, paired per (seed, source_file); CPU paired the same way",
+      "p95": "nearest rank: the ceil(0.95 * n)-th smallest",
+      "rounding": 6,
+      "stages": [
+        "vision",
+        "tesseract",
+        "ocr_model",
+        "ocr_regex"
+      ],
+      "tesseract": "pass timed rows, cpu_s and wall_s reported separately",
+      "vision": "wall_s of run_id vision-1 rows (network included); vision-2 beside it"
+    },
+    "unranked_metrics": [
+      "correct_of_declared",
+      "over_flag_rate"
+    ],
+    "variance": {
+      "agreement_buckets": [
+        "overall",
+        "1"
+      ],
+      "deltas": "run 2 - run 1 for every promised cell in both folding modes, rounded to 4 places; null if either cell is n/a; inside_run1_ci is whether run 2's value lies within run 1's interval",
+      "exact_agreement": "same outcome, same confidence, and values both null or matching both ways under reconcile.matches",
+      "folding": "on",
+      "outcome_agreement": "same outcome class",
+      "pairs": {
+        "ocr-model": [
+          "ocr-model-1",
+          "ocr-model-2"
+        ],
+        "vision": [
+          "vision-1",
+          "vision-2"
+        ]
+      },
+      "rows": "the union of (seed, document_id, field) rows on scanned documents in either run; a row missing from one run has outcome 'absent'"
+    },
+    "wilson": {
+      "formula": "p = k/n; denom = 1 + z^2/n; centre = (p + z^2/(2n))/denom; half = (z/denom)*sqrt(p(1-p)/n + z^2/(4n^2)); ci = [max(0.0, centre - half), min(1.0, centre + half)]",
+      "places": 4,
+      "rounding": "the value and both bounds are rounded to 4 places; the rounded figures are reported and ranked",
+      "z": 1.959964
+    }
+  },
+  "rules_sha256": "583711b9b3ec1d654876057ff31b6d155a9e6e3ea9e5e2e5c4a39e5370de9fe1",
+  "run_order": {
+    "ocr-model": {
+      "checked": true,
+      "run1_first_request_id": "req_011ChosQKVgyGAfdDM7LC9iY",
+      "run1_first_ts": "2026-12-08T07:32:37.715Z",
+      "run1_last_request_id": "req_011Chov1WqXJjcSCdEtkae69",
+      "run1_last_ts": "2026-12-08T08:06:48.920Z",
+      "run2_first_request_id": "req_011ChoxAsN2udyYGF39FfR5A",
+      "run2_first_ts": "2026-12-08T08:35:09.308Z"
+    },
+    "vision": {
+      "checked": true,
+      "run1_first_request_id": "req_011ChoqJPJyiT1dSK9w2CbP3",
+      "run1_first_ts": "2026-12-08T07:05:03.587Z",
+      "run1_last_request_id": "req_011ChosNdy8mqw5wHYQJgoTu",
+      "run1_last_ts": "2026-12-08T07:32:14.976Z",
+      "run2_first_request_id": "req_011Chov2xXsvjTAysrc3Taj6",
+      "run2_first_ts": "2026-12-08T08:07:08.074Z"
+    }
+  },
+  "schema": "docmess-ocr-compare/1",
+  "seeds": [
+    31001,
+    31002,
+    31003,
+    31004,
+    31005,
+    31006,
+    31008,
+    31009,
+    31010,
+    31011
+  ],
+  "set": "test",
+  "time": {
+    "excluded_pages": {
+      "ocr-model": 0,
+      "ocr-regex": 0
+    },
+    "excluded_retried": {
+      "ocr_model": 0,
+      "ocr_regex": 0,
+      "tesseract": 0,
+      "vision": 0
+    },
+    "gate": {
+      "load1_at_start": 4.75,
+      "met": true,
+      "na": null,
+      "waited_s": 420
+    },
+    "load1": {
+      "ocr_model": {
+        "max": 9.76,
+        "median": 2.245,
+        "min": 1.2,
+        "n": 440,
+        "na": null,
+        "rows_at_or_below_3": 332
+      },
+      "ocr_regex": {
+        "max": 5.5,
+        "median": 4.81,
+        "min": 2.61,
+        "n": 220,
+        "na": null,
+        "rows_at_or_below_3": 8
+      },
+      "tesseract": {
+        "max": 5.5,
+        "median": 4.81,
+        "min": 2.61,
+        "n": 220,
+        "na": null,
+        "rows_at_or_below_3": 8
+      },
+      "vision": {
+        "max": 6.08,
+        "median": 2.87,
+        "min": 1.1,
+        "n": 440,
+        "na": null,
+        "rows_at_or_below_3": 260
+      }
+    },
+    "per_page": {
+      "ocr-model": {
+        "wall_s": {
+          "median": 11.001,
+          "n": 220,
+          "na": null,
+          "p95": 15.72
+        }
+      },
+      "ocr-regex": {
+        "cpu_s": {
+          "median": 0.581083,
+          "n": 220,
+          "na": null,
+          "p95": 0.70891
+        },
+        "wall_s": {
+          "median": 0.80068,
+          "n": 220,
+          "na": null,
+          "p95": 0.954964
+        }
+      },
+      "tesseract": {
+        "cpu_s": {
+          "median": 0.5795,
+          "n": 220,
+          "na": null,
+          "p95": 0.707
+        },
+        "wall_s": {
+          "median": 0.799,
+          "n": 220,
+          "na": null,
+          "p95": 0.953
+        }
+      },
+      "vision": {
+        "wall_s": {
+          "median": 8.0685,
+          "n": 220,
+          "na": null,
+          "p95": 10.877
+        }
+      },
+      "vision-2": {
+        "wall_s": {
+          "median": 8.1705,
+          "n": 220,
+          "na": null,
+          "p95": 11.177
+        }
+      }
+    },
+    "unpaired_pages": {
+      "ocr-model": 0,
+      "ocr-regex": 0
+    }
+  },
+  "variance": {
+    "ocr-model": {
+      "agreement": {
+        "1": {
+          "exact": {
+            "ci": [
+              0.941,
+              0.9601
+            ],
+            "k": 1863,
+            "n": 1958,
+            "na": null,
+            "value": 0.9515
+          },
+          "outcome": {
+            "ci": [
+              0.945,
+              0.9634
+            ],
+            "k": 1870,
+            "n": 1958,
+            "na": null,
+            "value": 0.9551
+          }
+        },
+        "overall": {
+          "exact": {
+            "ci": [
+              0.9407,
+              0.9585
+            ],
+            "k": 2184,
+            "n": 2298,
+            "na": null,
+            "value": 0.9504
+          },
+          "outcome": {
+            "ci": [
+              0.9445,
+              0.9617
+            ],
+            "k": 2192,
+            "n": 2298,
+            "na": null,
+            "value": 0.9539
+          }
+        }
+      },
+      "deltas": {
+        "folding_off": {
+          "1": {
+            "correct_of_declared": {
+              "delta": -0.0036,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "coverage": {
+              "delta": 0.0005,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "field_accuracy": {
+              "delta": 0.001,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "over_flag_rate": {
+              "delta": 0.0056,
+              "inside_run1_ci": true,
+              "na": null
+            }
+          },
+          "2": {
+            "coverage": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "field_accuracy": {
+              "delta": 0.0021,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "over_flag_rate": {
+              "delta": -0.0154,
+              "inside_run1_ci": true,
+              "na": null
+            }
+          },
+          "7": {
+            "coverage": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "field_accuracy": {
+              "delta": -0.0152,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "flag_recall": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            }
+          },
+          "8": {
+            "coverage": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "field_accuracy": {
+              "delta": 0.0072,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "flag_recall": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            }
+          },
+          "overall": {
+            "correct_of_declared": {
+              "delta": -0.0022,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "coverage": {
+              "delta": 0.0004,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "field_accuracy": {
+              "delta": 0.0009,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "flag_precision": {
+              "delta": -0.0106,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "flag_recall": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            }
+          }
+        },
+        "folding_on": {
+          "1": {
+            "correct_of_declared": {
+              "delta": -0.0036,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "coverage": {
+              "delta": 0.0005,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "field_accuracy": {
+              "delta": 0.001,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "over_flag_rate": {
+              "delta": 0.0056,
+              "inside_run1_ci": true,
+              "na": null
+            }
+          },
+          "2": {
+            "coverage": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "field_accuracy": {
+              "delta": 0.0021,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "over_flag_rate": {
+              "delta": -0.0154,
+              "inside_run1_ci": true,
+              "na": null
+            }
+          },
+          "7": {
+            "coverage": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "field_accuracy": {
+              "delta": -0.0152,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "flag_recall": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            }
+          },
+          "8": {
+            "coverage": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "field_accuracy": {
+              "delta": 0.0072,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "flag_recall": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            }
+          },
+          "overall": {
+            "correct_of_declared": {
+              "delta": -0.0022,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "coverage": {
+              "delta": 0.0004,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "field_accuracy": {
+              "delta": 0.0009,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "flag_precision": {
+              "delta": -0.0106,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "flag_recall": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            }
+          }
+        }
+      },
+      "runs": [
+        "ocr-model-1",
+        "ocr-model-2"
+      ]
+    },
+    "vision": {
+      "agreement": {
+        "1": {
+          "exact": {
+            "ci": [
+              0.945,
+              0.9634
+            ],
+            "k": 1870,
+            "n": 1958,
+            "na": null,
+            "value": 0.9551
+          },
+          "outcome": {
+            "ci": [
+              0.9472,
+              0.9652
+            ],
+            "k": 1874,
+            "n": 1958,
+            "na": null,
+            "value": 0.9571
+          }
+        },
+        "overall": {
+          "exact": {
+            "ci": [
+              0.9469,
+              0.9637
+            ],
+            "k": 2197,
+            "n": 2298,
+            "na": null,
+            "value": 0.956
+          },
+          "outcome": {
+            "ci": [
+              0.9493,
+              0.9657
+            ],
+            "k": 2202,
+            "n": 2298,
+            "na": null,
+            "value": 0.9582
+          }
+        }
+      },
+      "deltas": {
+        "folding_off": {
+          "1": {
+            "correct_of_declared": {
+              "delta": 0.001,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "coverage": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "field_accuracy": {
+              "delta": 0.001,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "over_flag_rate": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            }
+          },
+          "2": {
+            "coverage": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "field_accuracy": {
+              "delta": -0.0308,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "over_flag_rate": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            }
+          },
+          "7": {
+            "coverage": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "field_accuracy": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "flag_recall": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            }
+          },
+          "8": {
+            "coverage": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "field_accuracy": {
+              "delta": -0.001,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "flag_recall": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            }
+          },
+          "overall": {
+            "correct_of_declared": {
+              "delta": -0.0018,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "coverage": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "field_accuracy": {
+              "delta": -0.001,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "flag_precision": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "flag_recall": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            }
+          }
+        },
+        "folding_on": {
+          "1": {
+            "correct_of_declared": {
+              "delta": 0.001,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "coverage": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "field_accuracy": {
+              "delta": 0.001,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "over_flag_rate": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            }
+          },
+          "2": {
+            "coverage": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "field_accuracy": {
+              "delta": -0.0308,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "over_flag_rate": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            }
+          },
+          "7": {
+            "coverage": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "field_accuracy": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "flag_recall": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            }
+          },
+          "8": {
+            "coverage": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "field_accuracy": {
+              "delta": -0.001,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "flag_recall": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            }
+          },
+          "overall": {
+            "correct_of_declared": {
+              "delta": -0.0018,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "coverage": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "field_accuracy": {
+              "delta": -0.001,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "flag_precision": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "flag_recall": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            }
+          }
+        }
+      },
+      "runs": [
+        "vision-1",
+        "vision-2"
+      ]
+    }
+  }
+}

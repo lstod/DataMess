@@ -1,0 +1,771 @@
+{
+  "ts": "2026-12-08T06:44:22.135Z",
+  "seed": 31001,
+  "source_file": "scan_20260814_123950.pdf",
+  "page": 1,
+  "page_sha256": "ab72507bc7321afc4f97244a6b2718b5c09d71cc59856b25e2a335610f77a9ea",
+  "tesseract_version": "tesseract 5.5.0",
+  "image_id": "sha256:d5d7c95cfda7252efe70bb52bcd93b7b0909a9ec11dbb1422e25f8e142cd9e4d",
+  "psm": 3,
+  "oem": 1,
+  "dpi": 200,
+  "attempts": 1,
+  "tsv_sha256": "9ae0a7a1276ece693f58d9487306fad096ca25c5174402d5b4464aef19a64e9b",
+  "wall_s": 0.523,
+  "engine_wall_s": 0.303,
+  "cpu_s": 0.311,
+  "load1": 3.42,
+  "text": "THE GRESHAM KITCHEN\n21 Gresham Street, London EC2V\n04/08/2026 14:04\nSoup of the day E 6.50\nChicken schnitzel 14.75\nSparkling water 3.20\nFlat white x2 6.80\nTOTAL 31.25\nCARD VISA ****4417 CONTACTLESS\nVAT INCLUDED WHERE APPLICABLE\nTHANK YOU - PLEASE RETAIN FOR YOUR RECORDS",
+  "lines": [
+    {
+      "n": 1,
+      "x": 215,
+      "y": 291,
+      "text": "THE GRESHAM KITCHEN",
+      "confs": [
+        96,
+        96,
+        96
+      ]
+    },
+    {
+      "n": 2,
+      "x": 215,
+      "y": 327,
+      "text": "21 Gresham Street, London EC2V",
+      "confs": [
+        96,
+        96,
+        96,
+        93,
+        92
+      ]
+    },
+    {
+      "n": 3,
+      "x": 216,
+      "y": 360,
+      "text": "04/08/2026 14:04",
+      "confs": [
+        96,
+        95
+      ]
+    },
+    {
+      "n": 4,
+      "x": 214,
+      "y": 443,
+      "text": "Soup of the day E 6.50",
+      "confs": [
+        96,
+        96,
+        97,
+        97,
+        0,
+        96
+      ]
+    },
+    {
+      "n": 5,
+      "x": 213,
+      "y": 475,
+      "text": "Chicken schnitzel 14.75",
+      "confs": [
+        95,
+        97,
+        96
+      ]
+    },
+    {
+      "n": 6,
+      "x": 214,
+      "y": 510,
+      "text": "Sparkling water 3.20",
+      "confs": [
+        97,
+        96,
+        96
+      ]
+    },
+    {
+      "n": 7,
+      "x": 213,
+      "y": 543,
+      "text": "Flat white x2 6.80",
+      "confs": [
+        96,
+        96,
+        97,
+        96
+      ]
+    },
+    {
+      "n": 8,
+      "x": 211,
+      "y": 631,
+      "text": "TOTAL 31.25",
+      "confs": [
+        96,
+        97
+      ]
+    },
+    {
+      "n": 9,
+      "x": 211,
+      "y": 684,
+      "text": "CARD VISA ****4417 CONTACTLESS",
+      "confs": [
+        96,
+        92,
+        89,
+        96
+      ]
+    },
+    {
+      "n": 10,
+      "x": 210,
+      "y": 717,
+      "text": "VAT INCLUDED WHERE APPLICABLE",
+      "confs": [
+        96,
+        97,
+        96,
+        96
+      ]
+    },
+    {
+      "n": 11,
+      "x": 210,
+      "y": 767,
+      "text": "THANK YOU - PLEASE RETAIN FOR YOUR RECORDS",
+      "confs": [
+        96,
+        91,
+        91,
+        96,
+        96,
+        97,
+        96,
+        96
+      ]
+    }
+  ],
+  "words": [
+    {
+      "text": "THE",
+      "conf": 96.394859,
+      "bbox": [
+        215,
+        291,
+        53,
+        18
+      ],
+      "block": 1,
+      "par": 1,
+      "line": 1,
+      "word": 1
+    },
+    {
+      "text": "GRESHAM",
+      "conf": 96.032539,
+      "bbox": [
+        288,
+        291,
+        129,
+        20
+      ],
+      "block": 1,
+      "par": 1,
+      "line": 1,
+      "word": 2
+    },
+    {
+      "text": "KITCHEN",
+      "conf": 96.471298,
+      "bbox": [
+        434,
+        293,
+        129,
+        19
+      ],
+      "block": 1,
+      "par": 1,
+      "line": 1,
+      "word": 3
+    },
+    {
+      "text": "21",
+      "conf": 96.447311,
+      "bbox": [
+        215,
+        327,
+        24,
+        15
+      ],
+      "block": 1,
+      "par": 1,
+      "line": 2,
+      "word": 1
+    },
+    {
+      "text": "Gresham",
+      "conf": 96.478966,
+      "bbox": [
+        255,
+        328,
+        92,
+        15
+      ],
+      "block": 1,
+      "par": 1,
+      "line": 2,
+      "word": 2
+    },
+    {
+      "text": "Street,",
+      "conf": 96.437302,
+      "bbox": [
+        362,
+        329,
+        87,
+        18
+      ],
+      "block": 1,
+      "par": 1,
+      "line": 2,
+      "word": 3
+    },
+    {
+      "text": "London",
+      "conf": 93.299973,
+      "bbox": [
+        468,
+        330,
+        78,
+        16
+      ],
+      "block": 1,
+      "par": 1,
+      "line": 2,
+      "word": 4
+    },
+    {
+      "text": "EC2V",
+      "conf": 91.672607,
+      "bbox": [
+        561,
+        331,
+        53,
+        15
+      ],
+      "block": 1,
+      "par": 1,
+      "line": 2,
+      "word": 5
+    },
+    {
+      "text": "04/08/2026",
+      "conf": 96.261864,
+      "bbox": [
+        216,
+        360,
+        129,
+        18
+      ],
+      "block": 1,
+      "par": 1,
+      "line": 3,
+      "word": 1
+    },
+    {
+      "text": "14:04",
+      "conf": 95.359573,
+      "bbox": [
+        389,
+        363,
+        62,
+        15
+      ],
+      "block": 1,
+      "par": 1,
+      "line": 3,
+      "word": 2
+    },
+    {
+      "text": "Soup",
+      "conf": 95.647118,
+      "bbox": [
+        214,
+        443,
+        58,
+        21
+      ],
+      "block": 2,
+      "par": 1,
+      "line": 1,
+      "word": 1
+    },
+    {
+      "text": "of",
+      "conf": 95.647118,
+      "bbox": [
+        289,
+        444,
+        28,
+        16
+      ],
+      "block": 2,
+      "par": 1,
+      "line": 1,
+      "word": 2
+    },
+    {
+      "text": "the",
+      "conf": 96.915276,
+      "bbox": [
+        334,
+        444,
+        45,
+        23
+      ],
+      "block": 2,
+      "par": 1,
+      "line": 1,
+      "word": 3
+    },
+    {
+      "text": "day",
+      "conf": 96.748444,
+      "bbox": [
+        394,
+        445,
+        43,
+        21
+      ],
+      "block": 2,
+      "par": 1,
+      "line": 1,
+      "word": 4
+    },
+    {
+      "text": "E",
+      "conf": 0.0,
+      "bbox": [
+        568,
+        452,
+        3,
+        3
+      ],
+      "block": 2,
+      "par": 1,
+      "line": 1,
+      "word": 5
+    },
+    {
+      "text": "6.50",
+      "conf": 96.36058,
+      "bbox": [
+        644,
+        447,
+        55,
+        17
+      ],
+      "block": 2,
+      "par": 1,
+      "line": 1,
+      "word": 6
+    },
+    {
+      "text": "Chicken",
+      "conf": 95.260628,
+      "bbox": [
+        213,
+        475,
+        103,
+        18
+      ],
+      "block": 2,
+      "par": 1,
+      "line": 2,
+      "word": 1
+    },
+    {
+      "text": "schnitzel",
+      "conf": 96.592415,
+      "bbox": [
+        334,
+        477,
+        131,
+        18
+      ],
+      "block": 2,
+      "par": 1,
+      "line": 2,
+      "word": 2
+    },
+    {
+      "text": "14.75",
+      "conf": 95.519341,
+      "bbox": [
+        628,
+        480,
+        71,
+        17
+      ],
+      "block": 2,
+      "par": 1,
+      "line": 2,
+      "word": 3
+    },
+    {
+      "text": "Sparkling",
+      "conf": 96.700821,
+      "bbox": [
+        214,
+        510,
+        132,
+        22
+      ],
+      "block": 2,
+      "par": 1,
+      "line": 3,
+      "word": 1
+    },
+    {
+      "text": "water",
+      "conf": 96.1446,
+      "bbox": [
+        362,
+        513,
+        74,
+        15
+      ],
+      "block": 2,
+      "par": 1,
+      "line": 3,
+      "word": 2
+    },
+    {
+      "text": "3.20",
+      "conf": 96.491791,
+      "bbox": [
+        642,
+        514,
+        56,
+        17
+      ],
+      "block": 2,
+      "par": 1,
+      "line": 3,
+      "word": 3
+    },
+    {
+      "text": "Flat",
+      "conf": 96.311737,
+      "bbox": [
+        213,
+        543,
+        57,
+        17
+      ],
+      "block": 2,
+      "par": 1,
+      "line": 4,
+      "word": 1
+    },
+    {
+      "text": "white",
+      "conf": 96.44191,
+      "bbox": [
+        287,
+        543,
+        73,
+        18
+      ],
+      "block": 2,
+      "par": 1,
+      "line": 4,
+      "word": 2
+    },
+    {
+      "text": "x2",
+      "conf": 96.926125,
+      "bbox": [
+        377,
+        544,
+        27,
+        17
+      ],
+      "block": 2,
+      "par": 1,
+      "line": 4,
+      "word": 3
+    },
+    {
+      "text": "6.80",
+      "conf": 96.21666,
+      "bbox": [
+        643,
+        547,
+        55,
+        17
+      ],
+      "block": 2,
+      "par": 1,
+      "line": 4,
+      "word": 4
+    },
+    {
+      "text": "TOTAL",
+      "conf": 96.119583,
+      "bbox": [
+        211,
+        631,
+        83,
+        17
+      ],
+      "block": 2,
+      "par": 1,
+      "line": 5,
+      "word": 1
+    },
+    {
+      "text": "31.25",
+      "conf": 96.534088,
+      "bbox": [
+        617,
+        634,
+        80,
+        19
+      ],
+      "block": 2,
+      "par": 1,
+      "line": 5,
+      "word": 2
+    },
+    {
+      "text": "CARD",
+      "conf": 96.197929,
+      "bbox": [
+        211,
+        684,
+        52,
+        14
+      ],
+      "block": 3,
+      "par": 1,
+      "line": 1,
+      "word": 1
+    },
+    {
+      "text": "VISA",
+      "conf": 91.764526,
+      "bbox": [
+        290,
+        685,
+        53,
+        14
+      ],
+      "block": 3,
+      "par": 1,
+      "line": 1,
+      "word": 2
+    },
+    {
+      "text": "****4417",
+      "conf": 88.836464,
+      "bbox": [
+        359,
+        685,
+        102,
+        15
+      ],
+      "block": 3,
+      "par": 1,
+      "line": 1,
+      "word": 3
+    },
+    {
+      "text": "CONTACTLESS",
+      "conf": 96.077477,
+      "bbox": [
+        504,
+        687,
+        145,
+        16
+      ],
+      "block": 3,
+      "par": 1,
+      "line": 1,
+      "word": 4
+    },
+    {
+      "text": "VAT",
+      "conf": 96.297188,
+      "bbox": [
+        210,
+        717,
+        39,
+        14
+      ],
+      "block": 3,
+      "par": 1,
+      "line": 2,
+      "word": 1
+    },
+    {
+      "text": "INCLUDED",
+      "conf": 96.598099,
+      "bbox": [
+        265,
+        717,
+        104,
+        15
+      ],
+      "block": 3,
+      "par": 1,
+      "line": 2,
+      "word": 2
+    },
+    {
+      "text": "WHERE",
+      "conf": 96.192566,
+      "bbox": [
+        383,
+        719,
+        65,
+        14
+      ],
+      "block": 3,
+      "par": 1,
+      "line": 2,
+      "word": 3
+    },
+    {
+      "text": "APPLICABLE",
+      "conf": 96.192566,
+      "bbox": [
+        463,
+        720,
+        132,
+        15
+      ],
+      "block": 3,
+      "par": 1,
+      "line": 2,
+      "word": 4
+    },
+    {
+      "text": "THANK",
+      "conf": 95.82518,
+      "bbox": [
+        210,
+        767,
+        66,
+        14
+      ],
+      "block": 4,
+      "par": 1,
+      "line": 1,
+      "word": 1
+    },
+    {
+      "text": "YOU",
+      "conf": 91.371887,
+      "bbox": [
+        290,
+        768,
+        38,
+        14
+      ],
+      "block": 4,
+      "par": 1,
+      "line": 1,
+      "word": 2
+    },
+    {
+      "text": "-",
+      "conf": 91.371887,
+      "bbox": [
+        344,
+        774,
+        10,
+        3
+      ],
+      "block": 4,
+      "par": 1,
+      "line": 1,
+      "word": 3
+    },
+    {
+      "text": "PLEASE",
+      "conf": 96.115021,
+      "bbox": [
+        371,
+        769,
+        77,
+        14
+      ],
+      "block": 4,
+      "par": 1,
+      "line": 1,
+      "word": 4
+    },
+    {
+      "text": "RETAIN",
+      "conf": 96.462997,
+      "bbox": [
+        463,
+        770,
+        79,
+        14
+      ],
+      "block": 4,
+      "par": 1,
+      "line": 1,
+      "word": 5
+    },
+    {
+      "text": "FOR",
+      "conf": 96.546661,
+      "bbox": [
+        557,
+        771,
+        39,
+        14
+      ],
+      "block": 4,
+      "par": 1,
+      "line": 1,
+      "word": 6
+    },
+    {
+      "text": "YOUR",
+      "conf": 96.247368,
+      "bbox": [
+        610,
+        771,
+        53,
+        15
+      ],
+      "block": 4,
+      "par": 1,
+      "line": 1,
+      "word": 7
+    },
+    {
+      "text": "RECORDS",
+      "conf": 96.258461,
+      "bbox": [
+        676,
+        772,
+        92,
+        15
+      ],
+      "block": 4,
+      "par": 1,
+      "line": 1,
+      "word": 8
+    }
+  ]
+}

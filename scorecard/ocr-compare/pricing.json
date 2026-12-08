@@ -1,0 +1,14 @@
+{
+  "model": "claude-sonnet-5-5",
+  "currency": "USD",
+  "per_mtok": {
+    "input": 2.0,
+    "cache_write_5m": 2.5,
+    "cache_read": 0.1,
+    "output": 10.0
+  },
+  "routing": "global standard, no batch, no inference_geo",
+  "url": "https://docs.claude.com/en/docs/about-claude/pricing",
+  "checked": "2026-12-07",
+  "source_quote": "| Model | Input | Output | 5m writes | 1h writes | Hits and refreshes | ... | Claude Sonnet 5.5 | $2 / MTok | $10 / MTok | $2.50 / MTok | $4 / MTok | $0.10 / MTok |"
+}
