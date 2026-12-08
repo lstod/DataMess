@@ -1,0 +1,1548 @@
+[
+  {
+    "source_file": "scan_20260814_113255.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-0997",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-0997",
+        "confidence": "high",
+        "evidence": "page 1, header block right, Invoice number"
+      },
+      "client_name": {
+        "value": "Northfield Utilities Collective",
+        "confidence": "high",
+        "evidence": "page 1, BILL TO block, top left"
+      },
+      "engagement_ref": {
+        "value": "SOW-2026-008",
+        "confidence": "high",
+        "evidence": "page 1, header block right, Engagement"
+      },
+      "purchase_order": {
+        "value": "PO-23236",
+        "confidence": "high",
+        "evidence": "page 1, header block right, Purchase order"
+      },
+      "billing_period": {
+        "value": "2026-06",
+        "confidence": "high",
+        "evidence": "page 1, header block right, Billing period reads June 2026"
+      },
+      "issue_date": {
+        "value": "2026-07-09",
+        "confidence": "high",
+        "evidence": "page 1, header block right, Issue date reads 09 July 2026"
+      },
+      "due_date": {
+        "value": "2026-08-08",
+        "confidence": "high",
+        "evidence": "page 1, header block right, Payment due reads 08 August 2026"
+      },
+      "subtotal": {
+        "value": "77485.32",
+        "confidence": "high",
+        "evidence": "page 1, totals block, Subtotal line"
+      },
+      "retainer_credit": {
+        "value": "-13466.99",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Less retainer applied on account' line, printed with a minus sign"
+      },
+      "net_amount": {
+        "value": "64018.33",
+        "confidence": "high",
+        "evidence": "page 1, totals block, Net line"
+      },
+      "tax_amount": {
+        "value": "12803.67",
+        "confidence": "high",
+        "evidence": "page 1, totals block, VAT at 20% line"
+      },
+      "total_due": {
+        "value": "76822.00",
+        "confidence": "high",
+        "evidence": "page 1, totals block, bottom right, TOTAL DUE line"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue.",
+        "confidence": "high",
+        "evidence": "page 1, footer notes below totals, first line 'Payment terms'"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_113535.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1001",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1001",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Invoice number' row"
+      },
+      "client_name": {
+        "value": "Northfield Utilities Collective",
+        "confidence": "high",
+        "evidence": "page 1, BILL TO block, top left"
+      },
+      "engagement_ref": {
+        "value": "SOW-2026-008",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Engagement' row"
+      },
+      "purchase_order": {
+        "value": "PO-57568",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Purchase order' row"
+      },
+      "billing_period": {
+        "value": "2026-07",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Billing period' row reads July 2026"
+      },
+      "issue_date": {
+        "value": "2026-08-07",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Issue date' row reads 07 August 2026"
+      },
+      "due_date": {
+        "value": "2026-09-06",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Payment due' row reads 06 September 2026"
+      },
+      "subtotal": {
+        "value": "73113.93",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Subtotal' row"
+      },
+      "retainer_credit": {
+        "value": "-12199.85",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Less retainer applied on account' row, printed as -12,199.85"
+      },
+      "net_amount": {
+        "value": "60914.08",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Net' row"
+      },
+      "tax_amount": {
+        "value": "12182.82",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'VAT at 20%' row"
+      },
+      "total_due": {
+        "value": "73096.90",
+        "confidence": "high",
+        "evidence": "page 1, totals block, bottom right, 'TOTAL DUE' line"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue.",
+        "confidence": "low",
+        "evidence": "page 1, below line items, 'Payment terms:' line",
+        "reason": "the printed terms say Net 30 days, but a handwritten note below reads 'net 14 days not 30 -- agreed w/ MJ 12/8', which contradicts them; the printed value is recorded and the conflict is left for review"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_113730.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1025",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1025",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Invoice number'"
+      },
+      "client_name": {
+        "value": "Merrivale Media Corporation",
+        "confidence": "high",
+        "evidence": "page 1, BILL TO block, top left"
+      },
+      "engagement_ref": {
+        "value": "SOW-2026-009",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Engagement'"
+      },
+      "purchase_order": {
+        "value": "PO-30384",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Purchase order'"
+      },
+      "billing_period": {
+        "value": "2026-07",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Billing period' reads July 2026"
+      },
+      "issue_date": {
+        "value": "2026-08-07",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Issue date' reads 07 August 2026"
+      },
+      "due_date": {
+        "value": "2026-09-06",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Payment due' reads 06 September 2026"
+      },
+      "subtotal": {
+        "value": "50184.93",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Subtotal' line"
+      },
+      "retainer_credit": {
+        "value": "-7655.26",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Less retainer applied on account' line, printed as -7,655.26"
+      },
+      "net_amount": {
+        "value": "42529.67",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Net' line"
+      },
+      "tax_amount": {
+        "value": "8505.93",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'VAT at 20%' line"
+      },
+      "total_due": {
+        "value": "51035.60",
+        "confidence": "high",
+        "evidence": "page 1, totals block, bottom right, 'TOTAL DUE' line"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue",
+        "confidence": "high",
+        "evidence": "page 1, footer notes below totals, first line 'Payment terms:'"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_114181.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1065",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1065",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Invoice number'"
+      },
+      "client_name": {
+        "value": "Fernhollow Utilities Collective",
+        "confidence": "high",
+        "evidence": "page 1, BILL TO block, left"
+      },
+      "engagement_ref": {
+        "value": "SOW-2025-012",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Engagement'"
+      },
+      "purchase_order": {
+        "value": "PO-48066",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Purchase order'"
+      },
+      "billing_period": {
+        "value": "2026-07",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Billing period' reads July 2026"
+      },
+      "issue_date": {
+        "value": "2026-08-04",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Issue date' reads 04 August 2026"
+      },
+      "due_date": {
+        "value": "2026-09-03",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Payment due' reads 03 September 2026"
+      },
+      "subtotal": {
+        "value": "21813.75",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Subtotal' line"
+      },
+      "retainer_credit": {
+        "value": "3800.22",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Less retainer applied on account' line, printed as -3,800.22"
+      },
+      "net_amount": {
+        "value": "18013.53",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Net' line"
+      },
+      "tax_amount": {
+        "value": "3602.71",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'VAT at 20%' line"
+      },
+      "total_due": {
+        "value": "21616.24",
+        "confidence": "high",
+        "evidence": "page 1, totals block, bottom right, 'TOTAL DUE' line"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue.",
+        "confidence": "high",
+        "evidence": "page 1, footer notes below totals, 'Payment terms' line"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_114881.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1241",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1241",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Invoice number'"
+      },
+      "client_name": {
+        "value": "Northfield Utilities Collective",
+        "confidence": "high",
+        "evidence": "page 1, 'BILL TO' block, top left"
+      },
+      "engagement_ref": {
+        "value": "SOW-2026-020",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Engagement'"
+      },
+      "purchase_order": {
+        "value": "PO-36529",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Purchase order'"
+      },
+      "billing_period": {
+        "value": "2026-06",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Billing period' reads June 2026"
+      },
+      "issue_date": {
+        "value": "2026-07-07",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Issue date' reads 07 July 2026"
+      },
+      "due_date": {
+        "value": "2026-08-06",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Payment due' reads 06 August 2026"
+      },
+      "subtotal": {
+        "value": "24774.41",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Subtotal' line"
+      },
+      "retainer_credit": {
+        "value": "3443.33",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Less retainer applied on account' line, printed as -3,443.33"
+      },
+      "net_amount": {
+        "value": "21331.08",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Net' line"
+      },
+      "tax_amount": {
+        "value": "4266.22",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'VAT at 20%' line"
+      },
+      "total_due": {
+        "value": "25597.30",
+        "confidence": "high",
+        "evidence": "page 1, totals block, bottom right, 'TOTAL DUE' line"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue.",
+        "confidence": "high",
+        "evidence": "page 1, footer notes below totals, 'Payment terms' line"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_115702.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1245",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1245",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Invoice number'"
+      },
+      "client_name": {
+        "value": "Northfield Utilities Collective",
+        "confidence": "high",
+        "evidence": "page 1, BILL TO block, top left"
+      },
+      "engagement_ref": {
+        "value": "SOW-2026-020",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Engagement'"
+      },
+      "purchase_order": {
+        "value": "PO-92796",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Purchase order'"
+      },
+      "billing_period": {
+        "value": "2026-07",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Billing period' reads July 2026"
+      },
+      "issue_date": {
+        "value": "2026-08-05",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Issue date' reads 05 August 2026"
+      },
+      "due_date": {
+        "value": "2026-09-04",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Payment due' reads 04 September 2026"
+      },
+      "subtotal": {
+        "value": "33953.82",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Subtotal' line"
+      },
+      "retainer_credit": {
+        "value": "-6343.24",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Less retainer applied on account' line, printed with a minus sign"
+      },
+      "net_amount": {
+        "value": "27610.58",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Net' line"
+      },
+      "tax_amount": {
+        "value": "5522.12",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'VAT at 20%' line"
+      },
+      "total_due": {
+        "value": "33132.70",
+        "confidence": "high",
+        "evidence": "page 1, totals block, bottom right, 'TOTAL DUE' line"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue",
+        "confidence": "high",
+        "evidence": "page 1, footer notes below totals, 'Payment terms' line"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_115939.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1325",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1325",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Invoice number' row"
+      },
+      "client_name": {
+        "value": "Pentland Insurance Corporation",
+        "confidence": "high",
+        "evidence": "page 1, BILL TO block, top left"
+      },
+      "engagement_ref": {
+        "value": "SOW-2025-022",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Engagement' row"
+      },
+      "purchase_order": {
+        "value": "PO-38292",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Purchase order' row"
+      },
+      "billing_period": {
+        "value": "2026-05",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Billing period' row, printed 'May 2026'"
+      },
+      "issue_date": {
+        "value": "2026-06-05",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Issue date' row, printed '05 June 2026'"
+      },
+      "due_date": {
+        "value": "2026-07-05",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Payment due' row, printed '05 July 2026'"
+      },
+      "subtotal": {
+        "value": "41155.16",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Subtotal' line"
+      },
+      "retainer_credit": {
+        "value": "-3375.58",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Less retainer applied on account' line, printed as -3,375.58"
+      },
+      "net_amount": {
+        "value": "37779.58",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Net' line"
+      },
+      "tax_amount": {
+        "value": "7555.92",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'VAT at 20%' line"
+      },
+      "total_due": {
+        "value": "45335.50",
+        "confidence": "high",
+        "evidence": "page 1, totals block, bottom right, 'TOTAL DUE' line"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue.",
+        "confidence": "high",
+        "evidence": "page 1, notes beneath totals, 'Payment terms' line"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_116446.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1329",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1329",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Invoice number'"
+      },
+      "client_name": {
+        "value": "Pentland Insurance Corporation",
+        "confidence": "high",
+        "evidence": "page 1, BILL TO block, top left"
+      },
+      "engagement_ref": {
+        "value": "SOW-2025-022",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Engagement'"
+      },
+      "purchase_order": {
+        "value": "PO-56729",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Purchase order'"
+      },
+      "billing_period": {
+        "value": "2026-06",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Billing period' reads June 2026"
+      },
+      "issue_date": {
+        "value": "2026-07-08",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Issue date' reads 08 July 2026"
+      },
+      "due_date": {
+        "value": "2026-08-07",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Payment due' reads 07 August 2026"
+      },
+      "subtotal": {
+        "value": "23830.62",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Subtotal'"
+      },
+      "retainer_credit": {
+        "value": "-5077.87",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Less retainer applied on account', printed with a minus sign"
+      },
+      "net_amount": {
+        "value": "18752.75",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Net'"
+      },
+      "tax_amount": {
+        "value": "3750.55",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'VAT at 20%'"
+      },
+      "total_due": {
+        "value": "22503.30",
+        "confidence": "high",
+        "evidence": "page 1, totals block, bottom right, 'TOTAL DUE'"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue",
+        "confidence": "high",
+        "evidence": "page 1, footer notes below totals, 'Payment terms' line"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_117034.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1357",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1357",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Invoice number'"
+      },
+      "client_name": {
+        "value": "Merrivale Media Corporation",
+        "confidence": "high",
+        "evidence": "page 1, BILL TO block, left"
+      },
+      "engagement_ref": {
+        "value": "SOW-2026-024",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Engagement'"
+      },
+      "purchase_order": {
+        "value": "PO-57293",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Purchase order'"
+      },
+      "billing_period": {
+        "value": "2026-05",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Billing period' reads May 2026"
+      },
+      "issue_date": {
+        "value": "2026-06-03",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Issue date' reads 03 June 2026"
+      },
+      "due_date": {
+        "value": "2026-07-03",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Payment due' reads 03 July 2026"
+      },
+      "subtotal": {
+        "value": "32751.78",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Subtotal' line"
+      },
+      "retainer_credit": {
+        "value": "1562.86",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Less retainer applied on account' line, printed as -1,562.86 (a deduction)"
+      },
+      "net_amount": {
+        "value": "31188.92",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Net' line"
+      },
+      "tax_amount": {
+        "value": "6237.78",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'VAT at 20%' line"
+      },
+      "total_due": {
+        "value": "37426.70",
+        "confidence": "high",
+        "evidence": "page 1, totals block, bottom right, 'TOTAL DUE' line"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue.",
+        "confidence": "high",
+        "evidence": "page 1, below totals block, first line of 'Payment terms'"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_117627.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1365",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1365",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Invoice number'"
+      },
+      "client_name": {
+        "value": "Merrivale Media Corporation",
+        "confidence": "high",
+        "evidence": "page 1, BILL TO block, left"
+      },
+      "engagement_ref": {
+        "value": "SOW-2026-024",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Engagement'"
+      },
+      "purchase_order": {
+        "value": "PO-36361",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Purchase order'"
+      },
+      "billing_period": {
+        "value": "2026-07",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Billing period' reads July 2026"
+      },
+      "issue_date": {
+        "value": "2026-08-04",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Issue date' reads 04 August 2026"
+      },
+      "due_date": {
+        "value": "2026-09-03",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Payment due' reads 03 September 2026"
+      },
+      "subtotal": {
+        "value": "45528.88",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Subtotal' line"
+      },
+      "retainer_credit": {
+        "value": "-4140.30",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Less retainer applied on account' line, printed as -4,140.30"
+      },
+      "net_amount": {
+        "value": "41388.58",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Net' line"
+      },
+      "tax_amount": {
+        "value": "8277.72",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'VAT at 20%' line"
+      },
+      "total_due": {
+        "value": "49666.30",
+        "confidence": "high",
+        "evidence": "page 1, totals block, bottom right, 'TOTAL DUE' line"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue",
+        "confidence": "high",
+        "evidence": "page 1, footer notes below totals, 'Payment terms' line"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_117959.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1389",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1389",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Invoice number'"
+      },
+      "client_name": {
+        "value": "Fernhollow Utilities Collective",
+        "confidence": "high",
+        "evidence": "page 1, BILL TO block, left"
+      },
+      "engagement_ref": {
+        "value": "SOW-2025-025",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Engagement'"
+      },
+      "purchase_order": {
+        "value": "PO-25347",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Purchase order'"
+      },
+      "billing_period": {
+        "value": "2026-05",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Billing period' (May 2026)"
+      },
+      "issue_date": {
+        "value": "2026-06-07",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Issue date' (07 June 2026)"
+      },
+      "due_date": {
+        "value": "2026-07-07",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Payment due' (07 July 2026)"
+      },
+      "subtotal": {
+        "value": "21958.89",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Subtotal'"
+      },
+      "retainer_credit": {
+        "value": "4665.81",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Less retainer applied on account' (printed as a deduction)"
+      },
+      "net_amount": {
+        "value": "17293.08",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Net'"
+      },
+      "tax_amount": {
+        "value": "3458.62",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'VAT at 20%'"
+      },
+      "total_due": {
+        "value": "20751.70",
+        "confidence": "high",
+        "evidence": "page 1, totals block, bottom right, 'TOTAL DUE'"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue",
+        "confidence": "high",
+        "evidence": "page 1, below totals, first line of the payment notes"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_118435.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1397",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1397",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Invoice number'"
+      },
+      "client_name": {
+        "value": "Fernhollow Utilities Collective",
+        "confidence": "high",
+        "evidence": "page 1, BILL TO block, top left"
+      },
+      "engagement_ref": {
+        "value": "SOW-2025-025",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Engagement'"
+      },
+      "purchase_order": {
+        "value": "PO-73082",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Purchase order'"
+      },
+      "billing_period": {
+        "value": "2026-07",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Billing period' reads July 2026"
+      },
+      "issue_date": {
+        "value": "2026-08-04",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Issue date' reads 04 August 2026"
+      },
+      "due_date": {
+        "value": "2026-09-03",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Payment due' reads 03 September 2026"
+      },
+      "subtotal": {
+        "value": "33370.21",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Subtotal' line"
+      },
+      "retainer_credit": {
+        "value": "-3324.04",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Less retainer applied on account' line, printed as -3,324.04"
+      },
+      "net_amount": {
+        "value": "30046.17",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Net' line"
+      },
+      "tax_amount": {
+        "value": "6009.23",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'VAT at 20%' line"
+      },
+      "total_due": {
+        "value": "36055.40",
+        "confidence": "high",
+        "evidence": "page 1, totals block, bottom right, 'TOTAL DUE' line"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue.",
+        "confidence": "high",
+        "evidence": "page 1, footer notes below totals, 'Payment terms' line"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_118746.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1417",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1417",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, Invoice number row"
+      },
+      "client_name": {
+        "value": "Oakhaven Retail Group",
+        "confidence": "high",
+        "evidence": "page 1, Bill To block, left"
+      },
+      "engagement_ref": {
+        "value": "SOW-2026-026",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, Engagement row"
+      },
+      "purchase_order": {
+        "value": "PO-40560",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, Purchase order row"
+      },
+      "billing_period": {
+        "value": "2026-05",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, Billing period row ('May 2026')"
+      },
+      "issue_date": {
+        "value": "2026-06-04",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, Issue date row ('04 June 2026')"
+      },
+      "due_date": {
+        "value": "2026-07-04",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, Payment due row ('04 July 2026')"
+      },
+      "subtotal": {
+        "value": "42373.18",
+        "confidence": "high",
+        "evidence": "page 1, totals block, Subtotal line"
+      },
+      "retainer_credit": {
+        "value": "-7039.76",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Less retainer applied on account' line, printed as -7,039.76"
+      },
+      "net_amount": {
+        "value": "35333.42",
+        "confidence": "high",
+        "evidence": "page 1, totals block, Net line"
+      },
+      "tax_amount": {
+        "value": "7066.68",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'VAT at 20%' line"
+      },
+      "total_due": {
+        "value": "42400.10",
+        "confidence": "high",
+        "evidence": "page 1, totals block, TOTAL DUE line, bottom right"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue.",
+        "confidence": "high",
+        "evidence": "page 1, below totals block, first line of payment notes"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_119640.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1421",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1421",
+        "confidence": "high",
+        "evidence": "page 1, header block, 'Invoice number' row, right"
+      },
+      "client_name": {
+        "value": "Oakhaven Retail Group",
+        "confidence": "high",
+        "evidence": "page 1, BILL TO block, left"
+      },
+      "engagement_ref": {
+        "value": "SOW-2026-026",
+        "confidence": "high",
+        "evidence": "page 1, header block, 'Engagement' row, right"
+      },
+      "purchase_order": {
+        "value": "PO-85082",
+        "confidence": "high",
+        "evidence": "page 1, header block, 'Purchase order' row, right"
+      },
+      "billing_period": {
+        "value": "2026-06",
+        "confidence": "high",
+        "evidence": "page 1, header block, 'Billing period' row, right ('June 2026')"
+      },
+      "issue_date": {
+        "value": "2026-07-03",
+        "confidence": "high",
+        "evidence": "page 1, header block, 'Issue date' row, right ('03 July 2026')"
+      },
+      "due_date": {
+        "value": "2026-08-02",
+        "confidence": "high",
+        "evidence": "page 1, header block, 'Payment due' row, right ('02 August 2026')"
+      },
+      "subtotal": {
+        "value": "64503.10",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Subtotal' line, right"
+      },
+      "retainer_credit": {
+        "value": "-13688.35",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Less retainer applied on account' line, right (printed with a minus sign)"
+      },
+      "net_amount": {
+        "value": "50814.75",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Net' line, right"
+      },
+      "tax_amount": {
+        "value": "10162.95",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'VAT at 20%' line, right"
+      },
+      "total_due": {
+        "value": "60977.70",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'TOTAL DUE' line, bottom right"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue.",
+        "confidence": "high",
+        "evidence": "page 1, footer block, first line 'Payment terms:'"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_120227.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1449",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1449",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Invoice number' row"
+      },
+      "client_name": {
+        "value": "Havelock Energy Holdings",
+        "confidence": "high",
+        "evidence": "page 1, BILL TO block, left"
+      },
+      "engagement_ref": {
+        "value": "SOW-2025-027",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Engagement' row"
+      },
+      "purchase_order": {
+        "value": "PO-28328",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Purchase order' row"
+      },
+      "billing_period": {
+        "value": "2026-05",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Billing period' row (May 2026)"
+      },
+      "issue_date": {
+        "value": "2026-06-09",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Issue date' row (09 June 2026)"
+      },
+      "due_date": {
+        "value": "2026-07-09",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Payment due' row (09 July 2026)"
+      },
+      "total_due": {
+        "value": null,
+        "confidence": "unreadable",
+        "reason": "the page ends mid-line-item table, below the Current state assessment row, and the totals block is not on the scan; the extent of what is missing cannot be determined from the page"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_120932.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1453",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1453",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Invoice number'"
+      },
+      "client_name": {
+        "value": "Havelock Energy Holdings",
+        "confidence": "high",
+        "evidence": "page 1, BILL TO block, left"
+      },
+      "engagement_ref": {
+        "value": "SOW-2025-027",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Engagement'"
+      },
+      "purchase_order": {
+        "value": "PO-16862",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Purchase order'"
+      },
+      "billing_period": {
+        "value": "2026-06",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Billing period' reads June 2026"
+      },
+      "issue_date": {
+        "value": "2026-07-06",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Issue date' reads 06 July 2026"
+      },
+      "due_date": {
+        "value": "2026-08-05",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Payment due' reads 05 August 2026"
+      },
+      "subtotal": {
+        "value": "78915.91",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Subtotal' line"
+      },
+      "retainer_credit": {
+        "value": "16266.24",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Less retainer applied on account' line, printed as -16,266.24"
+      },
+      "net_amount": {
+        "value": "62649.67",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Net' line"
+      },
+      "tax_amount": {
+        "value": "12529.93",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'VAT at 20%' line"
+      },
+      "total_due": {
+        "value": "75179.60",
+        "confidence": "high",
+        "evidence": "page 1, totals block, bottom right, 'TOTAL DUE' line"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue",
+        "confidence": "high",
+        "evidence": "page 1, footer notes below totals, first line 'Payment terms:'"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_121455.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1457",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1457",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Invoice number'"
+      },
+      "client_name": {
+        "value": "Havelock Energy Holdings",
+        "confidence": "high",
+        "evidence": "page 1, BILL TO block, left"
+      },
+      "engagement_ref": {
+        "value": "SOW-2025-027",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Engagement'"
+      },
+      "purchase_order": {
+        "value": "PO-31562",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Purchase order'"
+      },
+      "billing_period": {
+        "value": "2026-07",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Billing period' reads July 2026"
+      },
+      "issue_date": {
+        "value": "2026-08-07",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Issue date' reads 07 August 2026"
+      },
+      "due_date": {
+        "value": "2026-09-06",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Payment due' reads 06 September 2026"
+      },
+      "subtotal": {
+        "value": "80073.47",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Subtotal' line"
+      },
+      "retainer_credit": {
+        "value": "16020.55",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Less retainer applied on account' line, printed as -16,020.55"
+      },
+      "net_amount": {
+        "value": "64052.92",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Net' line"
+      },
+      "tax_amount": {
+        "value": "12810.58",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'VAT at 20%' line"
+      },
+      "total_due": {
+        "value": "76863.50",
+        "confidence": "high",
+        "evidence": "page 1, totals block, bottom right, 'TOTAL DUE' line"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue.",
+        "confidence": "high",
+        "evidence": "page 1, footer notes below totals, 'Payment terms' line"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_121846.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1477",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1477",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Invoice number'"
+      },
+      "client_name": {
+        "value": "Pentland Insurance Corporation",
+        "confidence": "high",
+        "evidence": "page 1, 'BILL TO' block, top left"
+      },
+      "engagement_ref": {
+        "value": "SOW-2026-028",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Engagement'"
+      },
+      "purchase_order": {
+        "value": "PO-70866",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Purchase order'"
+      },
+      "billing_period": {
+        "value": "2026-06",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Billing period' reads June 2026"
+      },
+      "issue_date": {
+        "value": "2026-07-06",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Issue date' reads 06 July 2026"
+      },
+      "due_date": {
+        "value": "2026-08-05",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Payment due' reads 05 August 2026"
+      },
+      "subtotal": {
+        "value": "54958.36",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Subtotal' line"
+      },
+      "retainer_credit": {
+        "value": "-5881.86",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Less retainer applied on account' line, printed as -5,881.86"
+      },
+      "net_amount": {
+        "value": "49076.50",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Net' line"
+      },
+      "tax_amount": {
+        "value": "9815.30",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'VAT at 20%' line"
+      },
+      "total_due": {
+        "value": "58891.80",
+        "confidence": "high",
+        "evidence": "page 1, totals block, bottom right, 'TOTAL DUE' line"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue.",
+        "confidence": "high",
+        "evidence": "page 1, footer text below totals, 'Payment terms' line"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_122697.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "remittance",
+    "document_id": "REM-2026-3835",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "remittance_ref": {
+        "value": "REM-2026-3835",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Advice number'"
+      },
+      "client_name": {
+        "value": "Vantage Financial Collective",
+        "confidence": "high",
+        "evidence": "page 1, 'PAYMENT RECEIVED FROM' block, left"
+      },
+      "payment_date": {
+        "value": "2026-08-21",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Payment date' (21 August 2026)"
+      },
+      "amount_paid": {
+        "value": "32765.20",
+        "confidence": "high",
+        "evidence": "page 1, totals line 'TOTAL PAID', bottom right of the table"
+      },
+      "invoices_settled": {
+        "value": [
+          "INV-2026-1285"
+        ],
+        "confidence": "high",
+        "evidence": "page 1, invoice table, single row under 'INVOICE'"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_123327.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "remittance",
+    "document_id": "REM-2026-5863",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "remittance_ref": {
+        "value": "REM-2026-5863",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Advice number' line"
+      },
+      "client_name": {
+        "value": "Merrivale Media Corporation",
+        "confidence": "high",
+        "evidence": "page 1, 'PAYMENT RECEIVED FROM' block, left"
+      },
+      "payment_date": {
+        "value": "2026-08-20",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Payment date' line, written '20 August 2026'"
+      },
+      "amount_paid": {
+        "value": "153317.90",
+        "confidence": "high",
+        "evidence": "page 1, TOTAL PAID line, bottom right of the settlement table"
+      },
+      "invoices_settled": {
+        "value": [
+          "INV-2026-1509",
+          "INV-2026-1361",
+          "INV-2026-1021"
+        ],
+        "confidence": "high",
+        "evidence": "page 1, INVOICE column of the settlement table, three rows"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_123526.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "remittance",
+    "document_id": "REM-2026-6547",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "remittance_ref": {
+        "value": "REM-2026-6547",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Advice number'"
+      },
+      "client_name": {
+        "value": "Fernhollow Utilities Collective",
+        "confidence": "high",
+        "evidence": "page 1, left block under 'PAYMENT RECEIVED FROM'"
+      },
+      "payment_date": {
+        "value": "2026-08-15",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Payment date' reads 15 August 2026"
+      },
+      "amount_paid": {
+        "value": "246969.50",
+        "confidence": "high",
+        "evidence": "page 1, totals line 'TOTAL PAID', bottom right of the table"
+      },
+      "invoices_settled": {
+        "value": [
+          "INV-2026-1389",
+          "INV-2026-1393",
+          "INV-2026-1521"
+        ],
+        "confidence": "high",
+        "evidence": "page 1, INVOICE column of the settlement table"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_123933.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "remittance",
+    "document_id": "REM-2026-6553",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "remittance_ref": {
+        "value": "REM-2026-6553",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Advice number'"
+      },
+      "client_name": {
+        "value": "Dunmarch Maritime Group",
+        "confidence": "high",
+        "evidence": "page 1, 'PAYMENT RECEIVED FROM' block, top left"
+      },
+      "payment_date": {
+        "value": "2026-08-31",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Payment date' (31 August 2026)"
+      },
+      "amount_paid": {
+        "value": "250045.94",
+        "confidence": "high",
+        "evidence": "page 1, TOTAL PAID line, bottom right of the invoice table"
+      },
+      "invoices_settled": {
+        "value": [
+          "INV-2026-1045",
+          "INV-2026-1073",
+          "INV-2026-1049"
+        ],
+        "confidence": "high",
+        "evidence": "page 1, invoice table, INVOICE column, three rows"
+      }
+    }
+  }
+]

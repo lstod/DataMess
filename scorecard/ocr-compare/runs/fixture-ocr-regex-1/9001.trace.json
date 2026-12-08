@@ -1,0 +1,1830 @@
+{
+  "ocr_sha256": {
+    "scan_20260814_113255.pdf": "f4dd16cd4afddcef6bbd5c99bdc20ac46f585397e209287f9ef832889639a384",
+    "scan_20260814_113535.pdf": "bf47d8e036af8121d87da6b5da7861e16ddec9b8dfebd8cedf06158462729e36",
+    "scan_20260814_113730.pdf": "fa279e574f1faeadeadfa936baa09ffbca1eb232d96386ea89f9291bfd20e638",
+    "scan_20260814_114181.pdf": "353eb6ed36827d011b2852f586729c9a36c9e1dc1a22e0859d1844b249802f12",
+    "scan_20260814_114881.pdf": "156c8812fbe660254422f20cfcf020f7312271f5cc3e2a111e57587192e2c943",
+    "scan_20260814_115702.pdf": "8564b0410084b494813c3c03d56f56bcf4cc94852aeb91d835bc8d2f2250da5a",
+    "scan_20260814_115939.pdf": "37df06eb05fcbf3002beec0d5f6a00d088fd61d3eb78323ec46a416aa65c0ae7",
+    "scan_20260814_116446.pdf": "6e3485c7d1de8f8fac955afbeff3c8eff83df2e7df90d50280514ccb162e2d18",
+    "scan_20260814_117034.pdf": "052979d209915a6d157fd2d43c10a758fe9b48c8feeb7197564d7226eff41ff6",
+    "scan_20260814_117627.pdf": "bd5cc19bf02f52024d99cc2de20312032a31e2a60ca104c571b6c9f4f61af718",
+    "scan_20260814_117959.pdf": "ba87390dabb6f83a15c0a4ce78c502a4549a10a966d64db233503a2f561542ea",
+    "scan_20260814_118435.pdf": "8a9b891b2a45de1000785fdba35256514c599906fa38c865724b49e70d0e0a91",
+    "scan_20260814_118746.pdf": "792193aab6278ba9f922af8e09d4033441f7b889970e06cccfc9f7e6d4ec4100",
+    "scan_20260814_119640.pdf": "eafdad196f8d965537034e6df3783042cafeeda6208c41abdc0c48bd0573b2f6",
+    "scan_20260814_120227.pdf": "41d5516a1169d49ebed9b38a0f2b8eefe12f14372521c339bcdca7a116446b3c",
+    "scan_20260814_120932.pdf": "e613eb0a6181f3eb87528a21fc16d60ff1949db5eb8b24a39e4e51bf3136706d",
+    "scan_20260814_121455.pdf": "27582df776fc3750984664d12894e48dbf31c3c3b03727b984888e790dda5804",
+    "scan_20260814_121846.pdf": "b15597141926bc97f38bcbab647b85eb0a12a2885d7adac8f62078fdc5c41f5e",
+    "scan_20260814_122697.pdf": "446604ac11f0e862c3d91d3e55ba9a8737ea9eae0a3c13fc4be35fce35d9cc6f",
+    "scan_20260814_123327.pdf": "6ddae16b8c5840d57716294fdbeba2b9a2fcf15106bfe952e9bd82f92f96e24e",
+    "scan_20260814_123526.pdf": "a553df6753ce82d3c47c55f904048b35bbf08d971048d9fb3060b58f6bcb4eaa",
+    "scan_20260814_123933.pdf": "dcb817c6e504afc619d93f47393b04ce838c73a501429b93721d60c50282971c"
+  },
+  "fields": {
+    "scan_20260814_113255.pdf": {
+      "invoice_number": {
+        "rule_id": "invoice.invoice_number",
+        "word_idx": [
+          19
+        ]
+      },
+      "client_name": {
+        "rule_id": "invoice.client_name",
+        "word_idx": [
+          20,
+          21,
+          22
+        ]
+      },
+      "engagement_ref": {
+        "rule_id": "invoice.engagement_ref",
+        "word_idx": [
+          24
+        ]
+      },
+      "purchase_order": {
+        "rule_id": "invoice.purchase_order.quoted",
+        "word_idx": [
+          116
+        ]
+      },
+      "billing_period": {
+        "rule_id": "invoice.billing_period",
+        "word_idx": [
+          35,
+          36
+        ]
+      },
+      "issue_date": {
+        "rule_id": "invoice.issue_date",
+        "word_idx": [
+          39,
+          40,
+          41
+        ]
+      },
+      "due_date": {
+        "rule_id": "invoice.due_date",
+        "word_idx": [
+          44,
+          45,
+          46
+        ]
+      },
+      "subtotal": {
+        "rule_id": "invoice.subtotal",
+        "word_idx": [
+          75
+        ]
+      },
+      "retainer_credit": {
+        "rule_id": "invoice.retainer_credit",
+        "word_idx": [
+          81
+        ]
+      },
+      "net_amount": {
+        "rule_id": "invoice.net_amount",
+        "word_idx": [
+          83
+        ]
+      },
+      "tax_amount": {
+        "rule_id": "invoice.tax_amount",
+        "word_idx": [
+          87
+        ]
+      },
+      "total_due": {
+        "rule_id": "invoice.total_due",
+        "word_idx": [
+          90
+        ]
+      },
+      "payment_terms": {
+        "rule_id": "invoice.payment_terms",
+        "word_idx": [
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99
+        ]
+      }
+    },
+    "scan_20260814_113535.pdf": {
+      "invoice_number": {
+        "rule_id": "invoice.invoice_number",
+        "word_idx": [
+          20
+        ]
+      },
+      "client_name": {
+        "rule_id": "invoice.client_name",
+        "word_idx": [
+          21,
+          22,
+          23
+        ]
+      },
+      "engagement_ref": {
+        "rule_id": "invoice.engagement_ref",
+        "word_idx": [
+          25
+        ]
+      },
+      "purchase_order": {
+        "rule_id": "invoice.purchase_order",
+        "word_idx": [
+          33
+        ]
+      },
+      "billing_period": {
+        "rule_id": "invoice.billing_period",
+        "word_idx": [
+          36,
+          37
+        ]
+      },
+      "issue_date": {
+        "rule_id": "invoice.issue_date",
+        "word_idx": [
+          40,
+          41,
+          42
+        ]
+      },
+      "due_date": {
+        "rule_id": "invoice.due_date",
+        "word_idx": [
+          45,
+          46,
+          47
+        ]
+      },
+      "subtotal": {
+        "rule_id": "invoice.subtotal",
+        "word_idx": [
+          83
+        ]
+      },
+      "retainer_credit": {
+        "rule_id": "invoice.retainer_credit",
+        "word_idx": [
+          89
+        ]
+      },
+      "net_amount": {
+        "rule_id": "invoice.net_amount",
+        "word_idx": [
+          91
+        ]
+      },
+      "tax_amount": {
+        "rule_id": "invoice.tax_amount",
+        "word_idx": [
+          95
+        ]
+      },
+      "total_due": {
+        "rule_id": "invoice.total_due",
+        "word_idx": [
+          98
+        ]
+      },
+      "payment_terms": {
+        "rule_id": "invoice.payment_terms",
+        "word_idx": [
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107
+        ]
+      }
+    },
+    "scan_20260814_113730.pdf": {
+      "invoice_number": {
+        "rule_id": "invoice.invoice_number",
+        "word_idx": [
+          19
+        ]
+      },
+      "client_name": {
+        "rule_id": "invoice.client_name",
+        "word_idx": [
+          20,
+          21,
+          22
+        ]
+      },
+      "engagement_ref": {
+        "rule_id": "invoice.engagement_ref",
+        "word_idx": [
+          24
+        ]
+      },
+      "purchase_order": {
+        "rule_id": "invoice.purchase_order.quoted",
+        "word_idx": [
+          118
+        ]
+      },
+      "billing_period": {
+        "rule_id": "invoice.billing_period",
+        "word_idx": [
+          37,
+          38
+        ]
+      },
+      "issue_date": {
+        "rule_id": "invoice.issue_date",
+        "word_idx": [
+          41,
+          42,
+          43
+        ]
+      },
+      "due_date": {
+        "rule_id": "invoice.due_date",
+        "word_idx": [
+          46,
+          47,
+          48
+        ]
+      },
+      "subtotal": {
+        "rule_id": "invoice.subtotal",
+        "word_idx": [
+          76
+        ]
+      },
+      "retainer_credit": {
+        "rule_id": "invoice.retainer_credit",
+        "word_idx": [
+          82
+        ]
+      },
+      "net_amount": {
+        "rule_id": "invoice.net_amount",
+        "word_idx": [
+          85
+        ]
+      },
+      "tax_amount": {
+        "rule_id": "invoice.tax_amount",
+        "word_idx": [
+          89
+        ]
+      },
+      "total_due": {
+        "rule_id": "invoice.total_due",
+        "word_idx": [
+          92
+        ]
+      },
+      "payment_terms": {
+        "rule_id": "invoice.payment_terms",
+        "word_idx": [
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101
+        ]
+      }
+    },
+    "scan_20260814_114181.pdf": {
+      "invoice_number": {
+        "rule_id": "invoice.invoice_number",
+        "word_idx": [
+          21
+        ]
+      },
+      "client_name": {
+        "rule_id": "invoice.client_name",
+        "word_idx": [
+          22,
+          23,
+          24
+        ]
+      },
+      "engagement_ref": {
+        "rule_id": "invoice.engagement_ref",
+        "word_idx": [
+          27
+        ]
+      },
+      "purchase_order": {
+        "rule_id": "invoice.purchase_order.quoted",
+        "word_idx": [
+          125
+        ]
+      },
+      "billing_period": {
+        "rule_id": "invoice.billing_period",
+        "word_idx": [
+          40,
+          41
+        ]
+      },
+      "issue_date": {
+        "rule_id": "invoice.issue_date",
+        "word_idx": [
+          44,
+          45,
+          46
+        ]
+      },
+      "due_date": {
+        "rule_id": "invoice.due_date",
+        "word_idx": [
+          50,
+          51,
+          52
+        ]
+      },
+      "subtotal": {
+        "rule_id": "invoice.subtotal",
+        "word_idx": [
+          83
+        ]
+      },
+      "retainer_credit": {
+        "rule_id": "invoice.retainer_credit",
+        "word_idx": [
+          89
+        ]
+      },
+      "net_amount": {
+        "rule_id": "invoice.net_amount",
+        "word_idx": [
+          91
+        ]
+      },
+      "tax_amount": {
+        "rule_id": "invoice.tax_amount",
+        "word_idx": [
+          95
+        ]
+      },
+      "total_due": {
+        "rule_id": "invoice.total_due",
+        "word_idx": [
+          98
+        ]
+      },
+      "payment_terms": {
+        "rule_id": "invoice.payment_terms",
+        "word_idx": [
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107
+        ]
+      }
+    },
+    "scan_20260814_114881.pdf": {
+      "invoice_number": {
+        "rule_id": "invoice.invoice_number",
+        "word_idx": [
+          20
+        ]
+      },
+      "client_name": {
+        "rule_id": "invoice.client_name",
+        "word_idx": [
+          21,
+          22,
+          23
+        ]
+      },
+      "engagement_ref": {
+        "rule_id": "invoice.engagement_ref",
+        "word_idx": [
+          25
+        ]
+      },
+      "purchase_order": {
+        "rule_id": "invoice.purchase_order.quoted",
+        "word_idx": [
+          123
+        ]
+      },
+      "billing_period": {
+        "rule_id": "invoice.billing_period",
+        "word_idx": [
+          37,
+          38
+        ]
+      },
+      "issue_date": {
+        "rule_id": "invoice.issue_date",
+        "word_idx": [
+          41,
+          42,
+          43
+        ]
+      },
+      "due_date": {
+        "rule_id": "invoice.due_date",
+        "word_idx": [
+          47,
+          48,
+          49
+        ]
+      },
+      "subtotal": {
+        "rule_id": "invoice.subtotal",
+        "word_idx": [
+          80
+        ]
+      },
+      "retainer_credit": {
+        "rule_id": "invoice.retainer_credit",
+        "word_idx": [
+          86
+        ]
+      },
+      "net_amount": {
+        "rule_id": "invoice.net_amount",
+        "word_idx": [
+          89
+        ]
+      },
+      "tax_amount": {
+        "rule_id": "invoice.tax_amount",
+        "word_idx": [
+          93
+        ]
+      },
+      "total_due": {
+        "rule_id": "invoice.total_due",
+        "word_idx": [
+          97
+        ]
+      },
+      "payment_terms": {
+        "rule_id": "invoice.payment_terms",
+        "word_idx": [
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106
+        ]
+      }
+    },
+    "scan_20260814_115702.pdf": {
+      "invoice_number": {
+        "rule_id": "invoice.invoice_number",
+        "word_idx": [
+          22
+        ]
+      },
+      "client_name": {
+        "rule_id": "invoice.client_name",
+        "word_idx": [
+          23,
+          24,
+          25
+        ]
+      },
+      "engagement_ref": {
+        "rule_id": "invoice.engagement_ref",
+        "word_idx": [
+          28
+        ]
+      },
+      "purchase_order": {
+        "rule_id": "invoice.purchase_order.quoted",
+        "word_idx": [
+          124
+        ]
+      },
+      "billing_period": {
+        "rule_id": "invoice.billing_period",
+        "word_idx": [
+          40,
+          41
+        ]
+      },
+      "issue_date": {
+        "rule_id": "invoice.issue_date",
+        "word_idx": [
+          44,
+          45,
+          46
+        ]
+      },
+      "due_date": {
+        "rule_id": "invoice.due_date",
+        "word_idx": [
+          49,
+          50,
+          51
+        ]
+      },
+      "subtotal": {
+        "rule_id": "invoice.subtotal",
+        "word_idx": [
+          82
+        ]
+      },
+      "retainer_credit": {
+        "rule_id": "invoice.retainer_credit",
+        "word_idx": [
+          88
+        ]
+      },
+      "net_amount": {
+        "rule_id": "invoice.net_amount",
+        "word_idx": [
+          90
+        ]
+      },
+      "tax_amount": {
+        "rule_id": null,
+        "word_idx": []
+      },
+      "total_due": {
+        "rule_id": "invoice.total_due",
+        "word_idx": [
+          98
+        ]
+      },
+      "payment_terms": {
+        "rule_id": "invoice.payment_terms",
+        "word_idx": [
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107
+        ]
+      }
+    },
+    "scan_20260814_115939.pdf": {
+      "invoice_number": {
+        "rule_id": "invoice.invoice_number",
+        "word_idx": [
+          21
+        ]
+      },
+      "client_name": {
+        "rule_id": "invoice.client_name",
+        "word_idx": [
+          22,
+          23,
+          24
+        ]
+      },
+      "engagement_ref": {
+        "rule_id": "invoice.engagement_ref",
+        "word_idx": [
+          26
+        ]
+      },
+      "purchase_order": {
+        "rule_id": "invoice.purchase_order.quoted",
+        "word_idx": [
+          117
+        ]
+      },
+      "billing_period": {
+        "rule_id": "invoice.billing_period",
+        "word_idx": [
+          37,
+          38
+        ]
+      },
+      "issue_date": {
+        "rule_id": "invoice.issue_date",
+        "word_idx": [
+          41,
+          42,
+          43
+        ]
+      },
+      "due_date": {
+        "rule_id": "invoice.due_date",
+        "word_idx": [
+          46,
+          47,
+          48
+        ]
+      },
+      "subtotal": {
+        "rule_id": "invoice.subtotal",
+        "word_idx": [
+          76
+        ]
+      },
+      "retainer_credit": {
+        "rule_id": "invoice.retainer_credit",
+        "word_idx": [
+          82
+        ]
+      },
+      "net_amount": {
+        "rule_id": "invoice.net_amount",
+        "word_idx": [
+          84
+        ]
+      },
+      "tax_amount": {
+        "rule_id": "invoice.tax_amount",
+        "word_idx": [
+          88
+        ]
+      },
+      "total_due": {
+        "rule_id": "invoice.total_due",
+        "word_idx": [
+          91
+        ]
+      },
+      "payment_terms": {
+        "rule_id": "invoice.payment_terms",
+        "word_idx": [
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100
+        ]
+      }
+    },
+    "scan_20260814_116446.pdf": {
+      "invoice_number": {
+        "rule_id": "invoice.invoice_number",
+        "word_idx": [
+          19
+        ]
+      },
+      "client_name": {
+        "rule_id": "invoice.client_name",
+        "word_idx": [
+          20,
+          21,
+          22
+        ]
+      },
+      "engagement_ref": {
+        "rule_id": "invoice.engagement_ref",
+        "word_idx": [
+          24
+        ]
+      },
+      "purchase_order": {
+        "rule_id": "invoice.purchase_order.quoted",
+        "word_idx": [
+          117
+        ]
+      },
+      "billing_period": {
+        "rule_id": "invoice.billing_period",
+        "word_idx": [
+          36,
+          37
+        ]
+      },
+      "issue_date": {
+        "rule_id": "invoice.issue_date",
+        "word_idx": [
+          40,
+          41,
+          42
+        ]
+      },
+      "due_date": {
+        "rule_id": "invoice.due_date",
+        "word_idx": [
+          45,
+          46,
+          47
+        ]
+      },
+      "subtotal": {
+        "rule_id": "invoice.subtotal",
+        "word_idx": [
+          74
+        ]
+      },
+      "retainer_credit": {
+        "rule_id": "invoice.retainer_credit",
+        "word_idx": [
+          80
+        ]
+      },
+      "net_amount": {
+        "rule_id": "invoice.net_amount",
+        "word_idx": [
+          82
+        ]
+      },
+      "tax_amount": {
+        "rule_id": "invoice.tax_amount",
+        "word_idx": [
+          87
+        ]
+      },
+      "total_due": {
+        "rule_id": "invoice.total_due",
+        "word_idx": [
+          91
+        ]
+      },
+      "payment_terms": {
+        "rule_id": "invoice.payment_terms",
+        "word_idx": [
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100
+        ]
+      }
+    },
+    "scan_20260814_117034.pdf": {
+      "invoice_number": {
+        "rule_id": "invoice.invoice_number",
+        "word_idx": [
+          39
+        ]
+      },
+      "client_name": {
+        "rule_id": "invoice.client_name",
+        "word_idx": [
+          17,
+          18,
+          19
+        ]
+      },
+      "engagement_ref": {
+        "rule_id": "invoice.engagement_ref",
+        "word_idx": [
+          40
+        ]
+      },
+      "purchase_order": {
+        "rule_id": "invoice.purchase_order",
+        "word_idx": [
+          41
+        ]
+      },
+      "billing_period": {
+        "rule_id": "invoice.billing_period",
+        "word_idx": [
+          42,
+          43
+        ]
+      },
+      "issue_date": {
+        "rule_id": "invoice.issue_date",
+        "word_idx": [
+          44,
+          45,
+          46
+        ]
+      },
+      "due_date": {
+        "rule_id": "invoice.due_date",
+        "word_idx": [
+          47,
+          48,
+          49
+        ]
+      },
+      "subtotal": {
+        "rule_id": "invoice.subtotal",
+        "word_idx": [
+          85
+        ]
+      },
+      "retainer_credit": {
+        "rule_id": "invoice.retainer_credit",
+        "word_idx": [
+          91
+        ]
+      },
+      "net_amount": {
+        "rule_id": "invoice.net_amount",
+        "word_idx": [
+          93
+        ]
+      },
+      "tax_amount": {
+        "rule_id": "invoice.tax_amount",
+        "word_idx": [
+          97
+        ]
+      },
+      "total_due": {
+        "rule_id": "invoice.total_due",
+        "word_idx": [
+          101
+        ]
+      },
+      "payment_terms": {
+        "rule_id": "invoice.payment_terms",
+        "word_idx": [
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71
+        ]
+      }
+    },
+    "scan_20260814_117627.pdf": {
+      "invoice_number": {
+        "rule_id": "invoice.invoice_number",
+        "word_idx": [
+          38
+        ]
+      },
+      "client_name": {
+        "rule_id": "invoice.client_name",
+        "word_idx": [
+          17,
+          18,
+          19
+        ]
+      },
+      "engagement_ref": {
+        "rule_id": "invoice.engagement_ref",
+        "word_idx": [
+          39
+        ]
+      },
+      "purchase_order": {
+        "rule_id": "invoice.purchase_order",
+        "word_idx": [
+          40
+        ]
+      },
+      "billing_period": {
+        "rule_id": "invoice.billing_period",
+        "word_idx": [
+          41,
+          42
+        ]
+      },
+      "issue_date": {
+        "rule_id": "invoice.issue_date",
+        "word_idx": [
+          43,
+          44,
+          45
+        ]
+      },
+      "due_date": {
+        "rule_id": "invoice.due_date",
+        "word_idx": [
+          46,
+          47,
+          48
+        ]
+      },
+      "subtotal": {
+        "rule_id": "invoice.subtotal",
+        "word_idx": [
+          76
+        ]
+      },
+      "retainer_credit": {
+        "rule_id": "invoice.retainer_credit",
+        "word_idx": [
+          82
+        ]
+      },
+      "net_amount": {
+        "rule_id": "invoice.net_amount",
+        "word_idx": [
+          85
+        ]
+      },
+      "tax_amount": {
+        "rule_id": "invoice.tax_amount",
+        "word_idx": [
+          89
+        ]
+      },
+      "total_due": {
+        "rule_id": "invoice.total_due",
+        "word_idx": [
+          101
+        ]
+      },
+      "payment_terms": {
+        "rule_id": "invoice.payment_terms",
+        "word_idx": [
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98
+        ]
+      }
+    },
+    "scan_20260814_117959.pdf": {
+      "invoice_number": {
+        "rule_id": "invoice.invoice_number",
+        "word_idx": [
+          19
+        ]
+      },
+      "client_name": {
+        "rule_id": "invoice.client_name",
+        "word_idx": [
+          20,
+          21,
+          22
+        ]
+      },
+      "engagement_ref": {
+        "rule_id": "invoice.engagement_ref",
+        "word_idx": [
+          24
+        ]
+      },
+      "purchase_order": {
+        "rule_id": "invoice.purchase_order.quoted",
+        "word_idx": [
+          129
+        ]
+      },
+      "billing_period": {
+        "rule_id": "invoice.billing_period",
+        "word_idx": [
+          36,
+          37
+        ]
+      },
+      "issue_date": {
+        "rule_id": "invoice.issue_date",
+        "word_idx": [
+          40,
+          41,
+          42
+        ]
+      },
+      "due_date": {
+        "rule_id": "invoice.due_date",
+        "word_idx": [
+          45,
+          46,
+          47
+        ]
+      },
+      "subtotal": {
+        "rule_id": "invoice.subtotal",
+        "word_idx": [
+          87
+        ]
+      },
+      "retainer_credit": {
+        "rule_id": "invoice.retainer_credit",
+        "word_idx": [
+          93
+        ]
+      },
+      "net_amount": {
+        "rule_id": "invoice.net_amount",
+        "word_idx": [
+          95
+        ]
+      },
+      "tax_amount": {
+        "rule_id": "invoice.tax_amount",
+        "word_idx": [
+          99
+        ]
+      },
+      "total_due": {
+        "rule_id": "invoice.total_due",
+        "word_idx": [
+          103
+        ]
+      },
+      "payment_terms": {
+        "rule_id": "invoice.payment_terms",
+        "word_idx": [
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112
+        ]
+      }
+    },
+    "scan_20260814_118435.pdf": {
+      "invoice_number": {
+        "rule_id": "invoice.invoice_number",
+        "word_idx": [
+          19
+        ]
+      },
+      "client_name": {
+        "rule_id": "invoice.client_name",
+        "word_idx": [
+          20,
+          21,
+          22
+        ]
+      },
+      "engagement_ref": {
+        "rule_id": "invoice.engagement_ref",
+        "word_idx": [
+          24
+        ]
+      },
+      "purchase_order": {
+        "rule_id": "invoice.purchase_order.quoted",
+        "word_idx": [
+          128
+        ]
+      },
+      "billing_period": {
+        "rule_id": "invoice.billing_period",
+        "word_idx": [
+          36,
+          37
+        ]
+      },
+      "issue_date": {
+        "rule_id": "invoice.issue_date",
+        "word_idx": [
+          40,
+          41,
+          42
+        ]
+      },
+      "due_date": {
+        "rule_id": "invoice.due_date",
+        "word_idx": [
+          45,
+          46,
+          47
+        ]
+      },
+      "subtotal": {
+        "rule_id": "invoice.subtotal",
+        "word_idx": [
+          87
+        ]
+      },
+      "retainer_credit": {
+        "rule_id": "invoice.retainer_credit",
+        "word_idx": [
+          93
+        ]
+      },
+      "net_amount": {
+        "rule_id": "invoice.net_amount",
+        "word_idx": [
+          95
+        ]
+      },
+      "tax_amount": {
+        "rule_id": "invoice.tax_amount",
+        "word_idx": [
+          99
+        ]
+      },
+      "total_due": {
+        "rule_id": "invoice.total_due",
+        "word_idx": [
+          102
+        ]
+      },
+      "payment_terms": {
+        "rule_id": "invoice.payment_terms",
+        "word_idx": [
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111
+        ]
+      }
+    },
+    "scan_20260814_118746.pdf": {
+      "invoice_number": {
+        "rule_id": "invoice.invoice_number",
+        "word_idx": [
+          20
+        ]
+      },
+      "client_name": {
+        "rule_id": "invoice.client_name",
+        "word_idx": [
+          21,
+          22,
+          23
+        ]
+      },
+      "engagement_ref": {
+        "rule_id": "invoice.engagement_ref",
+        "word_idx": [
+          26
+        ]
+      },
+      "purchase_order": {
+        "rule_id": "invoice.purchase_order.quoted",
+        "word_idx": [
+          120
+        ]
+      },
+      "billing_period": {
+        "rule_id": "invoice.billing_period",
+        "word_idx": [
+          37,
+          38
+        ]
+      },
+      "issue_date": {
+        "rule_id": "invoice.issue_date",
+        "word_idx": [
+          41,
+          42,
+          43
+        ]
+      },
+      "due_date": {
+        "rule_id": "invoice.due_date",
+        "word_idx": [
+          47,
+          48,
+          49
+        ]
+      },
+      "subtotal": {
+        "rule_id": "invoice.subtotal",
+        "word_idx": [
+          78
+        ]
+      },
+      "retainer_credit": {
+        "rule_id": "invoice.retainer_credit",
+        "word_idx": [
+          84
+        ]
+      },
+      "net_amount": {
+        "rule_id": "invoice.net_amount",
+        "word_idx": [
+          86
+        ]
+      },
+      "tax_amount": {
+        "rule_id": "invoice.tax_amount",
+        "word_idx": [
+          90
+        ]
+      },
+      "total_due": {
+        "rule_id": "invoice.total_due",
+        "word_idx": [
+          93
+        ]
+      },
+      "payment_terms": {
+        "rule_id": "invoice.payment_terms",
+        "word_idx": [
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102
+        ]
+      }
+    },
+    "scan_20260814_119640.pdf": {
+      "invoice_number": {
+        "rule_id": "invoice.invoice_number",
+        "word_idx": [
+          27
+        ]
+      },
+      "client_name": {
+        "rule_id": "invoice.client_name",
+        "word_idx": [
+          17,
+          18,
+          19
+        ]
+      },
+      "engagement_ref": {
+        "rule_id": "invoice.engagement_ref",
+        "word_idx": [
+          29
+        ]
+      },
+      "purchase_order": {
+        "rule_id": "invoice.purchase_order",
+        "word_idx": [
+          32
+        ]
+      },
+      "billing_period": {
+        "rule_id": "invoice.billing_period",
+        "word_idx": [
+          35,
+          36
+        ]
+      },
+      "issue_date": {
+        "rule_id": "invoice.issue_date",
+        "word_idx": [
+          39,
+          40,
+          41
+        ]
+      },
+      "due_date": {
+        "rule_id": "invoice.due_date",
+        "word_idx": [
+          44,
+          45,
+          46
+        ]
+      },
+      "subtotal": {
+        "rule_id": "invoice.subtotal",
+        "word_idx": [
+          82
+        ]
+      },
+      "retainer_credit": {
+        "rule_id": "invoice.retainer_credit",
+        "word_idx": [
+          88
+        ]
+      },
+      "net_amount": {
+        "rule_id": "invoice.net_amount",
+        "word_idx": [
+          90
+        ]
+      },
+      "tax_amount": {
+        "rule_id": "invoice.tax_amount",
+        "word_idx": [
+          94
+        ]
+      },
+      "total_due": {
+        "rule_id": "invoice.total_due",
+        "word_idx": [
+          98
+        ]
+      },
+      "payment_terms": {
+        "rule_id": "invoice.payment_terms",
+        "word_idx": [
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107
+        ]
+      }
+    },
+    "scan_20260814_120227.pdf": {
+      "invoice_number": {
+        "rule_id": "invoice.invoice_number",
+        "word_idx": [
+          19
+        ]
+      },
+      "client_name": {
+        "rule_id": "invoice.client_name",
+        "word_idx": [
+          20,
+          21,
+          22
+        ]
+      },
+      "engagement_ref": {
+        "rule_id": "invoice.engagement_ref",
+        "word_idx": [
+          24
+        ]
+      },
+      "purchase_order": {
+        "rule_id": null,
+        "word_idx": []
+      },
+      "billing_period": {
+        "rule_id": "invoice.billing_period",
+        "word_idx": [
+          35,
+          36
+        ]
+      },
+      "issue_date": {
+        "rule_id": "invoice.issue_date",
+        "word_idx": [
+          39,
+          40,
+          41
+        ]
+      },
+      "due_date": {
+        "rule_id": "invoice.due_date",
+        "word_idx": [
+          45,
+          46,
+          47
+        ]
+      },
+      "subtotal": {
+        "rule_id": null,
+        "word_idx": []
+      },
+      "retainer_credit": {
+        "rule_id": null,
+        "word_idx": []
+      },
+      "net_amount": {
+        "rule_id": null,
+        "word_idx": []
+      },
+      "tax_amount": {
+        "rule_id": null,
+        "word_idx": []
+      },
+      "total_due": {
+        "rule_id": null,
+        "word_idx": []
+      },
+      "payment_terms": {
+        "rule_id": null,
+        "word_idx": []
+      }
+    },
+    "scan_20260814_120932.pdf": {
+      "invoice_number": {
+        "rule_id": "invoice.invoice_number",
+        "word_idx": [
+          21
+        ]
+      },
+      "client_name": {
+        "rule_id": "invoice.client_name",
+        "word_idx": [
+          22,
+          23,
+          24
+        ]
+      },
+      "engagement_ref": {
+        "rule_id": "invoice.engagement_ref",
+        "word_idx": [
+          26
+        ]
+      },
+      "purchase_order": {
+        "rule_id": "invoice.purchase_order.quoted",
+        "word_idx": [
+          128
+        ]
+      },
+      "billing_period": {
+        "rule_id": "invoice.billing_period",
+        "word_idx": [
+          37,
+          38
+        ]
+      },
+      "issue_date": {
+        "rule_id": "invoice.issue_date",
+        "word_idx": [
+          41,
+          42,
+          43
+        ]
+      },
+      "due_date": {
+        "rule_id": "invoice.due_date",
+        "word_idx": [
+          47,
+          48,
+          49
+        ]
+      },
+      "subtotal": {
+        "rule_id": "invoice.subtotal",
+        "word_idx": [
+          87
+        ]
+      },
+      "retainer_credit": {
+        "rule_id": "invoice.retainer_credit",
+        "word_idx": [
+          93
+        ]
+      },
+      "net_amount": {
+        "rule_id": "invoice.net_amount",
+        "word_idx": [
+          95
+        ]
+      },
+      "tax_amount": {
+        "rule_id": "invoice.tax_amount",
+        "word_idx": [
+          99
+        ]
+      },
+      "total_due": {
+        "rule_id": "invoice.total_due",
+        "word_idx": [
+          102
+        ]
+      },
+      "payment_terms": {
+        "rule_id": "invoice.payment_terms",
+        "word_idx": [
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111
+        ]
+      }
+    },
+    "scan_20260814_121455.pdf": {
+      "invoice_number": {
+        "rule_id": "invoice.invoice_number",
+        "word_idx": [
+          21
+        ]
+      },
+      "client_name": {
+        "rule_id": "invoice.client_name",
+        "word_idx": [
+          22,
+          23,
+          24
+        ]
+      },
+      "engagement_ref": {
+        "rule_id": "invoice.engagement_ref",
+        "word_idx": [
+          26
+        ]
+      },
+      "purchase_order": {
+        "rule_id": "invoice.purchase_order.quoted",
+        "word_idx": [
+          121
+        ]
+      },
+      "billing_period": {
+        "rule_id": "invoice.billing_period",
+        "word_idx": [
+          41,
+          42
+        ]
+      },
+      "issue_date": {
+        "rule_id": "invoice.issue_date",
+        "word_idx": [
+          45,
+          46,
+          47
+        ]
+      },
+      "due_date": {
+        "rule_id": "invoice.due_date",
+        "word_idx": [
+          50,
+          51,
+          52
+        ]
+      },
+      "subtotal": {
+        "rule_id": "invoice.subtotal",
+        "word_idx": [
+          80
+        ]
+      },
+      "retainer_credit": {
+        "rule_id": "invoice.retainer_credit",
+        "word_idx": [
+          86
+        ]
+      },
+      "net_amount": {
+        "rule_id": "invoice.net_amount",
+        "word_idx": [
+          88
+        ]
+      },
+      "tax_amount": {
+        "rule_id": "invoice.tax_amount",
+        "word_idx": [
+          92
+        ]
+      },
+      "total_due": {
+        "rule_id": "invoice.total_due",
+        "word_idx": [
+          95
+        ]
+      },
+      "payment_terms": {
+        "rule_id": "invoice.payment_terms",
+        "word_idx": [
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104
+        ]
+      }
+    },
+    "scan_20260814_121846.pdf": {
+      "invoice_number": {
+        "rule_id": "invoice.invoice_number",
+        "word_idx": [
+          19
+        ]
+      },
+      "client_name": {
+        "rule_id": "invoice.client_name",
+        "word_idx": [
+          20,
+          21,
+          22
+        ]
+      },
+      "engagement_ref": {
+        "rule_id": "invoice.engagement_ref",
+        "word_idx": [
+          24
+        ]
+      },
+      "purchase_order": {
+        "rule_id": "invoice.purchase_order.quoted",
+        "word_idx": [
+          121
+        ]
+      },
+      "billing_period": {
+        "rule_id": "invoice.billing_period",
+        "word_idx": [
+          35,
+          36
+        ]
+      },
+      "issue_date": {
+        "rule_id": "invoice.issue_date",
+        "word_idx": [
+          39,
+          40,
+          41
+        ]
+      },
+      "due_date": {
+        "rule_id": "invoice.due_date",
+        "word_idx": [
+          44,
+          45,
+          46
+        ]
+      },
+      "subtotal": {
+        "rule_id": "invoice.subtotal",
+        "word_idx": [
+          80
+        ]
+      },
+      "retainer_credit": {
+        "rule_id": "invoice.retainer_credit",
+        "word_idx": [
+          86
+        ]
+      },
+      "net_amount": {
+        "rule_id": "invoice.net_amount",
+        "word_idx": [
+          88
+        ]
+      },
+      "tax_amount": {
+        "rule_id": "invoice.tax_amount",
+        "word_idx": [
+          92
+        ]
+      },
+      "total_due": {
+        "rule_id": "invoice.total_due",
+        "word_idx": [
+          95
+        ]
+      },
+      "payment_terms": {
+        "rule_id": "invoice.payment_terms",
+        "word_idx": [
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104
+        ]
+      }
+    },
+    "scan_20260814_122697.pdf": {
+      "remittance_ref": {
+        "rule_id": "remittance.remittance_ref",
+        "word_idx": [
+          21
+        ]
+      },
+      "client_name": {
+        "rule_id": "remittance.client_name",
+        "word_idx": [
+          22,
+          23,
+          24
+        ]
+      },
+      "payment_date": {
+        "rule_id": "remittance.payment_date",
+        "word_idx": [
+          29,
+          30,
+          31
+        ]
+      },
+      "amount_paid": {
+        "rule_id": "remittance.amount_paid",
+        "word_idx": [
+          53
+        ]
+      },
+      "invoices_settled": {
+        "rule_id": "remittance.invoices_settled",
+        "word_idx": [
+          45
+        ]
+      }
+    },
+    "scan_20260814_123327.pdf": {
+      "remittance_ref": {
+        "rule_id": "remittance.remittance_ref",
+        "word_idx": [
+          20
+        ]
+      },
+      "client_name": {
+        "rule_id": "remittance.client_name",
+        "word_idx": [
+          21,
+          22,
+          23
+        ]
+      },
+      "payment_date": {
+        "rule_id": "remittance.payment_date",
+        "word_idx": [
+          26,
+          27,
+          28
+        ]
+      },
+      "amount_paid": {
+        "rule_id": "remittance.amount_paid",
+        "word_idx": [
+          85
+        ]
+      },
+      "invoices_settled": {
+        "rule_id": "remittance.invoices_settled",
+        "word_idx": [
+          43,
+          48,
+          53
+        ]
+      }
+    },
+    "scan_20260814_123526.pdf": {
+      "remittance_ref": {
+        "rule_id": "remittance.remittance_ref",
+        "word_idx": [
+          20
+        ]
+      },
+      "client_name": {
+        "rule_id": "remittance.client_name",
+        "word_idx": [
+          21,
+          22,
+          23
+        ]
+      },
+      "payment_date": {
+        "rule_id": "remittance.payment_date",
+        "word_idx": [
+          26,
+          27,
+          28
+        ]
+      },
+      "amount_paid": {
+        "rule_id": "remittance.amount_paid",
+        "word_idx": [
+          59
+        ]
+      },
+      "invoices_settled": {
+        "rule_id": "remittance.invoices_settled",
+        "word_idx": [
+          42,
+          47,
+          52
+        ]
+      }
+    },
+    "scan_20260814_123933.pdf": {
+      "remittance_ref": {
+        "rule_id": "remittance.remittance_ref",
+        "word_idx": [
+          26
+        ]
+      },
+      "client_name": {
+        "rule_id": "remittance.client_name",
+        "word_idx": [
+          18,
+          19,
+          20
+        ]
+      },
+      "payment_date": {
+        "rule_id": "remittance.payment_date",
+        "word_idx": [
+          27,
+          28,
+          29
+        ]
+      },
+      "amount_paid": {
+        "rule_id": "remittance.amount_paid",
+        "word_idx": [
+          61
+        ]
+      },
+      "invoices_settled": {
+        "rule_id": "remittance.invoices_settled",
+        "word_idx": [
+          44,
+          49,
+          54
+        ]
+      }
+    }
+  }
+}

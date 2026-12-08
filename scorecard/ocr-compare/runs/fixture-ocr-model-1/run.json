@@ -1,0 +1,55 @@
+{
+  "run_id": "fixture-ocr-model-1",
+  "pipeline": "ocr_model",
+  "purpose": "tuning",
+  "seeds": [
+    42,
+    43,
+    9001
+  ],
+  "started_at": "2026-12-08T06:23:38.776Z",
+  "finished_at": "2026-12-08T06:34:11.866Z",
+  "git_head": "8edf9bbef3b6836d9a7a9e03d034589b5577e494",
+  "thresholds_sha256": "de28804139a78111c48e2dd80aadd9fec215d3306e0fc38e04823c77353bd5f2",
+  "pixel_reference_sha256": "de28804139a78111c48e2dd80aadd9fec215d3306e0fc38e04823c77353bd5f2",
+  "prompt_sha256s": {
+    "ocr-model-system.md": "dbd0b687811cc7a3412ec44dd524df61279dc3a80d747876118f338f775bb15b",
+    "ocr-model-user.txt": "f30df991951ea42bf1ca1fa1f1027af697b53a9a8df01245eafe930aac035f65"
+  },
+  "image_id": "sha256:d5d7c95cfda7252efe70bb52bcd93b7b0909a9ec11dbb1422e25f8e142cd9e4d",
+  "model_requested": "claude-sonnet-5-5",
+  "models_returned": [
+    "claude-sonnet-5-5"
+  ],
+  "params": {
+    "max_tokens": 4096,
+    "temperature": "default",
+    "thinking": null,
+    "cache_control": "ephemeral",
+    "max_attempts": 8,
+    "backoff": "retry-after, else min(300, 5*2^(k-1)) s + up to 1 s jitter",
+    "repair_turns": 1,
+    "client": {
+      "max_retries": 0,
+      "timeout": 300
+    }
+  },
+  "sdk": {
+    "anthropic": "2.18.0",
+    "httpx": null,
+    "pydantic": "2.14.4"
+  },
+  "counts": {
+    "pages": 66,
+    "records": 66,
+    "failures_by_kind": {},
+    "repairs": 0,
+    "retried_attempts": 0,
+    "resumed": 0
+  },
+  "disclosures": [
+    "one API call per page (plus at most one repair turn), not the Cowork fan-out with classification",
+    "document_type, document_id and the envelope are stamped from the manifest for every pipeline",
+    "prompt caching was on for the system prompt; usd is the cached cost; the uncached cost is recomputable from the four token columns and pricing.json"
+  ]
+}
