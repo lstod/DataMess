@@ -38,6 +38,7 @@ import copy
 import hashlib
 import json
 import math
+import os
 import re
 import shutil
 import subprocess
@@ -60,7 +61,7 @@ OCR_ROOT = REPO / "corpus-ocr"
 OCR_COMPARE = REPO / "scorecard" / "ocr-compare"
 REPORT = OCR_COMPARE / "report.json"
 ENV_FILE = REPO / ".env"
-DOCS_DRAFT = Path("/Users/mikaylastewart/Brain/Liam/DocMess-wt/docs-draft")
+DOCS_DRAFT = Path(os.environ.get("DOCMESS_DOCS_DRAFT", REPO.parent / "DocMess-wt" / "docs-draft"))
 
 LABELS = ["units", "synthetic", "manifests", "report"]
 
