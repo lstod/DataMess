@@ -1763,7 +1763,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.draft_dir is not None and _inside_repo(args.draft_dir):
         raise refuse(
             f"--draft-dir {args.draft_dir} resolves inside the repo ({args.draft_dir.resolve()})",
-            "drafts are held for review outside git: --draft-dir /Users/mikaylastewart/Brain/Liam/DocMess-wt/docs-draft",
+            "drafts are held for review outside git: --draft-dir ../DocMess-wt/docs-draft",
         )
     if fixture and args.out.resolve() == DEFAULT_OUT.resolve():
         raise refuse(
