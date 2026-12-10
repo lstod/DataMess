@@ -1,0 +1,1448 @@
+[
+  {
+    "source_file": "scan_20260814_113255.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "out_of_scope",
+    "document_id": null,
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {}
+  },
+  {
+    "source_file": "scan_20260814_114046.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-0428",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-0428",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Invoice number'"
+      },
+      "client_name": {
+        "value": "Ravensmere Municipal Partners",
+        "confidence": "high",
+        "evidence": "page 1, BILL TO block, top left"
+      },
+      "engagement_ref": {
+        "value": "SOW-2025-001",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Engagement'"
+      },
+      "purchase_order": {
+        "value": "PO-91637",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Purchase order'"
+      },
+      "billing_period": {
+        "value": "2026-06",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Billing period' reads June 2026"
+      },
+      "issue_date": {
+        "value": "2026-07-07",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Issue date' reads 07 July 2026"
+      },
+      "due_date": {
+        "value": "2026-08-06",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Payment due' reads 06 August 2026"
+      },
+      "subtotal": {
+        "value": "18485.05",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Subtotal' line"
+      },
+      "retainer_credit": {
+        "value": "-1062.13",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Less retainer applied on account' line, printed as -1,062.13"
+      },
+      "net_amount": {
+        "value": "17422.92",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Net' line"
+      },
+      "tax_amount": {
+        "value": "3484.58",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'VAT at 20%' line"
+      },
+      "total_due": {
+        "value": "20907.50",
+        "confidence": "high",
+        "evidence": "page 1, totals block, bottom right, 'TOTAL DUE' line"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue.",
+        "confidence": "high",
+        "evidence": "page 1, footer notes below totals, 'Payment terms' line"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_114515.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-0444",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-0444",
+        "confidence": "high",
+        "evidence": "page 1, header block, right column beside 'Invoice number'"
+      },
+      "client_name": {
+        "value": "Ravensmere Municipal Partners",
+        "confidence": "high",
+        "evidence": "page 1, BILL TO block, first line"
+      },
+      "engagement_ref": {
+        "value": "SOW-2025-001",
+        "confidence": "high",
+        "evidence": "page 1, header block, right column beside 'Engagement'"
+      },
+      "purchase_order": {
+        "value": "PO-85793",
+        "confidence": "high",
+        "evidence": "page 1, header block, right column beside 'Purchase order'"
+      },
+      "billing_period": {
+        "value": "2026-07",
+        "confidence": "high",
+        "evidence": "page 1, header block, right column beside 'Billing period' ('July 2026')"
+      },
+      "issue_date": {
+        "value": "2026-08-07",
+        "confidence": "high",
+        "evidence": "page 1, header block, right column beside 'Issue date' ('07 August 2026')"
+      },
+      "due_date": {
+        "value": "2026-09-06",
+        "confidence": "high",
+        "evidence": "page 1, header block, right column beside 'Payment due' ('06 September 2026')"
+      },
+      "subtotal": {
+        "value": "21153.63",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Subtotal' line, right"
+      },
+      "retainer_credit": {
+        "value": "-2439.46",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Less retainer applied on account' line, right (printed as -2,439.46)"
+      },
+      "net_amount": {
+        "value": "18714.17",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Net' line, right"
+      },
+      "tax_amount": {
+        "value": "3742.83",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'VAT at 20%' line, right"
+      },
+      "total_due": {
+        "value": "22457.00",
+        "confidence": "high",
+        "evidence": "page 1, totals block, bottom right, 'TOTAL DUE' line"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue.",
+        "confidence": "high",
+        "evidence": "page 1, footer notes, first line 'Payment terms:'"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_114787.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-0604",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-0604",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Invoice number' row"
+      },
+      "client_name": {
+        "value": "Quarrymoor Agricultural Group",
+        "confidence": "high",
+        "evidence": "page 1, BILL TO block, left"
+      },
+      "engagement_ref": {
+        "value": "SOW-2025-002",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Engagement' row"
+      },
+      "purchase_order": {
+        "value": "PO-87154",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Purchase order' row"
+      },
+      "billing_period": {
+        "value": "2026-06",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Billing period' row ('June 2026')"
+      },
+      "issue_date": {
+        "value": "2026-07-06",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Issue date' row ('06 July 2026')"
+      },
+      "due_date": {
+        "value": "2026-08-05",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Payment due' row ('05 August 2026')"
+      },
+      "total_due": {
+        "value": null,
+        "confidence": "unreadable",
+        "reason": "the page ends after the fourth line item and no TOTAL DUE line is on the page; the extent of what is missing below the margin cannot be determined from the scan"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_114967.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-0620",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-0620",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Invoice number'"
+      },
+      "client_name": {
+        "value": "Quarrymoor Agricultural Group",
+        "confidence": "high",
+        "evidence": "page 1, BILL TO block, left"
+      },
+      "engagement_ref": {
+        "value": "SOW-2025-002",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Engagement'"
+      },
+      "purchase_order": {
+        "value": "PO-79779",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Purchase order'"
+      },
+      "billing_period": {
+        "value": "2026-07",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Billing period' reads July 2026"
+      },
+      "issue_date": {
+        "value": "2026-08-08",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Issue date' reads 08 August 2026"
+      },
+      "due_date": {
+        "value": "2026-09-07",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Payment due' reads 07 September 2026"
+      },
+      "subtotal": {
+        "value": "22256.50",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Subtotal' line"
+      },
+      "retainer_credit": {
+        "value": "1622.50",
+        "confidence": "low",
+        "evidence": "page 1, totals block, 'Less retainer applied on account' line",
+        "reason": "printed as -1,622.50 under a 'Less' label; recorded as the magnitude of the credit, with the deduction sign omitted"
+      },
+      "net_amount": {
+        "value": "20634.00",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Net' line"
+      },
+      "tax_amount": {
+        "value": "4126.80",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'VAT at 20%' line"
+      },
+      "total_due": {
+        "value": "24760.80",
+        "confidence": "high",
+        "evidence": "page 1, totals block, bottom right, 'TOTAL DUE' line"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue.",
+        "confidence": "high",
+        "evidence": "page 1, below totals block, 'Payment terms' line"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_115553.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-0700",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-0700",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Invoice number'"
+      },
+      "client_name": {
+        "value": "Pentland Logistics Partners",
+        "confidence": "high",
+        "evidence": "page 1, BILL TO block, top left"
+      },
+      "engagement_ref": {
+        "value": "SOW-2026-003",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Engagement'"
+      },
+      "purchase_order": {
+        "value": "PO-37313",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Purchase order'"
+      },
+      "billing_period": {
+        "value": "2026-06",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Billing period' reads June 2026"
+      },
+      "issue_date": {
+        "value": "2026-07-05",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Issue date' reads 05 July 2026"
+      },
+      "due_date": {
+        "value": "2026-08-04",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Payment due' reads 04 August 2026"
+      },
+      "subtotal": {
+        "value": "29162.15",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Subtotal' line"
+      },
+      "retainer_credit": {
+        "value": "-3351.15",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Less retainer applied on account' line, printed with a minus sign"
+      },
+      "net_amount": {
+        "value": "25811.00",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Net' line"
+      },
+      "tax_amount": {
+        "value": "5162.20",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'VAT at 20%' line"
+      },
+      "total_due": {
+        "value": "30973.20",
+        "confidence": "high",
+        "evidence": "page 1, totals block, bottom right, 'TOTAL DUE' line"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue.",
+        "confidence": "high",
+        "evidence": "page 1, below totals block, first line of payment notes"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_115826.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-0860",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-0860",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Invoice number'"
+      },
+      "client_name": {
+        "value": "Eastgate Logistics Partners",
+        "confidence": "high",
+        "evidence": "page 1, BILL TO block, left"
+      },
+      "engagement_ref": {
+        "value": "SOW-2026-007",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Engagement'"
+      },
+      "purchase_order": {
+        "value": "PO-91135",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Purchase order'"
+      },
+      "billing_period": {
+        "value": "2026-05",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Billing period' reads May 2026"
+      },
+      "issue_date": {
+        "value": "2026-06-08",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Issue date' reads 08 June 2026"
+      },
+      "due_date": {
+        "value": "2026-07-08",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Payment due' reads 08 July 2026"
+      },
+      "subtotal": {
+        "value": "40392.97",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Subtotal' line"
+      },
+      "retainer_credit": {
+        "value": "-7010.55",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Less retainer applied on account' line, printed as -7,010.55"
+      },
+      "net_amount": {
+        "value": "33382.42",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Net' line"
+      },
+      "tax_amount": {
+        "value": "6676.48",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'VAT at 20%' line"
+      },
+      "total_due": {
+        "value": "40058.90",
+        "confidence": "high",
+        "evidence": "page 1, totals block, bottom right, 'TOTAL DUE' line"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue.",
+        "confidence": "high",
+        "evidence": "page 1, footer notes below totals, 'Payment terms' line"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_116283.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1004",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1004",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Invoice number'"
+      },
+      "client_name": {
+        "value": "Fernhollow Insurance Partners",
+        "confidence": "high",
+        "evidence": "page 1, BILL TO block, left"
+      },
+      "engagement_ref": {
+        "value": "SOW-2025-008",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Engagement'"
+      },
+      "purchase_order": {
+        "value": "PO-97929",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Purchase order'"
+      },
+      "billing_period": {
+        "value": "2026-05",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Billing period' reads May 2026"
+      },
+      "issue_date": {
+        "value": "2026-06-03",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Issue date' reads 03 June 2026"
+      },
+      "due_date": {
+        "value": "2026-07-03",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Payment due' reads 03 July 2026"
+      },
+      "subtotal": {
+        "value": "20277.83",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Subtotal' line"
+      },
+      "retainer_credit": {
+        "value": "3788.41",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Less retainer applied on account' line, printed as -3,788.41"
+      },
+      "net_amount": {
+        "value": "16489.42",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Net' line"
+      },
+      "tax_amount": {
+        "value": "3297.88",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'VAT at 20%' line"
+      },
+      "total_due": {
+        "value": "19787.30",
+        "confidence": "high",
+        "evidence": "page 1, totals block, bottom right, 'TOTAL DUE' line"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue.",
+        "confidence": "high",
+        "evidence": "page 1, notes below totals, 'Payment terms' line"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_116615.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1164",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1164",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Invoice number'"
+      },
+      "client_name": {
+        "value": "Pentland Logistics Partners",
+        "confidence": "high",
+        "evidence": "page 1, BILL TO block, top left"
+      },
+      "engagement_ref": {
+        "value": "SOW-2025-010",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Engagement'"
+      },
+      "purchase_order": {
+        "value": "PO-42143",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Purchase order'"
+      },
+      "billing_period": {
+        "value": "2026-05",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Billing period' reads May 2026"
+      },
+      "issue_date": {
+        "value": "2026-05-26",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Issue date' reads 26 May 2026"
+      },
+      "due_date": {
+        "value": "2026-06-25",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Payment due' reads 25 June 2026"
+      },
+      "subtotal": {
+        "value": "293083.02",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Subtotal'"
+      },
+      "retainer_credit": {
+        "value": "-62292.39",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Less retainer applied on account', printed as -62,292.39"
+      },
+      "net_amount": {
+        "value": "230790.63",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Net'"
+      },
+      "tax_amount": {
+        "value": "46158.12",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'VAT at 20%'"
+      },
+      "total_due": {
+        "value": "276948.75",
+        "confidence": "high",
+        "evidence": "page 1, totals block, bottom right, 'TOTAL DUE'"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue.",
+        "confidence": "low",
+        "evidence": "page 1, below totals, printed line 'Payment terms: Net 30 days from date of issue.'",
+        "reason": "A handwritten note beneath the printed terms says 'net 14 days not 30 -- agreed w/ MJ 12/8', contradicting the printed value. The printed term is recorded; the note is not preferred. The printed due date (25 June 2026) is consistent with 30 days from issue."
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_117224.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1196",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1196",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Invoice number'"
+      },
+      "client_name": {
+        "value": "Pentland Logistics Partners",
+        "confidence": "high",
+        "evidence": "page 1, BILL TO block, top left"
+      },
+      "engagement_ref": {
+        "value": "SOW-2025-011",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Engagement'"
+      },
+      "purchase_order": {
+        "value": "PO-97097",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Purchase order'"
+      },
+      "billing_period": {
+        "value": "2026-07",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Billing period' reads July 2026"
+      },
+      "issue_date": {
+        "value": "2026-07-27",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Issue date' reads 27 July 2026"
+      },
+      "due_date": {
+        "value": "2026-08-26",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Payment due' reads 26 August 2026"
+      },
+      "subtotal": {
+        "value": "258097.45",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Subtotal' line"
+      },
+      "retainer_credit": {
+        "value": "49944.69",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Less retainer applied on account' line"
+      },
+      "net_amount": {
+        "value": "208152.76",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Net' line"
+      },
+      "tax_amount": {
+        "value": "41630.55",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'VAT at 20%' line"
+      },
+      "total_due": {
+        "value": "249783.31",
+        "confidence": "high",
+        "evidence": "page 1, totals block, bottom right, 'TOTAL DUE' line"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue",
+        "confidence": "high",
+        "evidence": "page 1, footer text below totals, 'Payment terms:' line"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_117463.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1420",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1420",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Invoice number'"
+      },
+      "client_name": {
+        "value": "Ravensmere Municipal Partners",
+        "confidence": "high",
+        "evidence": "page 1, BILL TO block, top left"
+      },
+      "engagement_ref": {
+        "value": "SOW-2025-014",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Engagement'"
+      },
+      "purchase_order": {
+        "value": "PO-35104",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Purchase order'"
+      },
+      "billing_period": {
+        "value": "2026-05",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Billing period' reads May 2026"
+      },
+      "issue_date": {
+        "value": "2026-05-07",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Issue date' reads 07 May 2026"
+      },
+      "due_date": {
+        "value": "2026-06-06",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Payment due' reads 06 June 2026"
+      },
+      "subtotal": {
+        "value": "58248.89",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Subtotal' line"
+      },
+      "retainer_credit": {
+        "value": "-2248.89",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Less retainer applied on account' line, printed as -2,248.89"
+      },
+      "net_amount": {
+        "value": "56000.00",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Net' line"
+      },
+      "tax_amount": {
+        "value": "11200.00",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'VAT at 20%' line"
+      },
+      "total_due": {
+        "value": "67200.00",
+        "confidence": "high",
+        "evidence": "page 1, totals block, bottom right, 'TOTAL DUE' line"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue.",
+        "confidence": "high",
+        "evidence": "page 1, footer notes below totals, first line 'Payment terms:'"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_117796.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1436",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1436",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Invoice number'"
+      },
+      "client_name": {
+        "value": "Ravensmere Municipal Partners",
+        "confidence": "high",
+        "evidence": "page 1, BILL TO block, left"
+      },
+      "engagement_ref": {
+        "value": "SOW-2025-014",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Engagement'"
+      },
+      "purchase_order": {
+        "value": "PO-21345",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Purchase order'"
+      },
+      "billing_period": {
+        "value": "2026-07",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Billing period' reads July 2026"
+      },
+      "issue_date": {
+        "value": "2026-07-11",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Issue date' reads 11 July 2026"
+      },
+      "due_date": {
+        "value": "2026-08-10",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Payment due' reads 10 August 2026"
+      },
+      "subtotal": {
+        "value": "65516.85",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Subtotal' line"
+      },
+      "retainer_credit": {
+        "value": "-9516.85",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Less retainer applied on account' line, printed as -9,516.85"
+      },
+      "net_amount": {
+        "value": "56000.00",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Net' line"
+      },
+      "tax_amount": {
+        "value": "11200.00",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'VAT at 20%' line"
+      },
+      "total_due": {
+        "value": "67200.00",
+        "confidence": "high",
+        "evidence": "page 1, totals block, bottom right, 'TOTAL DUE' line"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue.",
+        "confidence": "high",
+        "evidence": "page 1, footer notes below totals, 'Payment terms' line"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_118202.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1660",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1660",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Invoice number'"
+      },
+      "client_name": {
+        "value": "Inverleigh Media Group",
+        "confidence": "high",
+        "evidence": "page 1, 'BILL TO' block, left"
+      },
+      "engagement_ref": {
+        "value": "SOW-2025-016",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Engagement'"
+      },
+      "purchase_order": {
+        "value": "PO-77215",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Purchase order'"
+      },
+      "billing_period": {
+        "value": "2026-07",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Billing period: July 2026'"
+      },
+      "issue_date": {
+        "value": "2026-08-09",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Issue date: 09 August 2026'"
+      },
+      "due_date": {
+        "value": "2026-09-08",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Payment due: 08 September 2026'"
+      },
+      "subtotal": {
+        "value": "46653.99",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Subtotal'"
+      },
+      "retainer_credit": {
+        "value": "-9902.07",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Less retainer applied on account'"
+      },
+      "net_amount": {
+        "value": "36751.92",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Net'"
+      },
+      "tax_amount": {
+        "value": "7350.38",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'VAT at 20%'"
+      },
+      "total_due": {
+        "value": "44102.30",
+        "confidence": "high",
+        "evidence": "page 1, totals block, bottom right, 'TOTAL DUE'"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue.",
+        "confidence": "high",
+        "evidence": "page 1, footer text below totals, 'Payment terms' line"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_118948.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1980",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1980",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Invoice number'"
+      },
+      "client_name": {
+        "value": "Havelock Transit Trust",
+        "confidence": "high",
+        "evidence": "page 1, 'BILL TO' block, top left"
+      },
+      "engagement_ref": {
+        "value": "SOW-2025-019",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Engagement'"
+      },
+      "purchase_order": {
+        "value": "PO-44121",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Purchase order'"
+      },
+      "billing_period": {
+        "value": "2026-05",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Billing period' reads May 2026"
+      },
+      "issue_date": {
+        "value": "2026-06-09",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Issue date' reads 09 June 2026"
+      },
+      "due_date": {
+        "value": "2026-07-09",
+        "confidence": "high",
+        "evidence": "page 1, header block, right, 'Payment due' reads 09 July 2026"
+      },
+      "subtotal": {
+        "value": "35527.56",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Subtotal' line"
+      },
+      "retainer_credit": {
+        "value": "-6643.81",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Less retainer applied on account' line, printed with a minus sign"
+      },
+      "net_amount": {
+        "value": "28883.75",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Net' line"
+      },
+      "tax_amount": {
+        "value": "5776.75",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'VAT at 20%' line"
+      },
+      "total_due": {
+        "value": "34660.50",
+        "confidence": "high",
+        "evidence": "page 1, totals block, bottom right, 'TOTAL DUE' line"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue.",
+        "confidence": "high",
+        "evidence": "page 1, below totals block, 'Payment terms:' line"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_119332.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1996",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1996",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Invoice number' row"
+      },
+      "client_name": {
+        "value": "Havelock Transit Trust",
+        "confidence": "high",
+        "evidence": "page 1, BILL TO block, top left"
+      },
+      "engagement_ref": {
+        "value": "SOW-2025-019",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Engagement' row"
+      },
+      "purchase_order": {
+        "value": "PO-94593",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Purchase order' row"
+      },
+      "billing_period": {
+        "value": "2026-06",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Billing period' row, printed 'June 2026'"
+      },
+      "issue_date": {
+        "value": "2026-07-09",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Issue date' row, printed '09 July 2026'"
+      },
+      "due_date": {
+        "value": "2026-08-08",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Payment due' row, printed '08 August 2026'"
+      },
+      "subtotal": {
+        "value": "57383.86",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Subtotal' line"
+      },
+      "retainer_credit": {
+        "value": "-5698.69",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Less retainer applied on account' line, printed with a minus sign"
+      },
+      "net_amount": {
+        "value": "51685.17",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Net' line"
+      },
+      "tax_amount": {
+        "value": "10337.03",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'VAT at 20%' line"
+      },
+      "total_due": {
+        "value": "62022.20",
+        "confidence": "high",
+        "evidence": "page 1, totals block, bottom right, 'TOTAL DUE' line"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue",
+        "confidence": "high",
+        "evidence": "page 1, notes below totals block, first line 'Payment terms'"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_119659.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-2748",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-2748",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Invoice number'"
+      },
+      "client_name": {
+        "value": "Ravensmere Municipal Partners",
+        "confidence": "high",
+        "evidence": "page 1, BILL TO block, top left"
+      },
+      "engagement_ref": {
+        "value": "SOW-2025-028",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Engagement'"
+      },
+      "purchase_order": {
+        "value": "PO-59864",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Purchase order'"
+      },
+      "billing_period": {
+        "value": "2026-06",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Billing period: June 2026'"
+      },
+      "issue_date": {
+        "value": "2026-07-03",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Issue date: 03 July 2026'"
+      },
+      "due_date": {
+        "value": "2026-08-02",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Payment due: 02 August 2026'"
+      },
+      "subtotal": {
+        "value": "27820.20",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Subtotal' line"
+      },
+      "retainer_credit": {
+        "value": "-5389.28",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Less retainer applied on account' line, printed as -5,389.28"
+      },
+      "net_amount": {
+        "value": "22430.92",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Net' line"
+      },
+      "tax_amount": {
+        "value": "4486.18",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'VAT at 20%' line"
+      },
+      "total_due": {
+        "value": "26917.10",
+        "confidence": "high",
+        "evidence": "page 1, totals block, bottom right, 'TOTAL DUE' line"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue.",
+        "confidence": "high",
+        "evidence": "page 1, footer notes below totals, 'Payment terms' line"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_120375.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-2764",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-2764",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Invoice number' row"
+      },
+      "client_name": {
+        "value": "Ravensmere Municipal Partners",
+        "confidence": "high",
+        "evidence": "page 1, BILL TO block, top left"
+      },
+      "engagement_ref": {
+        "value": "SOW-2025-028",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Engagement' row"
+      },
+      "purchase_order": {
+        "value": "PO-92881",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Purchase order' row"
+      },
+      "billing_period": {
+        "value": "2026-07",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Billing period' row: July 2026"
+      },
+      "issue_date": {
+        "value": "2026-08-07",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Issue date' row: 07 August 2026"
+      },
+      "due_date": {
+        "value": "2026-09-06",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Payment due' row: 06 September 2026"
+      },
+      "subtotal": {
+        "value": "34137.43",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Subtotal' line"
+      },
+      "retainer_credit": {
+        "value": "-5221.93",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Less retainer applied on account' line, printed as -5,221.93"
+      },
+      "net_amount": {
+        "value": "28915.50",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'Net' line"
+      },
+      "tax_amount": {
+        "value": "5783.10",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'VAT at 20%' line"
+      },
+      "total_due": {
+        "value": "34698.60",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'TOTAL DUE' line, bottom right"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue.",
+        "confidence": "high",
+        "evidence": "page 1, footer notes below totals, first line"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_121027.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "remittance",
+    "document_id": "REM-2026-1382",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "remittance_ref": {
+        "value": "REM-2026-1382",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Advice number'"
+      },
+      "client_name": {
+        "value": "Eastgate Logistics Partners",
+        "confidence": "high",
+        "evidence": "page 1, 'PAYMENT RECEIVED FROM' block, left"
+      },
+      "payment_date": {
+        "value": "2026-08-17",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Payment date' (17 August 2026)"
+      },
+      "amount_paid": {
+        "value": "97095.20",
+        "confidence": "high",
+        "evidence": "page 1, totals block, 'TOTAL PAID', bottom right of the table"
+      },
+      "invoices_settled": {
+        "value": [
+          "INV-2026-0860",
+          "INV-2026-0876"
+        ],
+        "confidence": "high",
+        "evidence": "page 1, settlement table, INVOICE column, two rows"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_121650.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "remittance",
+    "document_id": "REM-2026-3719",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "remittance_ref": {
+        "value": "REM-2026-3719",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Advice number'"
+      },
+      "client_name": {
+        "value": "Pentland Logistics Partners",
+        "confidence": "high",
+        "evidence": "page 1, 'PAYMENT RECEIVED FROM' block, left"
+      },
+      "payment_date": {
+        "value": "2026-08-27",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Payment date' (27 August 2026)"
+      },
+      "amount_paid": {
+        "value": "557705.26",
+        "confidence": "high",
+        "evidence": "page 1, totals line 'TOTAL PAID', bottom right of the invoice table"
+      },
+      "invoices_settled": {
+        "value": [
+          "INV-2026-1164",
+          "INV-2026-0700",
+          "INV-2026-1196"
+        ],
+        "confidence": "high",
+        "evidence": "page 1, invoice table, INVOICE column, three rows"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_121823.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "remittance",
+    "document_id": "REM-2026-4197",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "remittance_ref": {
+        "value": "REM-2026-4197",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Advice number'"
+      },
+      "client_name": {
+        "value": "Ravensmere Municipal Partners",
+        "confidence": "high",
+        "evidence": "page 1, 'PAYMENT RECEIVED FROM' block, left"
+      },
+      "payment_date": {
+        "value": "2026-07-27",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Payment date' (27 July 2026)"
+      },
+      "amount_paid": {
+        "value": "122825.20",
+        "confidence": "high",
+        "evidence": "page 1, totals line 'TOTAL PAID', bottom right of the table"
+      },
+      "invoices_settled": {
+        "value": [
+          "INV-2026-1420",
+          "INV-2026-2732",
+          "INV-2026-2748"
+        ],
+        "confidence": "high",
+        "evidence": "page 1, INVOICE column of the settlement table, three rows"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_121974.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "remittance",
+    "document_id": "REM-2026-5768",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "remittance_ref": {
+        "value": "REM-2026-5768",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Advice number'"
+      },
+      "client_name": {
+        "value": "Yarrowfield Financial Partners",
+        "confidence": "high",
+        "evidence": "page 1, 'PAYMENT RECEIVED FROM' block, left"
+      },
+      "payment_date": {
+        "value": "2026-08-28",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Payment date' (28 August 2026)"
+      },
+      "amount_paid": {
+        "value": "115122.80",
+        "confidence": "high",
+        "evidence": "page 1, TOTAL PAID line, bottom right of the settlement table"
+      },
+      "invoices_settled": {
+        "value": [
+          "INV-2026-2428",
+          "INV-2026-2444",
+          "INV-2026-2460"
+        ],
+        "confidence": "high",
+        "evidence": "page 1, INVOICE column of the settlement table, three rows"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_122418.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "remittance",
+    "document_id": "REM-2026-6957",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "remittance_ref": {
+        "value": "REM-2026-6957",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Advice number'"
+      },
+      "client_name": {
+        "value": "Havelock Transit Trust",
+        "confidence": "high",
+        "evidence": "page 1, 'PAYMENT RECEIVED FROM' block, top left"
+      },
+      "payment_date": {
+        "value": "2026-07-29",
+        "confidence": "high",
+        "evidence": "page 1, header block right, 'Payment date' (29 July 2026)"
+      },
+      "amount_paid": {
+        "value": "257385.88",
+        "confidence": "high",
+        "evidence": "page 1, totals line 'TOTAL PAID', right of the settled column"
+      },
+      "invoices_settled": {
+        "value": [
+          "INV-2026-1980",
+          "INV-2026-0732",
+          "INV-2026-1996"
+        ],
+        "confidence": "high",
+        "evidence": "page 1, INVOICE column of the settlement table"
+      }
+    }
+  }
+]
