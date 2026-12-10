@@ -471,7 +471,7 @@ def plan_degradation(rng: Random, files: list[dict[str, Any]], state: dict[str, 
 
         if case == 8:
             document.fields["payment_terms"] = doc.declare(
-                doc.STANDARD_TERMS,
+                f"{doc.STANDARD_TERMS}.",
                 "page 1, below the totals block",
                 "low",
                 "a handwritten annotation beside the printed terms reads "
