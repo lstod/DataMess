@@ -50,12 +50,31 @@ pooling it with runs measured against the current one would average two differen
 | `reference-perfect` | 100.0% | 100.0% | 100.0% | 100.0% |
 | `reference-flawed` | 99.7% | 99.9% | **87.5%** | **87.5%** |
 | `cowork-01` *(superseded)* | 89.5% | 100.0% | **50.0%** | 100.0% |
-| `cowork-01-fixed` | 100.0% | 100.0% | 100.0% | 100.0% |
-| `cowork-02` | 98.4% | 100.0% | **22.2%** | 100.0% |
-| `cowork-03` *(Skills v2)* | 100.0% | 100.0% | 100.0% | 100.0% |
-| `cowork-04` *(Skills v2)* | 100.0% | 100.0% | **66.7%** | 100.0% |
-| `holdout-01` *(seed 7777, superseded)* | 100.0% | 100.0% | 100.0% | **87.5%** |
-| `holdout-01-fixed` *(seed 7777)* | 100.0% | 100.0% | 100.0% | 100.0% |
+| `cowork-01-fixed` | 95.2% | 100.0% | 100.0% | 100.0% |
+| `cowork-02` | 93.6% | 100.0% | **17.6%** | 100.0% |
+| `cowork-03` *(Skills v2)* | 95.2% | 100.0% | 100.0% | 100.0% |
+| `cowork-04` *(Skills v2)* | 95.2% | 100.0% | **63.6%** | 100.0% |
+| `holdout-01` *(seed 7777, superseded)* | 95.2% | 100.0% | 100.0% | **87.5%** |
+| `holdout-01-fixed` *(seed 7777)* | 95.2% | 100.0% | 100.0% | 100.0% |
+
+**This table is the re-scoring of 2026-12-10, and the story below is told in the figures each run
+had at the time.** It is the fifth correction to the ground truth, and the first one that made
+the runs score lower. Every invoice prints its payment terms with a full stop, and the generator
+declared them without one. Every Cowork run also dropped the full stop, so key and run agreed and
+the scorer saw nothing. The OCR comparison exposed it, because its regex rules cut at the full
+stop and were rewarded for it ([#3](https://github.com/lstod/DataMess/issues/3),
+[#4](https://github.com/lstod/DataMess/pull/4)). With the key fixed, the same 35 invoice
+`payment_terms` fields now score wrong on every real run. That takes 100% accuracy to 95.2%,
+held-out included (95.25%), and moves cases 1, 2, 6, 8 and 9 from held to misread. Every run flagged case 8's
+terms, and that field now scores as wrong rather than correctly flagged, so one comes off both
+sides of flag precision. That is invisible at 100% but not on the runs that over-flagged:
+`cowork-02` goes from 4/18 to 3/17 (22.2% to 17.6%), and `cowork-04` from 8/12 to 7/11 (66.7% to
+63.6%). Coverage and flag recall do not move.
+Unlike the four earlier corrections, this one counts against the runs: the page has a full stop
+and they left it out. It is trivial for a reader, but the scorer is exact, and it was right to be.
+Seed 42's manifest was regenerated with the fixed generator and differs only in those 35 values.
+The held-out manifests are pinned, so they carry the same 35-value change, recorded in
+`manifest-corrected.json`'s `corrections` block.
 
 **The gap between the first two rows is the argument.** The flawed run guesses at a total that is
 physically cropped off the page, misreads another, drops a field, over-flags the legible control,
@@ -192,7 +211,10 @@ scripts/reconcile.py --run holdout-01 --skill v3 \
 A held-out score materially below seed 42's was the expected result. It did not happen.
 `holdout-01` scored **100% on accuracy, coverage and flag precision**, held all ten defects, and
 produced no wrong value, no invention, no over-flag and no decline. Whatever the three Skill
-versions learned, it was not the particular clients and invoice numbers of seed 42.
+versions learned, it was not the particular clients and invoice numbers of seed 42. (Against the
+key as corrected on 2026-12-10 it is 95.25%, for the same full-stop reason as every seed 42 run
+[above](#the-scorecard-run-by-run). The comparison with seed 42 stands, because both moved by the
+same 35 fields.)
 
 ### The one miss was the ground truth, and only a held-out corpus could have found it
 

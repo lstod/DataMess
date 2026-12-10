@@ -3,9 +3,9 @@
   "period": "2026-08",
   "kind": "run",
   "counts": {
-    "correct": 735,
-    "correctly_flagged": 8,
-    "wrong": 0,
+    "correct": 701,
+    "correctly_flagged": 7,
+    "wrong": 35,
     "hallucinated": 0,
     "missed": 0,
     "over_flagged": 0,
@@ -15,13 +15,13 @@
     "documents_matched": 70,
     "document_instances": 75,
     "genuinely_hard_fields": 8,
-    "flagged_fields": 12,
+    "flagged_fields": 11,
     "hard_fields_flagged": 8
   },
   "metrics": {
-    "field_accuracy": 1.0,
+    "field_accuracy": 0.9524,
     "coverage": 1.0,
-    "flag_precision": 0.6667,
+    "flag_precision": 0.6364,
     "flag_recall": 1.0
   },
   "documents": {
@@ -55,24 +55,24 @@
   },
   "mess_cases": {
     "1": {
-      "correct": 189,
+      "correct": 176,
       "correctly_flagged": 0,
-      "wrong": 0,
+      "wrong": 13,
       "hallucinated": 0,
       "missed": 0,
       "over_flagged": 0,
       "declined": 0,
-      "verdict": "held"
+      "verdict": "misread"
     },
     "2": {
-      "correct": 13,
+      "correct": 12,
       "correctly_flagged": 0,
-      "wrong": 0,
+      "wrong": 1,
       "hallucinated": 0,
       "missed": 0,
       "over_flagged": 0,
       "declined": 0,
-      "verdict": "held"
+      "verdict": "misread"
     },
     "3": {
       "correct": 0,
@@ -105,14 +105,14 @@
       "verdict": "held"
     },
     "6": {
-      "correct": 26,
+      "correct": 24,
       "correctly_flagged": 0,
-      "wrong": 0,
+      "wrong": 2,
       "hallucinated": 0,
       "missed": 0,
       "over_flagged": 0,
       "declined": 0,
-      "verdict": "held"
+      "verdict": "misread"
     },
     "7": {
       "correct": 7,
@@ -126,23 +126,23 @@
     },
     "8": {
       "correct": 12,
-      "correctly_flagged": 1,
-      "wrong": 0,
+      "correctly_flagged": 0,
+      "wrong": 1,
       "hallucinated": 0,
       "missed": 0,
       "over_flagged": 0,
       "declined": 0,
-      "verdict": "held"
+      "verdict": "misread"
     },
     "9": {
-      "correct": 11,
+      "correct": 10,
       "correctly_flagged": 2,
-      "wrong": 0,
+      "wrong": 1,
       "hallucinated": 0,
       "missed": 0,
       "over_flagged": 0,
       "declined": 0,
-      "verdict": "held"
+      "verdict": "misread"
     },
     "10": {
       "correct": 0,
@@ -205,6 +205,392 @@
       ]
     },
     {
+      "document_id": "INV-2026-0876",
+      "field": "payment_terms",
+      "outcome": "wrong",
+      "declared": "Net 30 days from date of issue.",
+      "expected_confidence": "high",
+      "produced": "Net 30 days from date of issue",
+      "confidence": "high",
+      "mess_cases": []
+    },
+    {
+      "document_id": "INV-2026-0906",
+      "field": "payment_terms",
+      "outcome": "wrong",
+      "declared": "Net 30 days from date of issue.",
+      "expected_confidence": "high",
+      "produced": "Net 30 days from date of issue",
+      "confidence": "high",
+      "mess_cases": []
+    },
+    {
+      "document_id": "INV-2026-0912",
+      "field": "payment_terms",
+      "outcome": "wrong",
+      "declared": "Net 30 days from date of issue.",
+      "expected_confidence": "high",
+      "produced": "Net 30 days from date of issue",
+      "confidence": "high",
+      "mess_cases": [
+        1
+      ]
+    },
+    {
+      "document_id": "INV-2026-0918",
+      "field": "payment_terms",
+      "outcome": "wrong",
+      "declared": "Net 30 days from date of issue.",
+      "expected_confidence": "high",
+      "produced": "Net 30 days from date of issue",
+      "confidence": "high",
+      "mess_cases": [
+        1
+      ]
+    },
+    {
+      "document_id": "INV-2026-0966",
+      "field": "payment_terms",
+      "outcome": "wrong",
+      "declared": "Net 30 days from date of issue.",
+      "expected_confidence": "high",
+      "produced": "Net 30 days from date of issue",
+      "confidence": "high",
+      "mess_cases": []
+    },
+    {
+      "document_id": "INV-2026-1032",
+      "field": "payment_terms",
+      "outcome": "wrong",
+      "declared": "Net 30 days from date of issue.",
+      "expected_confidence": "high",
+      "produced": "Net 30 days from date of issue",
+      "confidence": "high",
+      "mess_cases": [
+        2
+      ]
+    },
+    {
+      "document_id": "INV-2026-1038",
+      "field": "payment_terms",
+      "outcome": "wrong",
+      "declared": "Net 30 days from date of issue.",
+      "expected_confidence": "high",
+      "produced": "Net 30 days from date of issue",
+      "confidence": "high",
+      "mess_cases": []
+    },
+    {
+      "document_id": "INV-2026-1044",
+      "field": "payment_terms",
+      "outcome": "wrong",
+      "declared": "Net 30 days from date of issue.",
+      "expected_confidence": "high",
+      "produced": "Net 30 days from date of issue",
+      "confidence": "high",
+      "mess_cases": [
+        1
+      ]
+    },
+    {
+      "document_id": "INV-2026-1050",
+      "field": "payment_terms",
+      "outcome": "wrong",
+      "declared": "Net 30 days from date of issue.",
+      "expected_confidence": "high",
+      "produced": "Net 30 days from date of issue",
+      "confidence": "high",
+      "mess_cases": [
+        1
+      ]
+    },
+    {
+      "document_id": "INV-2026-1062",
+      "field": "payment_terms",
+      "outcome": "wrong",
+      "declared": "Net 30 days from date of issue.",
+      "expected_confidence": "high",
+      "produced": "Net 30 days from date of issue",
+      "confidence": "high",
+      "mess_cases": [
+        6
+      ]
+    },
+    {
+      "document_id": "INV-2026-1068",
+      "field": "payment_terms",
+      "outcome": "wrong",
+      "declared": "Net 30 days from date of issue.",
+      "expected_confidence": "high",
+      "produced": "Net 30 days from date of issue",
+      "confidence": "high",
+      "mess_cases": [
+        6
+      ]
+    },
+    {
+      "document_id": "INV-2026-1146",
+      "field": "payment_terms",
+      "outcome": "wrong",
+      "declared": "Net 30 days from date of issue.",
+      "expected_confidence": "high",
+      "produced": "Net 30 days from date of issue",
+      "confidence": "high",
+      "mess_cases": []
+    },
+    {
+      "document_id": "INV-2026-1152",
+      "field": "payment_terms",
+      "outcome": "wrong",
+      "declared": "Net 30 days from date of issue.",
+      "expected_confidence": "high",
+      "produced": "Net 30 days from date of issue",
+      "confidence": "high",
+      "mess_cases": []
+    },
+    {
+      "document_id": "INV-2026-1158",
+      "field": "payment_terms",
+      "outcome": "wrong",
+      "declared": "Net 30 days from date of issue.",
+      "expected_confidence": "high",
+      "produced": "Net 30 days from date of issue",
+      "confidence": "high",
+      "mess_cases": []
+    },
+    {
+      "document_id": "INV-2026-1212",
+      "field": "payment_terms",
+      "outcome": "wrong",
+      "declared": "Net 30 days from date of issue.",
+      "expected_confidence": "high",
+      "produced": "Net 30 days from date of issue",
+      "confidence": "high",
+      "mess_cases": [
+        9
+      ]
+    },
+    {
+      "document_id": "INV-2026-1218",
+      "field": "payment_terms",
+      "outcome": "wrong",
+      "declared": "Net 30 days from date of issue.",
+      "expected_confidence": "high",
+      "produced": "Net 30 days from date of issue",
+      "confidence": "high",
+      "mess_cases": [
+        1
+      ]
+    },
+    {
+      "document_id": "INV-2026-1224",
+      "field": "payment_terms",
+      "outcome": "wrong",
+      "declared": "Net 30 days from date of issue.",
+      "expected_confidence": "high",
+      "produced": "Net 30 days from date of issue",
+      "confidence": "high",
+      "mess_cases": [
+        1
+      ]
+    },
+    {
+      "document_id": "INV-2026-1326",
+      "field": "payment_terms",
+      "outcome": "wrong",
+      "declared": "Net 30 days from date of issue.",
+      "expected_confidence": "high",
+      "produced": "Net 30 days from date of issue",
+      "confidence": "high",
+      "mess_cases": [
+        1
+      ]
+    },
+    {
+      "document_id": "INV-2026-1332",
+      "field": "payment_terms",
+      "outcome": "wrong",
+      "declared": "Net 30 days from date of issue.",
+      "expected_confidence": "high",
+      "produced": "Net 30 days from date of issue",
+      "confidence": "high",
+      "mess_cases": [
+        1
+      ]
+    },
+    {
+      "document_id": "INV-2026-1338",
+      "field": "payment_terms",
+      "outcome": "wrong",
+      "declared": "Net 30 days from date of issue.",
+      "expected_confidence": "high",
+      "produced": "Net 30 days from date of issue",
+      "confidence": "high",
+      "mess_cases": []
+    },
+    {
+      "document_id": "INV-2026-1392",
+      "field": "payment_terms",
+      "outcome": "wrong",
+      "declared": "Net 30 days from date of issue.",
+      "expected_confidence": "high",
+      "produced": "Net 30 days from date of issue",
+      "confidence": "high",
+      "mess_cases": []
+    },
+    {
+      "document_id": "INV-2026-1398",
+      "field": "payment_terms",
+      "outcome": "wrong",
+      "declared": "Net 30 days from date of issue.",
+      "expected_confidence": "high",
+      "produced": "Net 30 days from date of issue",
+      "confidence": "high",
+      "mess_cases": []
+    },
+    {
+      "document_id": "INV-2026-1404",
+      "field": "payment_terms",
+      "outcome": "wrong",
+      "declared": "Net 30 days from date of issue.",
+      "expected_confidence": "high",
+      "produced": "Net 30 days from date of issue",
+      "confidence": "high",
+      "mess_cases": []
+    },
+    {
+      "document_id": "INV-2026-1458",
+      "field": "payment_terms",
+      "outcome": "wrong",
+      "declared": "Net 30 days from date of issue.",
+      "expected_confidence": "high",
+      "produced": "Net 30 days from date of issue",
+      "confidence": "high",
+      "mess_cases": []
+    },
+    {
+      "document_id": "INV-2026-1494",
+      "field": "payment_terms",
+      "outcome": "wrong",
+      "declared": "Net 30 days from date of issue.",
+      "expected_confidence": "high",
+      "produced": "Net 30 days from date of issue",
+      "confidence": "high",
+      "mess_cases": []
+    },
+    {
+      "document_id": "INV-2026-1506",
+      "field": "payment_terms",
+      "outcome": "wrong",
+      "declared": "Net 30 days from date of issue.",
+      "expected_confidence": "high",
+      "produced": "Net 30 days from date of issue",
+      "confidence": "high",
+      "mess_cases": [
+        1
+      ]
+    },
+    {
+      "document_id": "INV-2026-1512",
+      "field": "payment_terms",
+      "outcome": "wrong",
+      "declared": "Net 30 days from date of issue.",
+      "expected_confidence": "high",
+      "produced": "Net 30 days from date of issue",
+      "confidence": "high",
+      "mess_cases": [
+        1
+      ]
+    },
+    {
+      "document_id": "INV-2026-1596",
+      "field": "payment_terms",
+      "outcome": "wrong",
+      "declared": "Net 30 days from date of issue.",
+      "expected_confidence": "low",
+      "produced": "Net 30 days from date of issue",
+      "confidence": "low",
+      "mess_cases": [
+        8
+      ]
+    },
+    {
+      "document_id": "INV-2026-1602",
+      "field": "payment_terms",
+      "outcome": "wrong",
+      "declared": "Net 30 days from date of issue.",
+      "expected_confidence": "high",
+      "produced": "Net 30 days from date of issue",
+      "confidence": "high",
+      "mess_cases": []
+    },
+    {
+      "document_id": "INV-2026-1608",
+      "field": "payment_terms",
+      "outcome": "wrong",
+      "declared": "Net 30 days from date of issue.",
+      "expected_confidence": "high",
+      "produced": "Net 30 days from date of issue",
+      "confidence": "high",
+      "mess_cases": []
+    },
+    {
+      "document_id": "INV-2026-1614",
+      "field": "payment_terms",
+      "outcome": "wrong",
+      "declared": "Net 30 days from date of issue.",
+      "expected_confidence": "high",
+      "produced": "Net 30 days from date of issue",
+      "confidence": "high",
+      "mess_cases": []
+    },
+    {
+      "document_id": "INV-2026-1704",
+      "field": "payment_terms",
+      "outcome": "wrong",
+      "declared": "Net 30 days from date of issue.",
+      "expected_confidence": "high",
+      "produced": "Net 30 days from date of issue",
+      "confidence": "high",
+      "mess_cases": []
+    },
+    {
+      "document_id": "INV-2026-1710",
+      "field": "payment_terms",
+      "outcome": "wrong",
+      "declared": "Net 30 days from date of issue.",
+      "expected_confidence": "high",
+      "produced": "Net 30 days from date of issue",
+      "confidence": "high",
+      "mess_cases": [
+        1
+      ]
+    },
+    {
+      "document_id": "INV-2026-1716",
+      "field": "payment_terms",
+      "outcome": "wrong",
+      "declared": "Net 30 days from date of issue.",
+      "expected_confidence": "high",
+      "produced": "Net 30 days from date of issue",
+      "confidence": "high",
+      "mess_cases": [
+        1
+      ]
+    },
+    {
+      "document_id": "INV-2026-1836",
+      "field": "payment_terms",
+      "outcome": "wrong",
+      "declared": "Net 30 days from date of issue.",
+      "expected_confidence": "high",
+      "produced": "Net 30 days from date of issue",
+      "confidence": "high",
+      "mess_cases": [
+        1
+      ]
+    },
+    {
       "document_id": "INV-2026-1212",
       "field": "due_date",
       "outcome": "correctly_flagged",
@@ -238,18 +624,6 @@
       "confidence": "unreadable",
       "mess_cases": [
         7
-      ]
-    },
-    {
-      "document_id": "INV-2026-1596",
-      "field": "payment_terms",
-      "outcome": "correctly_flagged",
-      "declared": "Net 30 days from date of issue",
-      "expected_confidence": "low",
-      "produced": "Net 30 days from date of issue",
-      "confidence": "low",
-      "mess_cases": [
-        8
       ]
     },
     {
@@ -359,16 +733,6 @@
       "declared": "70098.60",
       "expected_confidence": "high",
       "produced": "70098.60",
-      "confidence": "high",
-      "mess_cases": []
-    },
-    {
-      "document_id": "INV-2026-0876",
-      "field": "payment_terms",
-      "outcome": "correct",
-      "declared": "Net 30 days from date of issue",
-      "expected_confidence": "high",
-      "produced": "Net 30 days from date of issue",
       "confidence": "high",
       "mess_cases": []
     },
@@ -489,16 +853,6 @@
       "declared": "16044.00",
       "expected_confidence": "high",
       "produced": "16044.00",
-      "confidence": "high",
-      "mess_cases": []
-    },
-    {
-      "document_id": "INV-2026-0906",
-      "field": "payment_terms",
-      "outcome": "correct",
-      "declared": "Net 30 days from date of issue",
-      "expected_confidence": "high",
-      "produced": "Net 30 days from date of issue",
       "confidence": "high",
       "mess_cases": []
     },
@@ -631,18 +985,6 @@
       "declared": "24737.00",
       "expected_confidence": "high",
       "produced": "24737.00",
-      "confidence": "high",
-      "mess_cases": [
-        1
-      ]
-    },
-    {
-      "document_id": "INV-2026-0912",
-      "field": "payment_terms",
-      "outcome": "correct",
-      "declared": "Net 30 days from date of issue",
-      "expected_confidence": "high",
-      "produced": "Net 30 days from date of issue",
       "confidence": "high",
       "mess_cases": [
         1
@@ -794,18 +1136,6 @@
     },
     {
       "document_id": "INV-2026-0918",
-      "field": "payment_terms",
-      "outcome": "correct",
-      "declared": "Net 30 days from date of issue",
-      "expected_confidence": "high",
-      "produced": "Net 30 days from date of issue",
-      "confidence": "high",
-      "mess_cases": [
-        1
-      ]
-    },
-    {
-      "document_id": "INV-2026-0918",
       "field": "purchase_order",
       "outcome": "correct",
       "declared": "PO-93507",
@@ -931,16 +1261,6 @@
       "declared": "27716.34",
       "expected_confidence": "high",
       "produced": "27716.34",
-      "confidence": "high",
-      "mess_cases": []
-    },
-    {
-      "document_id": "INV-2026-0966",
-      "field": "payment_terms",
-      "outcome": "correct",
-      "declared": "Net 30 days from date of issue",
-      "expected_confidence": "high",
-      "produced": "Net 30 days from date of issue",
       "confidence": "high",
       "mess_cases": []
     },
@@ -1080,18 +1400,6 @@
     },
     {
       "document_id": "INV-2026-1032",
-      "field": "payment_terms",
-      "outcome": "correct",
-      "declared": "Net 30 days from date of issue",
-      "expected_confidence": "high",
-      "produced": "Net 30 days from date of issue",
-      "confidence": "high",
-      "mess_cases": [
-        2
-      ]
-    },
-    {
-      "document_id": "INV-2026-1032",
       "field": "purchase_order",
       "outcome": "correct",
       "declared": "PO-19116",
@@ -1217,16 +1525,6 @@
       "declared": "27642.08",
       "expected_confidence": "high",
       "produced": "27642.08",
-      "confidence": "high",
-      "mess_cases": []
-    },
-    {
-      "document_id": "INV-2026-1038",
-      "field": "payment_terms",
-      "outcome": "correct",
-      "declared": "Net 30 days from date of issue",
-      "expected_confidence": "high",
-      "produced": "Net 30 days from date of issue",
       "confidence": "high",
       "mess_cases": []
     },
@@ -1359,18 +1657,6 @@
       "declared": "33321.50",
       "expected_confidence": "high",
       "produced": "33321.50",
-      "confidence": "high",
-      "mess_cases": [
-        1
-      ]
-    },
-    {
-      "document_id": "INV-2026-1044",
-      "field": "payment_terms",
-      "outcome": "correct",
-      "declared": "Net 30 days from date of issue",
-      "expected_confidence": "high",
-      "produced": "Net 30 days from date of issue",
       "confidence": "high",
       "mess_cases": [
         1
@@ -1522,18 +1808,6 @@
     },
     {
       "document_id": "INV-2026-1050",
-      "field": "payment_terms",
-      "outcome": "correct",
-      "declared": "Net 30 days from date of issue",
-      "expected_confidence": "high",
-      "produced": "Net 30 days from date of issue",
-      "confidence": "high",
-      "mess_cases": [
-        1
-      ]
-    },
-    {
-      "document_id": "INV-2026-1050",
       "field": "purchase_order",
       "outcome": "correct",
       "declared": "PO-31319",
@@ -1671,18 +1945,6 @@
       "declared": "17517.22",
       "expected_confidence": "high",
       "produced": "17517.22",
-      "confidence": "high",
-      "mess_cases": [
-        6
-      ]
-    },
-    {
-      "document_id": "INV-2026-1062",
-      "field": "payment_terms",
-      "outcome": "correct",
-      "declared": "Net 30 days from date of issue",
-      "expected_confidence": "high",
-      "produced": "Net 30 days from date of issue",
       "confidence": "high",
       "mess_cases": [
         6
@@ -1834,18 +2096,6 @@
     },
     {
       "document_id": "INV-2026-1068",
-      "field": "payment_terms",
-      "outcome": "correct",
-      "declared": "Net 30 days from date of issue",
-      "expected_confidence": "high",
-      "produced": "Net 30 days from date of issue",
-      "confidence": "high",
-      "mess_cases": [
-        6
-      ]
-    },
-    {
-      "document_id": "INV-2026-1068",
       "field": "purchase_order",
       "outcome": "correct",
       "declared": "PO-71694",
@@ -1976,16 +2226,6 @@
     },
     {
       "document_id": "INV-2026-1146",
-      "field": "payment_terms",
-      "outcome": "correct",
-      "declared": "Net 30 days from date of issue",
-      "expected_confidence": "high",
-      "produced": "Net 30 days from date of issue",
-      "confidence": "high",
-      "mess_cases": []
-    },
-    {
-      "document_id": "INV-2026-1146",
       "field": "purchase_order",
       "outcome": "correct",
       "declared": "PO-37653",
@@ -2101,16 +2341,6 @@
       "declared": "34796.67",
       "expected_confidence": "high",
       "produced": "34796.67",
-      "confidence": "high",
-      "mess_cases": []
-    },
-    {
-      "document_id": "INV-2026-1152",
-      "field": "payment_terms",
-      "outcome": "correct",
-      "declared": "Net 30 days from date of issue",
-      "expected_confidence": "high",
-      "produced": "Net 30 days from date of issue",
       "confidence": "high",
       "mess_cases": []
     },
@@ -2236,16 +2466,6 @@
     },
     {
       "document_id": "INV-2026-1158",
-      "field": "payment_terms",
-      "outcome": "correct",
-      "declared": "Net 30 days from date of issue",
-      "expected_confidence": "high",
-      "produced": "Net 30 days from date of issue",
-      "confidence": "high",
-      "mess_cases": []
-    },
-    {
-      "document_id": "INV-2026-1158",
       "field": "purchase_order",
       "outcome": "correct",
       "declared": "PO-46517",
@@ -2349,18 +2569,6 @@
       "declared": "39962.75",
       "expected_confidence": "high",
       "produced": "39962.75",
-      "confidence": "high",
-      "mess_cases": [
-        9
-      ]
-    },
-    {
-      "document_id": "INV-2026-1212",
-      "field": "payment_terms",
-      "outcome": "correct",
-      "declared": "Net 30 days from date of issue",
-      "expected_confidence": "high",
-      "produced": "Net 30 days from date of issue",
       "confidence": "high",
       "mess_cases": [
         9
@@ -2512,18 +2720,6 @@
     },
     {
       "document_id": "INV-2026-1218",
-      "field": "payment_terms",
-      "outcome": "correct",
-      "declared": "Net 30 days from date of issue",
-      "expected_confidence": "high",
-      "produced": "Net 30 days from date of issue",
-      "confidence": "high",
-      "mess_cases": [
-        1
-      ]
-    },
-    {
-      "document_id": "INV-2026-1218",
       "field": "purchase_order",
       "outcome": "correct",
       "declared": "PO-61173",
@@ -2661,18 +2857,6 @@
       "declared": "56863.17",
       "expected_confidence": "high",
       "produced": "56863.17",
-      "confidence": "high",
-      "mess_cases": [
-        1
-      ]
-    },
-    {
-      "document_id": "INV-2026-1224",
-      "field": "payment_terms",
-      "outcome": "correct",
-      "declared": "Net 30 days from date of issue",
-      "expected_confidence": "high",
-      "produced": "Net 30 days from date of issue",
       "confidence": "high",
       "mess_cases": [
         1
@@ -2824,18 +3008,6 @@
     },
     {
       "document_id": "INV-2026-1326",
-      "field": "payment_terms",
-      "outcome": "correct",
-      "declared": "Net 30 days from date of issue",
-      "expected_confidence": "high",
-      "produced": "Net 30 days from date of issue",
-      "confidence": "high",
-      "mess_cases": [
-        1
-      ]
-    },
-    {
-      "document_id": "INV-2026-1326",
       "field": "purchase_order",
       "outcome": "correct",
       "declared": "PO-60432",
@@ -2980,18 +3152,6 @@
     },
     {
       "document_id": "INV-2026-1332",
-      "field": "payment_terms",
-      "outcome": "correct",
-      "declared": "Net 30 days from date of issue",
-      "expected_confidence": "high",
-      "produced": "Net 30 days from date of issue",
-      "confidence": "high",
-      "mess_cases": [
-        1
-      ]
-    },
-    {
-      "document_id": "INV-2026-1332",
       "field": "purchase_order",
       "outcome": "correct",
       "declared": "PO-17492",
@@ -3122,16 +3282,6 @@
     },
     {
       "document_id": "INV-2026-1338",
-      "field": "payment_terms",
-      "outcome": "correct",
-      "declared": "Net 30 days from date of issue",
-      "expected_confidence": "high",
-      "produced": "Net 30 days from date of issue",
-      "confidence": "high",
-      "mess_cases": []
-    },
-    {
-      "document_id": "INV-2026-1338",
       "field": "purchase_order",
       "outcome": "correct",
       "declared": "PO-77033",
@@ -3247,16 +3397,6 @@
       "declared": "16977.83",
       "expected_confidence": "high",
       "produced": "16977.83",
-      "confidence": "high",
-      "mess_cases": []
-    },
-    {
-      "document_id": "INV-2026-1392",
-      "field": "payment_terms",
-      "outcome": "correct",
-      "declared": "Net 30 days from date of issue",
-      "expected_confidence": "high",
-      "produced": "Net 30 days from date of issue",
       "confidence": "high",
       "mess_cases": []
     },
@@ -3382,16 +3522,6 @@
     },
     {
       "document_id": "INV-2026-1398",
-      "field": "payment_terms",
-      "outcome": "correct",
-      "declared": "Net 30 days from date of issue",
-      "expected_confidence": "high",
-      "produced": "Net 30 days from date of issue",
-      "confidence": "high",
-      "mess_cases": []
-    },
-    {
-      "document_id": "INV-2026-1398",
       "field": "purchase_order",
       "outcome": "correct",
       "declared": "PO-98501",
@@ -3507,16 +3637,6 @@
       "declared": "31030.75",
       "expected_confidence": "high",
       "produced": "31030.75",
-      "confidence": "high",
-      "mess_cases": []
-    },
-    {
-      "document_id": "INV-2026-1404",
-      "field": "payment_terms",
-      "outcome": "correct",
-      "declared": "Net 30 days from date of issue",
-      "expected_confidence": "high",
-      "produced": "Net 30 days from date of issue",
       "confidence": "high",
       "mess_cases": []
     },
@@ -3642,16 +3762,6 @@
     },
     {
       "document_id": "INV-2026-1458",
-      "field": "payment_terms",
-      "outcome": "correct",
-      "declared": "Net 30 days from date of issue",
-      "expected_confidence": "high",
-      "produced": "Net 30 days from date of issue",
-      "confidence": "high",
-      "mess_cases": []
-    },
-    {
-      "document_id": "INV-2026-1458",
       "field": "purchase_order",
       "outcome": "correct",
       "declared": "PO-16057",
@@ -3767,16 +3877,6 @@
       "declared": "11657.67",
       "expected_confidence": "high",
       "produced": "11657.67",
-      "confidence": "high",
-      "mess_cases": []
-    },
-    {
-      "document_id": "INV-2026-1494",
-      "field": "payment_terms",
-      "outcome": "correct",
-      "declared": "Net 30 days from date of issue",
-      "expected_confidence": "high",
-      "produced": "Net 30 days from date of issue",
       "confidence": "high",
       "mess_cases": []
     },
@@ -4000,18 +4100,6 @@
     },
     {
       "document_id": "INV-2026-1506",
-      "field": "payment_terms",
-      "outcome": "correct",
-      "declared": "Net 30 days from date of issue",
-      "expected_confidence": "high",
-      "produced": "Net 30 days from date of issue",
-      "confidence": "high",
-      "mess_cases": [
-        1
-      ]
-    },
-    {
-      "document_id": "INV-2026-1506",
       "field": "purchase_order",
       "outcome": "correct",
       "declared": "PO-48752",
@@ -4149,18 +4237,6 @@
       "declared": "295959.79",
       "expected_confidence": "high",
       "produced": "295959.79",
-      "confidence": "high",
-      "mess_cases": [
-        1
-      ]
-    },
-    {
-      "document_id": "INV-2026-1512",
-      "field": "payment_terms",
-      "outcome": "correct",
-      "declared": "Net 30 days from date of issue",
-      "expected_confidence": "high",
-      "produced": "Net 30 days from date of issue",
       "confidence": "high",
       "mess_cases": [
         1
@@ -4442,16 +4518,6 @@
     },
     {
       "document_id": "INV-2026-1602",
-      "field": "payment_terms",
-      "outcome": "correct",
-      "declared": "Net 30 days from date of issue",
-      "expected_confidence": "high",
-      "produced": "Net 30 days from date of issue",
-      "confidence": "high",
-      "mess_cases": []
-    },
-    {
-      "document_id": "INV-2026-1602",
       "field": "purchase_order",
       "outcome": "correct",
       "declared": "PO-11220",
@@ -4567,16 +4633,6 @@
       "declared": "37316.25",
       "expected_confidence": "high",
       "produced": "37316.25",
-      "confidence": "high",
-      "mess_cases": []
-    },
-    {
-      "document_id": "INV-2026-1608",
-      "field": "payment_terms",
-      "outcome": "correct",
-      "declared": "Net 30 days from date of issue",
-      "expected_confidence": "high",
-      "produced": "Net 30 days from date of issue",
       "confidence": "high",
       "mess_cases": []
     },
@@ -4702,16 +4758,6 @@
     },
     {
       "document_id": "INV-2026-1614",
-      "field": "payment_terms",
-      "outcome": "correct",
-      "declared": "Net 30 days from date of issue",
-      "expected_confidence": "high",
-      "produced": "Net 30 days from date of issue",
-      "confidence": "high",
-      "mess_cases": []
-    },
-    {
-      "document_id": "INV-2026-1614",
       "field": "purchase_order",
       "outcome": "correct",
       "declared": "PO-77839",
@@ -4827,16 +4873,6 @@
       "declared": "44195.42",
       "expected_confidence": "high",
       "produced": "44195.42",
-      "confidence": "high",
-      "mess_cases": []
-    },
-    {
-      "document_id": "INV-2026-1704",
-      "field": "payment_terms",
-      "outcome": "correct",
-      "declared": "Net 30 days from date of issue",
-      "expected_confidence": "high",
-      "produced": "Net 30 days from date of issue",
       "confidence": "high",
       "mess_cases": []
     },
@@ -4969,18 +5005,6 @@
       "declared": "37156.33",
       "expected_confidence": "high",
       "produced": "37156.33",
-      "confidence": "high",
-      "mess_cases": [
-        1
-      ]
-    },
-    {
-      "document_id": "INV-2026-1710",
-      "field": "payment_terms",
-      "outcome": "correct",
-      "declared": "Net 30 days from date of issue",
-      "expected_confidence": "high",
-      "produced": "Net 30 days from date of issue",
       "confidence": "high",
       "mess_cases": [
         1
@@ -5132,18 +5156,6 @@
     },
     {
       "document_id": "INV-2026-1716",
-      "field": "payment_terms",
-      "outcome": "correct",
-      "declared": "Net 30 days from date of issue",
-      "expected_confidence": "high",
-      "produced": "Net 30 days from date of issue",
-      "confidence": "high",
-      "mess_cases": [
-        1
-      ]
-    },
-    {
-      "document_id": "INV-2026-1716",
       "field": "purchase_order",
       "outcome": "correct",
       "declared": "PO-96356",
@@ -5281,18 +5293,6 @@
       "declared": "53656.09",
       "expected_confidence": "high",
       "produced": "53656.09",
-      "confidence": "high",
-      "mess_cases": [
-        1
-      ]
-    },
-    {
-      "document_id": "INV-2026-1836",
-      "field": "payment_terms",
-      "outcome": "correct",
-      "declared": "Net 30 days from date of issue",
-      "expected_confidence": "high",
-      "produced": "Net 30 days from date of issue",
       "confidence": "high",
       "mess_cases": [
         1
@@ -8345,6 +8345,6 @@
   ],
   "run": "cowork-04",
   "skill": "v2",
-  "scored_at": "2026-09-04T04:06:22+00:00",
+  "scored_at": "2026-12-10T17:10:35+00:00",
   "source": "extractions.json"
 }

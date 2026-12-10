@@ -197,6 +197,11 @@ End on the chart. No outro.
 Checked against seed 42 before the take. If any of these is different, the corpus was regenerated
 with another seed or the manifest changed, and the script above is wrong rather than the build.
 
+The manifest changed on 2026-12-10: invoice `payment_terms` now carry the full stop the page
+prints. The scorecard figures below are the ones on screen when this was recorded. The current
+ones are 4.8 points lower on accuracy for every real run (see the README's scorecard). The
+workbook figures do not change.
+
 | Figure | Value | Where |
 |---|---|---|
 | Files in the inbox | 74 | Finder |

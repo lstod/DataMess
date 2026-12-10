@@ -67,16 +67,58 @@ flagged every field would score perfectly on recall while being useless.
 | `reference-perfect` | 100.0% | 100.0% | 100.0% | 100.0% |
 | `reference-flawed` | 99.7% | 99.9% | **87.5%** | **87.5%** |
 | `cowork-01` *(superseded)* | 89.5% | 100.0% | **50.0%** | 100.0% |
-| `cowork-01-fixed` | 100.0% | 100.0% | 100.0% | 100.0% |
-| `cowork-02` | 98.4% | 100.0% | **22.2%** | 100.0% |
-| `cowork-03` *(Skills v2)* | 100.0% | 100.0% | 100.0% | 100.0% |
-| `cowork-04` *(Skills v2)* | 100.0% | 100.0% | **66.7%** | 100.0% |
-| `holdout-01` *(seed 7777, superseded)* | 100.0% | 100.0% | 100.0% | **87.5%** |
-| `holdout-01-fixed` *(seed 7777)* | 100.0% | 100.0% | 100.0% | 100.0% |
+| `cowork-01-fixed` | 95.2% | 100.0% | 100.0% | 100.0% |
+| `cowork-02` | 93.6% | 100.0% | **17.6%** | 100.0% |
+| `cowork-03` *(Skills v2)* | 95.2% | 100.0% | 100.0% | 100.0% |
+| `cowork-04` *(Skills v2)* | 95.2% | 100.0% | **63.6%** | 100.0% |
+| `holdout-01` *(seed 7777, superseded)* | 95.2% | 100.0% | 100.0% | **87.5%** |
+| `holdout-01-fixed` *(seed 7777)* | 95.2% | 100.0% | 100.0% | 100.0% |
 
 `reference-perfect` is the ground truth fed straight back in, to prove the scorer can score a
 perfect input perfectly. Rows marked *superseded* were scored against a ground truth that was
 later corrected, and are kept rather than deleted.
+
+**Every real run is 35 fields short, and the earlier 100% was partly the answer key agreeing with
+the runs.** Each invoice prints its terms as `Net 30 days from date of issue.`, with a full stop.
+Until 2026-12-10 the generator declared them without it, and every Cowork run also returned them
+without it, so the scorer could not see the omission. With the key fixed
+([#3](https://github.com/lstod/DataMess/issues/3), [#4](https://github.com/lstod/DataMess/pull/4)),
+those 35 invoice `payment_terms` fields score wrong. Accuracy on every current run, the held-out
+run included, falls by 4.8 points, and cases 1, 2, 6, 8 and 9 move from held to misread. Flag
+precision dips only where runs over-flagged, and coverage and flag recall do not move. The reference rows do not move either, because they are projections of
+whichever key is current, and `cowork-01` keeps its first scoring. The earlier figures stay in
+`scores.jsonl`. [More in the writeup](docs/writeup.md#the-scorecard-run-by-run).
+
+## Vision against OCR on scans
+
+On 220 image-only scan pages from ten held-out seeds, three readers were compared:
+- `vision`: `claude-sonnet-5-5` reads the page image;
+- `ocr-model`: Tesseract 5.5.0's text is given to the same model;
+- `ocr-regex`: Tesseract plus rules, with no model.
+
+They were scored on the fixed key under a pre-registration tagged `ocr-compare-gt2-prereg`.
+
+OCR comparison on scans only, 10 test seeds, folding on, overall, with Wilson 95% intervals. Case 1 correct of declared, which these columns do not charge for abstaining: `vision-1` 95.1% (94.0–96.0); `ocr-model-1` 92.9% (91.7–94.0); `ocr-regex-1` 91.3% (89.9–92.4).
+
+| Run | Field accuracy | Coverage | Flag precision | Flag recall |
+|---|---|---|---|---|
+| `vision-1` | 95.3% (94.4–96.1) | 100.0% (99.8–100.0) | 100.0% (81.6–100.0) | 100.0% (83.9–100.0) |
+| `ocr-model-1` | 95.4% (94.5–96.2) | 99.7% (99.4–99.9) | 26.8% (17.8–38.0) | 100.0% (83.9–100.0) |
+| `ocr-regex-1` | 92.6% (91.4–93.6) | 100.0% (99.8–100.0) | 10.9% (6.0–18.9) | 50.0% (29.9–70.1) |
+
+- **Accuracy:** vision and OCR plus model are not separated. Both beat the rules, which cut the
+  payment terms at the full stop. Vision has two remaining errors: it still drops that full stop
+  on about a third of invoices (56), and it drops the minus sign on a negative retainer credit
+  (50).
+- **Flags:** vision's are the only ones that can be trusted, at 17 of 17. The rules never read the
+  handwriting, so they miss all ten contradictions in case 8.
+- **Cost per 1,000 pages:** USD 21.06 for vision, USD 16.85 for OCR plus model and USD 0.005 for
+  the rules.
+- **The first comparison is kept beside this one.** It was scored on the old key, which put the
+  rules first.
+
+The pages are synthetic, so real scans need calibrating on a sample of a client's own pages. The
+full report is [docs/evidence/ocr-compare/report-gt2.md](docs/evidence/ocr-compare/report-gt2.md).
 
 **Accuracy is the wrong headline.** `reference-flawed` invents a cropped total, misreads another
 figure and files a lunch receipt as an invoice, and loses three tenths of one percentage point of
