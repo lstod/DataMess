@@ -12,11 +12,15 @@ Four labels, each runnable alone with a repeatable ``--only``:
 - ``synthetic`` -- builds tree S (seed 42's committed manifest, projected perfectly onto its scans,
   with one deliberate edit per run) and tree S2 (S with an empty ledger) in a scratch directory,
   runs the scorer on them in fixture mode, and holds the result to the spec's worked example.
+  Then ``synthetic_registry()``: a set projected from S against the later-set assertions, and the
+  registry tamper cases in scratch clones of the repo.
 - ``manifests`` -- the committed test manifests' tags agree with their scans, so a mislabelled
   page surfaces before any paid call rather than as a strange per-case figure afterwards.
-- ``report`` -- the committed ``report.json`` regenerates byte for byte. Before the paid passes
-  there is no report, and this label fails on purpose: an unfiltered "all checks pass" must
-  not be quotable while the comparison has not happened.
+- ``report`` -- every evidence set in ``evidence-sets.json`` with a report regenerates it byte for
+  byte on its own manifests: a set with ``reproduce_at`` in a scratch clone at that commit, the
+  current set on HEAD's tree. A set with no ``runs/<id>/`` yet is pending; one with runs but no
+  report fails, so an unfiltered "all checks pass" is not quotable while a comparison is half done.
+  ``compare_ocr.py`` runs on HEAD's tree only for an argument-only refusal.
 
 Restated, not imported
 ----------------------
@@ -62,6 +66,10 @@ OCR_COMPARE = REPO / "scorecard" / "ocr-compare"
 REPORT = OCR_COMPARE / "report.json"
 ENV_FILE = REPO / ".env"
 DOCS_DRAFT = Path(os.environ.get("DOCMESS_DOCS_DRAFT", REPO.parent / "DocMess-wt" / "docs-draft"))
+COMPARE_REL = COMPARE.relative_to(REPO).as_posix()
+CORPUS_REL = OCR_ROOT.relative_to(REPO).as_posix()
+COMPARE_ROOT_REL = OCR_COMPARE.relative_to(REPO).as_posix()
+MD_PATHS = [":(glob)scorecard/**/*.md", ":(glob)docs/**/*.md"]
 
 LABELS = ["units", "synthetic", "manifests", "report"]
 
@@ -146,6 +154,13 @@ REQUEST_ID_SENTENCE = (
 CACHING_DISCLOSURE = "prompt caching was on for the system prompt of both model pipelines"
 README_HEADER = "| Run | Field accuracy | Coverage | Flag precision | Flag recall |"
 FORBIDDEN_IMPORTS = {"anthropic", "urllib", "requests", "socket", "docker"}
+
+# A later set's report (spec §4, a later scorer's step 6), as the slots name its runs.
+SLOT_GROUPS = {"vision": ("vision-1", "vision-2"), "ocr-model": ("ocr-model-1", "ocr-model-2")}
+REGEX_SLOT = "ocr-regex-1"
+OUTCOME_KEYS = ["matches_key", "matches_key_minus_stop", "other", "n"]
+ORIGINAL_KEYS = ["ranking_headline", "report_sha256", "results"]
+RUN_FILE_SUFFIXES = (".json", ".failures.json", ".trace.json")
 
 # The worked example's tree (spec §4 "Synthetic tree").
 PRICING = {"model": "synthetic", "per_mtok": {"input": 2.0, "cache_write_5m": 2.5, "cache_read": 0.1,
@@ -629,7 +644,8 @@ def fixture_args(root: Path, seed: int, out: Path, *extra: Any) -> list[Any]:
 # ----- assertions shared by synthetic and report
 
 
-def assert_structure(checks: Checks, p: str, report: dict[str, Any], manifests: dict[int, dict]) -> None:
+def assert_structure(checks: Checks, p: str, report: dict[str, Any], manifests: dict[int, dict],
+                     schema: str = SCHEMA_ID) -> None:
     import scan_key  # noqa: PLC0415
 
     seeds = report["seeds"]
@@ -757,8 +773,8 @@ def assert_structure(checks: Checks, p: str, report: dict[str, Any], manifests: 
                 walk(v, f"{path}[{i}]")
 
     walk(report, "")
-    checks.add(f"{p}AC-22 schema {SCHEMA_ID}, and no key named like a timestamp",
-               report.get("schema") == SCHEMA_ID and not stamp_keys, f"{report.get('schema')} {stamp_keys[:3]}")
+    checks.add(f"{p}AC-22 schema {schema}, and no key named like a timestamp",
+               report.get("schema") == schema and not stamp_keys, f"{report.get('schema')} {stamp_keys[:3]}")
 
     eq = report["equality"]
     n = len(RUN_IDS) * len(seeds) * 2
@@ -766,10 +782,14 @@ def assert_structure(checks: Checks, p: str, report: dict[str, Any], manifests: 
                eq == {"checked": n, "all_equal": True, "per_case_checked": n * 4, "per_case_equal": True}, str(eq))
 
 
-def assert_cost_and_time(checks: Checks, p: str, report: dict[str, Any], root: Path, corpus_root: Path) -> None:
+def assert_cost_and_time(checks: Checks, p: str, report: dict[str, Any], root: Path, corpus_root: Path,
+                         run_of: dict[str, str] | None = None, own: frozenset[str] = frozenset()) -> None:
+    """run_of maps a slot to the run id whose ledger rows it is scored from; timing rows of the run ids
+    in own are left out, as a projection leaves them out. Spend and the usd recompute take every row."""
     import scan_key  # noqa: PLC0415
 
     c = _module()
+    run_of = run_of or {}
     seeds = report["seeds"]
     cost = report["cost"]
     pages = cost["pages"]
@@ -782,7 +802,8 @@ def assert_cost_and_time(checks: Checks, p: str, report: dict[str, Any], root: P
     checks.add(f"{p}AC-15 every ledger row's usd recomputes from its tokens and pricing.json", not off_price,
                f"rows {off_price[:5]}" if off_price else f"{len(calls)} rows")
 
-    def ledger(run_id: str) -> list[dict[str, Any]]:
+    def ledger(slot: str) -> list[dict[str, Any]]:
+        run_id = run_of.get(slot, slot)
         return [r for r in calls if r.get("run_id") == run_id and r.get("purpose") == "test" and r.get("seed") in seeds]
 
     per = cost["per_1000_pages"]
@@ -806,7 +827,7 @@ def assert_cost_and_time(checks: Checks, p: str, report: dict[str, Any], root: P
                "; ".join(wrong)[:150] if wrong else
                ", ".join(f"{r} {per[r]['usd']}" for r in ("vision-1", "vision-2", "ocr-model-1", "ocr-model-2")))
 
-    timing = read_jsonl(root / "timing.jsonl")
+    timing = [r for r in read_jsonl(root / "timing.jsonl") if r.get("run_id") not in own]
     regex_rows = [r for r in timing if r.get("kind") == "row" and r.get("stage") == "ocr_regex"
                   and r.get("pass") == "timed" and r.get("seed") in seeds]
     rx = per["ocr-regex-1"]
@@ -964,9 +985,10 @@ def table_blocks(md: str) -> list[list[str]]:
     return blocks
 
 
-def assert_drafts(checks: Checks, p: str, report: dict[str, Any], drafts: Path, phrase: str) -> None:
-    md_path, row_path = drafts / "report.md", drafts / "readme-row.md"
-    checks.add(f"{p}AC-29 --draft-dir wrote report.md and readme-row.md", md_path.is_file() and row_path.is_file(),
+def assert_drafts(checks: Checks, p: str, report: dict[str, Any], drafts: Path, phrase: str,
+                  names: tuple[str, str] = ("report.md", "readme-row.md")) -> None:
+    md_path, row_path = drafts / names[0], drafts / names[1]
+    checks.add(f"{p}AC-29 --draft-dir wrote {names[0]} and {names[1]}", md_path.is_file() and row_path.is_file(),
                str(drafts))
     if not (md_path.is_file() and row_path.is_file()):
         return
@@ -990,12 +1012,12 @@ def assert_drafts(checks: Checks, p: str, report: dict[str, Any], drafts: Path, 
         want = [f"`{run_id}`", *(short_text(o[m]) for m in ("field_accuracy", "coverage", "flag_precision",
                                                               "flag_recall"))]
         cell_ok &= cells == want
-    checks.add(f"{p}AC-29 readme-row.md: intro ('scans only', '{phrase}', 'folding on'), README header, 3 rows",
+    checks.add(f"{p}AC-29 {names[1]}: intro ('scans only', '{phrase}', 'folding on'), README header, 3 rows",
                intro_ok and rows_ok and cell_ok, lines[0][:150])
 
     tracked = subprocess.run(["git", "-C", str(REPO), "ls-files"], capture_output=True, text=True).stdout.splitlines()
-    held = [t for t in tracked if Path(t).name in ("report.md", "readme-row.md")]
-    checks.add(f"{p}AC-29 git ls-files lists no report.md or readme-row.md", not held, str(held) or "none")
+    held = [t for t in tracked if Path(t).name in names]
+    checks.add(f"{p}AC-29 git ls-files lists no {names[0]} or {names[1]}", not held, str(held) or "none")
 
     head = [ln for ln in section(md, "Headline").splitlines() if ln.startswith("- ")]
     entries = report["ranking"]["headline"]
@@ -1123,6 +1145,7 @@ def check_synthetic(checks: Checks) -> None:
         check_s2(checks, tree, scratch)
         check_variants(checks, tree, scratch)
         check_refusals(checks, c, tree, scratch)
+        synthetic_registry(checks, tree, scratch, text)
 
         drafts = scratch / "drafts-S"
         res = compare(*fixture_args(S, s, scratch / "drafts-S.json", "--draft-dir", drafts))
@@ -1504,6 +1527,227 @@ def check_refusals(checks: Checks, c: Any, tree: dict[str, Any], scratch: Path) 
            "error: per-case cross-check failed for vision-1 seed 42 folding on, case 7")
 
 
+def flip_byte(path: Path) -> None:
+    """Change one digit of the file, from its middle on."""
+    data = bytearray(path.read_bytes())
+    at = next(i for i in [*range(len(data) // 2, len(data)), *range(len(data))] if chr(data[i]).isdigit())
+    data[at] = ord("1") if data[at] != ord("1") else ord("2")
+    path.write_bytes(bytes(data))
+
+
+def synthetic_registry(checks: Checks, tree: dict[str, Any], scratch: Path, first_text: str) -> None:
+    """Every set id and every gt2 literal of this harness lives here (AC-5).
+
+    A syn set projected from tree S passes the later-set assertions, and each tampered copy fails its named
+    one. Then AC-9's cases 5, 6, 7 and 10 run in scratch clones of the repo, each failing its AC-6 assertion."""
+    import evidence_sets  # noqa: PLC0415
+
+    c = _module()
+    before = git(REPO, "status", "--porcelain").stdout
+
+    home = scratch / "registry-state"
+    pend = {"id": "syn", "report": f"{COMPARE_ROOT_REL}/report-syn.json",
+            "run_ids": {"vision": ["syn-vision-1"], "ocr_model": [], "ocr_regex": []}}
+    states = [set_state(home, pend)]
+    (home / COMPARE_ROOT_REL / "runs" / "syn-vision-1").mkdir(parents=True)
+    states.append(set_state(home, pend))
+    (home / pend["report"]).write_text("{}\n")
+    states.append(set_state(home, pend))
+    checks.add("registry: no runs/<id>/ is pending; runs without a report missing; a report present",
+               states == ["pending", "missing", "present"], ", ".join(states))
+
+    # syn: tree S's five runs copied under syn-* ids, its ledger rows copied with the syn stamp, timing rows
+    # for the syn ids that a projection must leave out, and the manifest's payment_terms given a full stop.
+    S, P = tree["S"], scratch / "syn"
+    shutil.copytree(S, P)
+    slots = {f"syn-{r}": r for r in RUN_IDS}
+    for rid, slot in slots.items():
+        shutil.copytree(P / "runs" / slot, P / "runs" / rid)
+    syn_sha = sha256_bytes(b"syn")
+    calls = read_jsonl(P / "calls.jsonl")
+    write_jsonl(P / "calls.jsonl", calls + [dict(r, run_id=f"syn-{r['run_id']}", compare_rules_sha256=syn_sha)
+                                            for r in calls if r.get("run_id") in RUN_IDS and r.get("purpose") == "test"])
+    timing = read_jsonl(P / "timing.jsonl")
+    write_jsonl(P / "timing.jsonl", timing + [dict(r, run_id=f"syn-{r['run_id']}", wall_s=r["wall_s"] + 9, load1=9.9)
+                                              for r in timing if r.get("kind") == "row" and r.get("run_id") in RUN_IDS])
+    manifest_path = P / str(tree["seed"]) / "manifest.json"
+    manifest = json.loads(manifest_path.read_text())
+    stopped = 0
+    for doc in manifest["documents"]:
+        terms = (doc.get("fields") or {}).get("payment_terms")
+        if terms and isinstance(terms.get("value"), str) and not terms["value"].endswith("."):
+            terms["value"] += "."
+            stopped += 1
+    manifest_path.write_text(json.dumps(manifest, indent=2))
+
+    syn = {"id": "syn", "slots": slots, "rules_sha256": syn_sha}
+    first_set = {"slots": {r: r for r in RUN_IDS}}
+    first = json.loads(first_text)
+    run_of = {slot: rid for rid, slot in slots.items()}
+    manifests = manifests_in(P, first["seeds"])
+    outcome, minus = payment_terms_outcome(P, run_of, manifests)
+    registered = [{"text": f"syn prediction {i}", "test": f"syn test {i}"} for i in (1, 2, 3)]
+    verdicts = prediction_verdicts(P, run_of, first_set["slots"], manifests, outcome, minus)
+    proj = copy.deepcopy(first)
+    proj.update({
+        "schema": "docmess-ocr-compare-syn/1",
+        "rules": {**first["rules"], "syn": {"predictions": registered}},
+        "rules_sha256": syn_sha,
+        "ledger_rules_sha256": [syn_sha],
+        "registration": {"id": "syn", "slots": slots, "prereg_commit": None, "tag": None},
+        "original": {"report_sha256": sha256_bytes(first_text.encode()), "results": first["results"],
+                     "ranking_headline": first["ranking"]["headline"]},
+        "payment_terms_outcome": outcome,
+        "wrong_by_field": wrong_by_field(P, run_of, manifests),
+        "predictions_vs_outcome": [{**r, "figures": {"detail": d}, "verdict": v} for r, (v, d) in zip(registered, verdicts)],
+    })
+    proj["cost"]["spend"] = c.spend(read_jsonl(P / "calls.jsonl"))
+    for pipe in SLOT_GROUPS:
+        proj["run_order"][pipe]["checked"] = True
+
+    def attempt(mutate: Callable[[dict[str, Any]], Any]) -> Checks:
+        variant = copy.deepcopy(proj)
+        mutate(variant)
+        sub = Checks("syn")
+        assert_projected(sub, "syn: ", syn, variant, first_set, first_text.encode(), P, P, None)
+        return sub
+
+    clean = attempt(lambda r: None)
+    checks.add("registry: a syn report projected from tree S passes every later-set assertion", not clean.failed,
+               f"{clean.failed[0][0]}: {clean.failed[0][2]}"[:150] if clean.failed else
+               f"{len(clean.results)} assertions; {stopped} payment_terms stopped; "
+               f"minus-stop {sum(o['matches_key_minus_stop'] for o in outcome.values())}; "
+               + " ".join(v for v, _ in verdicts))
+
+    def bump(path: list[Any], by: Any = 1) -> Callable[[dict[str, Any]], None]:
+        def mutate(r: dict[str, Any]) -> None:
+            node = r
+            for k in path[:-1]:
+                node = node[k]
+            node[path[-1]] = by if node.get(path[-1]) is None or isinstance(by, str) else node[path[-1]] + by
+        return mutate
+
+    flipped = {"held": "failed", "failed": "held"}
+    tampers = [
+        ("time differs", "AC-17 time equals", bump(["time", "gate", "waited_s"], 1.5)),
+        ("original results differ", "AC-17 original holds",
+         bump(["original", "results", "folding_on", "vision-1", "overall", "counts", "correct"])),
+        ("the first set's stamp in the ledger list", "AC-17 ledger_rules_sha256",
+         lambda r: r.update(ledger_rules_sha256=[first["rules_sha256"]])),
+        ("run_order unchecked", "AC-17 run_order", lambda r: r["run_order"]["vision"].update(checked=False)),
+        ("payment_terms_outcome +1", "AC-17 payment_terms_outcome", bump(["payment_terms_outcome", "vision-1", "other"])),
+        ("wrong_by_field +1", "AC-17 wrong_by_field", bump(["wrong_by_field", "ocr-model-1", "syn_field"])),
+        ("a verdict flipped", "AC-17 each predictions_vs_outcome",
+         lambda r: r["predictions_vs_outcome"][2].update(verdict=flipped[r["predictions_vs_outcome"][2]["verdict"]])),
+        ("the first set's schema", "AC-22 schema", lambda r: r.update(schema=SCHEMA_ID)),
+        ("a slot's cost off its run's ledger", "AC-15 AC-16 model run costs",
+         bump(["cost", "per_1000_pages", "vision-2", "usd"], 0.01)),
+    ]
+    for what, needle, mutate in tampers:
+        sub = attempt(mutate)
+        hit = [name for name, ok, _ in sub.results if not ok and needle in name]
+        checks.add(f"registry: syn tamper ({what}) fails '{needle}'", bool(hit),
+                   hit[0] if hit else f"failed instead: {[n for n, _, _ in sub.failed][:2]}")
+
+    # AC-9 cases 5, 6, 7 and 10, each in a scratch clone of the repo at HEAD.
+    head = git(REPO, "rev-parse", "HEAD").stdout.strip()
+
+    def clone(name: str) -> Path:
+        dest = scratch / name
+        git(scratch, "clone", "-q", "--no-checkout", str(REPO), str(dest))
+        git(dest, "checkout", "-q", "--detach", head)
+        return dest
+
+    def registry(repo: Path) -> list[dict[str, Any]]:
+        with patched(evidence_sets, "REGISTRY", repo / evidence_sets.REL):
+            return evidence_sets.load()
+
+    def append(repo: Path, entry: dict[str, Any], message: str, retire: str | None = None) -> None:
+        """Commit entry at the end of repo's registry; retire sets any current set's reproduce_at in the same
+        commit, the one change rule 5 allows, since rule 4 wants a current set last."""
+        path = repo / evidence_sets.REL
+        obj = json.loads(path.read_text())
+        for s in obj["sets"]:
+            if retire and s["reproduce_at"] is None:
+                s["reproduce_at"] = retire
+        obj["sets"].append(entry)
+        path.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n")
+        git(repo, "add", "-A")
+        git(repo, "-c", "user.name=check_ocr_compare", "-c", "user.email=check@invalid", "-c", "commit.gpgsign=false",
+            "-c", "core.hooksPath=/dev/null", "commit", "-q", "-m", message)
+
+    def entry(set_id: str, scorer: str, report: str, manifests_commit: str, reproduce_at: str | None) -> dict[str, Any]:
+        ids = {f"{set_id}-{r}": r for r in RUN_IDS}
+        return {"id": set_id, "scorer": scorer, "report": report, "rules_sha256": sha256_bytes(set_id.encode()),
+                "run_ids": {"vision": list(ids)[0:2], "ocr_model": list(ids)[2:4], "ocr_regex": list(ids)[4:5]},
+                "slots": ids, "manifests_commit": manifests_commit,
+                "combined_manifests_sha256": real_first["combined_manifests_sha256"],
+                "prereg_commit": None, "guarded_commit": None, "reproduce_at": reproduce_at}
+
+    def case(n: int, what: str, repo: Path, s: dict[str, Any], needle: str, control: bool) -> None:
+        work = scratch / f"case{n}"
+        ok_before = True
+        if control:
+            sub = Checks(n)
+            (work / "control").mkdir(parents=True)
+            reproduce(sub, repo, s, work / "control", announce=False)
+            ok_before = not sub.failed
+        tamper_step[n](repo, s)
+        sub = Checks(n)
+        (work / "tampered").mkdir(parents=True)
+        reproduce(sub, repo, s, work / "tampered", announce=False)
+        hit = [name for name, ok, _ in sub.failed if needle in name]
+        checks.add(f"registry: AC-9 case {n} ({what}) fails '{needle}'", ok_before and bool(hit),
+                   (hit[0] if hit else f"failed instead: {[x for x, _, _ in sub.failed][:2]}")
+                   + ("" if ok_before else "; the untampered control failed too"))
+
+    def newline(path: Path) -> None:
+        with path.open("a") as fh:
+            fh.write("\n")
+
+    real_first = registry(REPO)[0]
+    tamper_step: dict[int, Callable[[Path, dict[str, Any]], Any]] = {
+        5: lambda repo, s: flip_byte(repo / s["report"]),
+        6: lambda repo, s: flip_byte(repo / s["report"]),
+        7: lambda repo, s: newline(repo / COMPARE_REL),
+        10: lambda repo, s: None,
+    }
+
+    r5 = clone("clone-case5")
+    case(5, f"one byte of {real_first['report']} changed", r5, registry(r5)[0], "regenerates", control=True)
+
+    # Case 6 tampers with the current set's report. Before one is registered, a stub gt2 set stands in; a
+    # registered one without a report yet (pending, or runs but no report) gets a stub scorer and report.
+    r6 = clone("clone-case6")
+    live = next((s for s in registry(r6) if s["reproduce_at"] is None), None)
+    key = git(r6, "log", "-1", "--no-merges", "--format=%H", "HEAD", "--", CORPUS_REL).stdout.strip()
+    target = live or entry("gt2", "scripts/compare_gt2.py", f"{COMPARE_ROOT_REL}/report-gt2.json", key, None)
+    if live is None or not (r6 / live["report"]).is_file():
+        (r6 / target["scorer"]).write_text(
+            "import argparse, pathlib\nap = argparse.ArgumentParser()\nap.add_argument('--out', type=pathlib.Path)\n"
+            "ap.add_argument('--draft-dir', type=pathlib.Path)\nap.parse_args().out.write_text('{\"stub\": 1234}\\n')\n")
+        (r6 / target["report"]).write_text('{"stub": 1234}\n')
+    if live is None:
+        append(r6, target, "Register a stub gt2 set")
+    s6 = registry(r6)[-1]
+    case(6, f"one byte of {Path(s6['report']).name} changed", r6, s6, "regenerates", control=True)
+
+    r7 = clone("clone-case7")
+    case(7, f"a newline appended to {COMPARE_REL}", r7, registry(r7)[0], "scorer equality", control=False)
+
+    r10 = clone("clone-case10")
+    other = git(r10, "rev-parse", f"{real_first['manifests_commit']}^").stdout.strip()
+    shutil.copyfile(r10 / real_first["report"], r10 / COMPARE_ROOT_REL / "report-case10.json")
+    append(r10, entry("case10", real_first["scorer"], f"{COMPARE_ROOT_REL}/report-case10.json", other, head),
+           "Register a set whose reproduce_at has another corpus-ocr", retire=head)
+    case(10, "reproduce_at's corpus-ocr differs from manifests_commit's", r10, registry(r10)[-1],
+         "AC-6: case10 scored on its own manifests", control=False)
+
+    after = git(REPO, "status", "--porcelain").stdout
+    checks.add("registry: AC-9 the real tree's git status --porcelain is unchanged", after == before,
+               f"{len(before.splitlines())} lines before, {len(after.splitlines())} after")
+
+
 # ----- manifests
 
 
@@ -1576,65 +1820,349 @@ def check_manifests(checks: Checks) -> None:
 # ----- report
 
 
-def check_report(checks: Checks) -> None:
-    if not REPORT.is_file():
-        checks.add("report.json exists", False, "no report.json yet")
-        return
+def git(root: Path, *args: str) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True)
+
+
+def sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def imports_of(path: Path) -> tuple[list[str], list[str]]:
+    """(forbidden modules imported, dynamic-import tokens) in one scorer's source."""
+    source = path.read_text()
+    imported = set()
+    for node in ast.walk(ast.parse(source)):
+        if isinstance(node, ast.Import):
+            imported.update(a.name.split(".")[0] for a in node.names)
+        elif isinstance(node, ast.ImportFrom):
+            imported.add((node.module or "").split(".")[0])
+    return sorted(imported & FORBIDDEN_IMPORTS), [t for t in ("__import__(", "importlib") if t in source]
+
+
+def set_state(repo: Path, s: dict[str, Any]) -> str:
+    """present (its report exists), pending (no runs/<id>/ and no report), or missing (runs but no report)."""
+    import evidence_sets  # noqa: PLC0415
+
+    if (repo / s["report"]).is_file():
+        return "present"
+    runs = repo / COMPARE_ROOT_REL / "runs"
+    return "missing" if any((runs / rid).is_dir() for rid in evidence_sets.run_ids(s)) else "pending"
+
+
+def reproduce(checks: Checks, repo: Path, s: dict[str, Any], scratch: Path, announce: bool) -> tuple[Path, Path] | None:
+    """AC-6 for one set with a report: score it on its own manifests and hold the output to repo's report bytes.
+
+    A set with reproduce_at is scored in a scratch clone at that commit, the current set in repo itself.
+    Returns (the tree it was scored in, its drafts directory), or None when an assertion stopped it before
+    or during the scorer call."""
+    p = f"report {s['id']}: "
+    tree = repo
+    if s["reproduce_at"]:
+        tree = scratch / f"clone-{s['id']}"
+        made = git(scratch, "clone", "-q", "--no-checkout", str(repo), str(tree))
+        if made.returncode == 0:
+            made = git(tree, "checkout", "-q", "--detach", s["reproduce_at"])
+        checks.add(f"{p}AC-6 a scratch git clone --no-checkout is checked out at {s['reproduce_at'][:7]}",
+                   made.returncode == 0, first_line(made.stderr) or tree.name)
+        if made.returncode:
+            return None
+        files = list(dict.fromkeys([s["scorer"], COMPARE_REL]))
+        differ = [rel for rel in files if not (tree / rel).is_file() or not (repo / rel).is_file()
+                  or (tree / rel).read_bytes() != (repo / rel).read_bytes()]
+        checks.add(f"{p}AC-6 scorer equality: the clone's {' and '.join(files)} equal HEAD's",
+                   not differ, f"differ: {differ}" if differ else "byte for byte")
+        if differ:
+            return None
+    here = git(tree, "rev-parse", f"HEAD:{CORPUS_REL}").stdout.strip()
+    want = git(repo, "rev-parse", f"{s['manifests_commit']}:{CORPUS_REL}").stdout.strip()
+    dirty = git(tree, "status", "--porcelain", "--", CORPUS_REL).stdout
+    row = f"AC-6: {s['id']} scored on its own manifests"
+    ok = bool(here) and here == want and not dirty
+    checks.add(row, ok, f"HEAD:{CORPUS_REL} {here[:12] or 'absent'}, {s['manifests_commit'][:7]}:{CORPUS_REL} "
+                        f"{want[:12] or 'absent'}, status {first_line(dirty) if dirty else 'clean'}")
+    if not ok:
+        return None
+    if announce:
+        print(row)
+    out, drafts = scratch / f"{s['id']}.json", scratch / f"drafts-{s['id']}"
+    res = subprocess.run([sys.executable, str(tree / s["scorer"]), "--out", str(out), "--draft-dir", str(drafts)],
+                         capture_output=True, text=True, cwd=tree)
+    committed = (repo / s["report"]).read_bytes()
+    regenerated = out.read_bytes() if res.returncode == 0 and out.is_file() else b""
+    checks.add(f"{p}AC-6 {s['scorer']} regenerates {s['report']} byte for byte", regenerated == committed,
+               f"exit {res.returncode} {first_line(res.stderr)}" if res.returncode else
+               f"{len(committed)} bytes" if regenerated == committed else
+               f"{len(regenerated)} bytes regenerated, {len(committed)} committed")
+    return (tree, drafts) if res.returncode == 0 else None
+
+
+def manifests_in(corpus_root: Path, seeds: list[int]) -> dict[int, dict]:
+    return {seed: json.loads((corpus_root / str(seed) / "manifest.json").read_text()) for seed in seeds}
+
+
+def assert_first(checks: Checks, p: str, s: dict[str, Any], report: dict[str, Any], tree: Path, drafts: Path) -> None:
+    """The first set's report: compare_ocr.py's own RULES, structure, cost, time and drafts, on the tree it was
+    scored in."""
     c = _module()
+    canonical = hashlib.sha256(json.dumps(c.RULES, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    checks.add(f"{p}rules_sha256 is the registry's and the module's RULES, with no amendments",
+               report["rules_sha256"] == canonical == s["rules_sha256"] and report["amendments"] == c.AMENDMENTS,
+               f"{report['rules_sha256']} amendments {len(report['amendments'])}")
+    checks.add(f"{p}AC-36 every ledger stamp is the current RULES or an amended one",
+               set(report["ledger_rules_sha256"]) <= {canonical} | {a["from"] for a in c.AMENDMENTS}
+               and report["ledger_rules_sha256"], str(report["ledger_rules_sha256"]))
+    checks.add(f"{p}AC-37 run_order checked true for both model pipelines",
+               all(report["run_order"][x]["checked"] is True for x in SLOT_GROUPS),
+               str({x: o["checked"] for x, o in report["run_order"].items()}))
+    corpus_root = tree / CORPUS_REL
+    assert_structure(checks, p, report, manifests_in(corpus_root, report["seeds"]))
+    assert_cost_and_time(checks, p, report, tree / COMPARE_ROOT_REL, corpus_root)
+    assert_drafts(checks, f"{p}drafts ", report, drafts, f"{len(report['seeds'])} test seeds")
+
+
+# A later set's report is the first set's scorer run on a projection (runs/<slot>/ holding the set's run),
+# plus the keys below. Everything here reads only the registry entry, its slots and the report.
+
+_SCORED: dict[tuple[str, str], tuple[list[dict[str, Any]], list[dict[str, Any]]]] = {}
+
+
+def scored(path: Path, manifest: dict[str, Any]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """(the run file's records, reconcile.score's field rows), folding on, memoised on both inputs' bytes."""
+    import reconcile  # noqa: PLC0415
+
+    raw = path.read_bytes()
+    key = (sha256_bytes(raw), sha256_bytes(json.dumps(manifest, sort_keys=True).encode()))
+    if key not in _SCORED:
+        data = json.loads(raw)
+        records = data["documents"] if isinstance(data, dict) else data
+        _SCORED[key] = (records, reconcile.score(manifest, copy.deepcopy(records))["fields"])
+    return _SCORED[key]
+
+
+def payment_terms_outcome(root: Path, run_of: dict[str, str], manifests: dict[int, dict]
+                          ) -> tuple[dict[str, dict[str, int]], dict[str, list[tuple[int, str]]]]:
+    """Per slot, folding on: over the scanned documents whose manifest declares payment_terms, one row per
+    document with a record in the run's <seed>.json (its first, in file order). Also the (seed, document_id)
+    rows counted in matches_key_minus_stop, for prediction 2."""
+    import reconcile  # noqa: PLC0415
     import scan_key  # noqa: PLC0415
 
-    committed = REPORT.read_bytes()
-    report = json.loads(committed)
+    outcome: dict[str, dict[str, int]] = {}
+    minus: dict[str, list[tuple[int, str]]] = {}
+    for slot, rid in run_of.items():
+        counts = dict.fromkeys(OUTCOME_KEYS, 0)
+        minus[slot] = []
+        for seed, manifest in sorted(manifests.items()):
+            records, _ = scored(root / "runs" / rid / f"{seed}.json", manifest)
+            first_record: dict[str, dict[str, Any]] = {}
+            for record in records:
+                first_record.setdefault(record.get("document_id"), record)
+            for e in scan_key.scan_only(manifest):
+                if not e["document_id"] or "payment_terms" not in e["fields"] or e["document_id"] not in first_record:
+                    continue
+                key = e["fields"]["payment_terms"]["value"]
+                produced = (first_record[e["document_id"]].get("fields") or {}).get("payment_terms")
+                value = produced.get("value") if isinstance(produced, dict) else produced
+                if value is not None and reconcile.matches(key, value):
+                    counts["matches_key"] += 1
+                elif (value is not None and isinstance(key, str) and key.endswith(".")
+                      and reconcile.matches(key[:-1], value)):
+                    counts["matches_key_minus_stop"] += 1
+                    minus[slot].append((seed, e["document_id"]))
+                else:
+                    counts["other"] += 1
+                counts["n"] += 1
+        outcome[slot] = counts
+    return outcome, minus
+
+
+def wrong_by_field(root: Path, run_of: dict[str, str], manifests: dict[int, dict]) -> dict[str, dict[str, int]]:
+    """Per slot, folding on, scans only: wrong + hallucinated per field, for every field with at least one."""
+    import scan_key  # noqa: PLC0415
+
+    out: dict[str, dict[str, int]] = {}
+    for slot, rid in run_of.items():
+        tally: dict[str, int] = {}
+        for seed, manifest in sorted(manifests.items()):
+            scans = {e["document_id"] for e in scan_key.scan_only(manifest) if e["document_id"]}
+            for row in scored(root / "runs" / rid / f"{seed}.json", manifest)[1]:
+                if row["document_id"] in scans and row["outcome"] in ("wrong", "hallucinated"):
+                    tally[row["field"]] = tally.get(row["field"], 0) + 1
+        out[slot] = dict(sorted(tally.items()))
+    return out
+
+
+def prediction_verdicts(root: Path, run_of: dict[str, str], first_of: dict[str, str], manifests: dict[int, dict],
+                        outcome: dict[str, dict[str, int]], minus: dict[str, list[tuple[int, str]]]
+                        ) -> list[tuple[str, str]]:
+    """The three registered Tests, restated, each as (held or failed, the figures behind it)."""
+    pairs = [(root / "runs" / run_of[REGEX_SLOT] / f"{seed}{suffix}", root / "runs" / first_of[REGEX_SLOT] / f"{seed}{suffix}")
+             for seed in sorted(manifests) for suffix in RUN_FILE_SUFFIXES]
+    equal = sum(1 for a, b in pairs if a.is_file() and b.is_file() and a.read_bytes() == b.read_bytes())
+    held1 = equal == len(pairs) and outcome[REGEX_SLOT]["matches_key"] == 0
+
+    model = [*SLOT_GROUPS["vision"], *SLOT_GROUPS["ocr-model"]]
+    not_wrong = []
+    for slot in model:
+        for seed, doc in minus[slot]:
+            rows = scored(root / "runs" / run_of[slot] / f"{seed}.json", manifests[seed])[1]
+            cls = next((r["outcome"] for r in rows if r["document_id"] == doc and r["field"] == "payment_terms"), None)
+            if cls != "wrong":
+                not_wrong.append(f"{slot} {seed}/{doc} {cls}")
+
+    stops = {slot: outcome[slot]["matches_key_minus_stop"] for slot in model}
+    held3 = min(stops[x] for x in SLOT_GROUPS["vision"]) > max(stops[x] for x in SLOT_GROUPS["ocr-model"])
+    verdict = {True: "held", False: "failed"}
+    return [
+        (verdict[held1], f"{equal}/{len(pairs)} file pairs equal, matches_key {outcome[REGEX_SLOT]['matches_key']}"),
+        (verdict[not not_wrong], f"{sum(len(minus[x]) for x in model)} minus-stop values, not wrong {not_wrong[:2]}"),
+        (verdict[held3], " ".join(f"{x} {n}" for x, n in stops.items())),
+    ]
+
+
+def assert_projected(checks: Checks, p: str, s: dict[str, Any], report: dict[str, Any], first: dict[str, Any],
+                     first_bytes: bytes, root: Path, corpus_root: Path, drafts: Path | None) -> None:
+    """AC-17 and AC-18 for a set after the first. drafts None skips the draft assertions."""
+    try:
+        _assert_projected(checks, p, s, report, first, first_bytes, root, corpus_root, drafts)
+    except (KeyError, TypeError, ValueError, IndexError, AttributeError) as exc:
+        checks.add(f"{p}the report has every key the later-set assertions read", False,
+                   f"{type(exc).__name__}: {exc}"[:150])
+
+
+def _assert_projected(checks: Checks, p: str, s: dict[str, Any], report: dict[str, Any], first: dict[str, Any],
+                      first_bytes: bytes, root: Path, corpus_root: Path, drafts: Path | None) -> None:
+    run_of = {slot: rid for rid, slot in s["slots"].items()}
+    first_of = {slot: rid for rid, slot in first["slots"].items()}
+    first_report = json.loads(first_bytes)
+    seeds = report["seeds"]
+    one_to_one = len(run_of) == len(s["slots"]) and sorted(run_of) == sorted(first_of) == sorted(RUN_IDS)
+    checks.add(f"{p}its slots map its run ids one to one onto the first set's", one_to_one,
+               ", ".join(f"{rid} as {slot}" for rid, slot in s["slots"].items())[:150])
+    if not one_to_one:
+        return
+    reg = report["registration"]
+    checks.add(f"{p}registration names the set and its slots; rules_sha256 is the registry's",
+               reg["id"] == s["id"] and reg["slots"] == s["slots"] and report["rules_sha256"] == s["rules_sha256"],
+               f"{reg['id']} {report['rules_sha256']}")
+
+    manifests = manifests_in(corpus_root, seeds)
+    assert_structure(checks, p, report, manifests, schema=f"docmess-ocr-compare-{s['id']}/1")
+    assert_cost_and_time(checks, p, report, root, corpus_root, run_of, frozenset(run_of.values()))
+
+    checks.add(f"{p}AC-17 time equals the first set's report's", report["time"] == first_report["time"],
+               f"vision median {report['time']['per_page']['vision']['wall_s']['median']}")
+    original = report["original"]
+    checks.add(f"{p}AC-17 original holds the first report's sha256, results and ranking headline",
+               sorted(original) == ORIGINAL_KEYS and original["report_sha256"] == sha256_bytes(first_bytes)
+               and original["results"] == first_report["results"]
+               and original["ranking_headline"] == first_report["ranking"]["headline"],
+               f"{sorted(original)} {str(original.get('report_sha256'))[:12]}")
+    checks.add(f"{p}AC-17 ledger_rules_sha256 is exactly the set's rules_sha256",
+               report["ledger_rules_sha256"] == [s["rules_sha256"]], str(report["ledger_rules_sha256"]))
+    checks.add(f"{p}AC-17 run_order checked true for both model pipelines",
+               all(report["run_order"][x]["checked"] is True for x in SLOT_GROUPS),
+               str({x: o["checked"] for x, o in report["run_order"].items()}))
+
+    outcome, minus = payment_terms_outcome(root, run_of, manifests)
+    checks.add(f"{p}AC-17 payment_terms_outcome recomputes from the run files and the set's manifests",
+               report["payment_terms_outcome"] == outcome,
+               ", ".join(f"{x} {o['matches_key']}/{o['matches_key_minus_stop']}/{o['other']}" for x, o in outcome.items()))
+    wrong = wrong_by_field(root, run_of, manifests)
+    checks.add(f"{p}AC-17 wrong_by_field recomputes (wrong + hallucinated per field, scans, folding on)",
+               report["wrong_by_field"] == wrong,
+               ", ".join(f"{x} {sum(w.values())}" for x, w in wrong.items()))
+    registered = report["rules"][s["id"]]["predictions"]
+    given = report["predictions_vs_outcome"]
+    verdicts = prediction_verdicts(root, run_of, first_of, manifests, outcome, minus)
+    bad = [i for i, (e, r, (v, _)) in enumerate(zip(given, registered, verdicts), 1)
+           if e["text"] != r["text"] or e["test"] != r["test"] or e["verdict"] != v]
+    checks.add(f"{p}AC-17 each predictions_vs_outcome entry is its registered prediction and Test, verdict recomputed",
+               len(given) == len(registered) == len(verdicts) and not bad,
+               ((f"bad {bad}; " if bad else "")
+                + "; ".join(f"{i} {v}: {d}" for i, (v, d) in enumerate(verdicts, 1)))[:150])
+    if drafts is None:
+        return
+
+    names = (f"report-{s['id']}.md", f"readme-row-{s['id']}.md")
+    assert_drafts(checks, f"{p}drafts ", report, drafts, f"{len(seeds)} test seeds", names)
+    held = DOCS_DRAFT / s["id"]
+    checks.add(f"{p}AC-18 {names[0]} and {names[1]} are in $DOCMESS_DOCS_DRAFT/{s['id']}/",
+               all((held / n).is_file() for n in names), str(held))
+    added = git(REPO, "diff", "--name-only", "--diff-filter=A", first["reproduce_at"] or "HEAD", "HEAD", "--",
+                *MD_PATHS).stdout.split() + git(REPO, "ls-files", "--others", "--", *MD_PATHS).stdout.split()
+    checks.add(f"{p}AC-18 no *.md is added under scorecard/ or docs/", not added, str(added[:3]) or "none")
+
+
+def check_report(checks: Checks) -> None:
+    import evidence_sets  # noqa: PLC0415
+
+    try:
+        sets = evidence_sets.load()
+    except SystemExit as exc:
+        checks.add("report: evidence_sets.load() accepts the registry", False, first_line(str(exc)))
+        return
+    first = sets[0]
+    base = first["reproduce_at"]
+    if base:
+        diff = git(REPO, "diff", "--name-only", base, "--", first["scorer"], first["report"])
+        checks.add(f"report: AC-10 {first['scorer']} and {first['report']} equal {base[:7]}",
+                   diff.returncode == 0 and not diff.stdout.strip(), first_line(diff.stdout + diff.stderr) or "empty diff")
+    for scorer in dict.fromkeys([COMPARE_REL, *(s["scorer"] for s in sets)]):
+        if not (REPO / scorer).is_file():
+            checks.add(f"report: AC-28 {scorer} exists", False, "a registered scorer is missing")
+            continue
+        bad, dynamic = imports_of(REPO / scorer)
+        checks.add(f"report: AC-28 {scorer} imports no network or container module, and nothing dynamically",
+                   not bad and not dynamic, f"{bad} {dynamic}")
+
     scratch = Path(tempfile.mkdtemp(prefix="docmess-ocr-compare-report-"))
     try:
-        drafts = scratch / "drafts"
-        res = compare("--out", scratch / "report.json", "--draft-dir", drafts)
-        regenerated = (scratch / "report.json").read_bytes() if res.returncode == 0 else b""
-        checks.add("report: compare_ocr.py on the committed outputs regenerates report.json byte for byte",
-                   res.returncode == 0 and regenerated == committed,
-                   f"exit {res.returncode} {first_line(res.stderr)}" if res.returncode else f"{len(committed)} bytes")
-        checks.add("report: set is test and the seeds are 31001-31006 and 31008-31011",
-                   report["set"] == "test" and report["seeds"] == sorted(TEST_SEEDS), f"{report['set']} {report['seeds']}")
-        canonical = hashlib.sha256(json.dumps(c.RULES, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
-        checks.add("report: rules_sha256 matches the module's RULES, with no amendments",
-                   report["rules_sha256"] == canonical and report["amendments"] == c.AMENDMENTS,
-                   f"{report['rules_sha256']} amendments {len(report['amendments'])}")
-        checks.add("report: AC-36 every ledger stamp is the current RULES or an amended one",
-                   set(report["ledger_rules_sha256"]) <= {canonical} | {a["from"] for a in c.AMENDMENTS}
-                   and report["ledger_rules_sha256"], str(report["ledger_rules_sha256"]))
-        checks.add("report: AC-37 run_order checked true for both model pipelines",
-                   all(report["run_order"][p]["checked"] is True for p in ("vision", "ocr-model")),
-                   str({p: o["checked"] for p, o in report["run_order"].items()}))
+        first_path = REPO / first["report"]
+        first_bytes = first_path.read_bytes() if first_path.is_file() else b""
+        scanned: list[Path] = [OCR_COMPARE / "calls.jsonl"]
+        for s in sets:
+            p = f"report {s['id']}: "
+            state = set_state(REPO, s)
+            if state == "pending":
+                checks.add(f"{p}pending (no runs/<id>/ and no report yet)", True, ", ".join(evidence_sets.run_ids(s)))
+                continue
+            if state == "missing":
+                checks.add(f"{p}{s['report']} exists", False, "its runs/ directories exist but its report does not")
+                continue
+            scanned.append(REPO / s["report"])
+            done = reproduce(checks, REPO, s, scratch, announce=True)
+            if done is None:
+                continue
+            tree, drafts = done
+            scanned += sorted(drafts.glob("*.md"))
+            report = json.loads((REPO / s["report"]).read_bytes())
+            checks.add(f"{p}set is test and the seeds are 31001-31006 and 31008-31011",
+                       report["set"] == "test" and report["seeds"] == sorted(TEST_SEEDS),
+                       f"{report['set']} {report['seeds']}")
+            if s is first:
+                assert_first(checks, p, s, report, tree, drafts)
+            else:
+                assert_projected(checks, p, s, report, first, first_bytes, tree / COMPARE_ROOT_REL,
+                                 tree / CORPUS_REL, drafts)
 
-        source = COMPARE.read_text()
-        imported = set()
-        for node in ast.walk(ast.parse(source)):
-            if isinstance(node, ast.Import):
-                imported.update(a.name.split(".")[0] for a in node.names)
-            elif isinstance(node, ast.ImportFrom):
-                imported.add((node.module or "").split(".")[0])
-        dynamic = [t for t in ("__import__(", "importlib") if t in source]
-        checks.add("report: AC-28 compare_ocr.py imports no network or container module, and nothing dynamically",
-                   not imported & FORBIDDEN_IMPORTS and not dynamic, f"{sorted(imported & FORBIDDEN_IMPORTS)} {dynamic}")
-
-        manifests = scan_key.load_test_manifests(OCR_ROOT, require_committed=True)
-        assert_structure(checks, "report: ", report, manifests)
-        assert_cost_and_time(checks, "report: ", report, OCR_COMPARE, OCR_ROOT)
-
-        if res.returncode == 0:
-            assert_drafts(checks, "report: drafts ", report, drafts, "10 test seeds")
-        tamper = compare("--draft-dir", "scorecard/x", "--out", scratch / "x.json")
-        checks.add("report: --draft-dir scorecard/x exits 1 and creates nothing",
-                   tamper.returncode == 1 and not (REPO / "scorecard" / "x").exists(), first_line(tamper.stderr))
+        for scorer in dict.fromkeys(s["scorer"] for s in sets):
+            if not (REPO / scorer).is_file():
+                continue
+            tamper = subprocess.run([sys.executable, str(REPO / scorer), "--draft-dir", "scorecard/x",
+                                     "--out", str(scratch / "x.json")], capture_output=True, text=True, cwd=REPO)
+            checks.add(f"report: {scorer} --draft-dir scorecard/x exits 1 and creates nothing",
+                       tamper.returncode == 1 and not (REPO / "scorecard" / "x").exists()
+                       and not (scratch / "x.json").exists(), first_line(tamper.stderr))
 
         needles = ["sk-ant", "ANTHROPIC_API_KEY="]
         if ENV_FILE.is_file():
             needles += [ln.strip() for ln in ENV_FILE.read_text().splitlines() if ln.strip()]
-        scanned = [REPORT, OCR_COMPARE / "calls.jsonl", *sorted(drafts.glob("*.md"))]
         if DOCS_DRAFT.is_dir():
-            scanned += sorted(p for p in DOCS_DRAFT.rglob("*") if p.is_file())
-        leaks = [p.name for p in scanned if p.is_file() and any(n in p.read_text(errors="replace") for n in needles)]
-        checks.add("report: AC-23 no key, key assignment or .env line in the report, ledger or drafts", not leaks,
+            scanned += sorted(x for x in DOCS_DRAFT.rglob("*") if x.is_file())
+        leaks = [x.name for x in scanned if x.is_file() and any(n in x.read_text(errors="replace") for n in needles)]
+        checks.add("report: AC-23 no key, key assignment or .env line in the reports, ledger or drafts", not leaks,
                    f"found in {leaks}" if leaks else f"{len(scanned)} files, {len(needles)} needles")
     finally:
         shutil.rmtree(scratch, ignore_errors=True)
