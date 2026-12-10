@@ -1,0 +1,73 @@
+{
+  "run_id": "gt2-ocr-model-1",
+  "pipeline": "ocr_model",
+  "purpose": "test",
+  "seeds": [
+    31001,
+    31002,
+    31003,
+    31004,
+    31005,
+    31006,
+    31008,
+    31009,
+    31010,
+    31011
+  ],
+  "started_at": "2026-12-10T07:43:45.731Z",
+  "finished_at": "2026-12-10T08:17:55.238Z",
+  "git_head": "539ebfaec09e3fc4bb865e0520d093bed77b65cd",
+  "manifests_commit": "e094d7ec417b0e67bf781fb1c75c83cb823090db",
+  "compare_rules_sha256": "1845b1263427f19ce6610477a1f3b60259053785449d63cbd4f54e96f4297340",
+  "compare_rules_commit": "539ebfaec09e3fc4bb865e0520d093bed77b65cd",
+  "guarded_commit": "539ebfaec09e3fc4bb865e0520d093bed77b65cd",
+  "rehearsal_commit": "10b7b5c0d3e48555748cd72400adb9093ac1730a",
+  "guarded_changes_after_rehearsal": [
+    "scorecard/ocr-compare/evidence-sets.json",
+    "scripts/evidence_sets.py",
+    "scripts/ocr_preflight.py"
+  ],
+  "thresholds_sha256": "de28804139a78111c48e2dd80aadd9fec215d3306e0fc38e04823c77353bd5f2",
+  "pixel_reference_sha256": "390669419bf3f14beb89dce7f0e621aca6ab9fe6ec06b0e4126acd29ecc86831",
+  "prompt_sha256s": {
+    "ocr-model-system.md": "dbd0b687811cc7a3412ec44dd524df61279dc3a80d747876118f338f775bb15b",
+    "ocr-model-user.txt": "f30df991951ea42bf1ca1fa1f1027af697b53a9a8df01245eafe930aac035f65"
+  },
+  "image_id": "sha256:d5d7c95cfda7252efe70bb52bcd93b7b0909a9ec11dbb1422e25f8e142cd9e4d",
+  "model_requested": "claude-sonnet-5-5",
+  "models_returned": [
+    "claude-sonnet-5-5"
+  ],
+  "params": {
+    "max_tokens": 4096,
+    "temperature": "default",
+    "thinking": null,
+    "cache_control": "ephemeral",
+    "max_attempts": 8,
+    "backoff": "retry-after, else min(300, 5*2^(k-1)) s + up to 1 s jitter",
+    "repair_turns": 1,
+    "client": {
+      "max_retries": 0,
+      "timeout": 300
+    }
+  },
+  "sdk": {
+    "anthropic": "2.18.0",
+    "httpx": null,
+    "pydantic": "2.14.4"
+  },
+  "counts": {
+    "pages": 220,
+    "records": 220,
+    "failures_by_kind": {},
+    "repairs": 0,
+    "retried_attempts": 0,
+    "resumed": 0
+  },
+  "disclosures": [
+    "one API call per page (plus at most one repair turn), not the Cowork fan-out with classification",
+    "document_type, document_id and the envelope are stamped from the manifest for every pipeline",
+    "prompt caching was on for the system prompt; usd is the cached cost; the uncached cost is recomputable from the four token columns and pricing.json",
+    "guarded files changed after the fixture rehearsal (commit R): scorecard/ocr-compare/evidence-sets.json, scripts/evidence_sets.py, scripts/ocr_preflight.py"
+  ]
+}

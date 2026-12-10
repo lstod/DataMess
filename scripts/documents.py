@@ -544,7 +544,7 @@ def build_invoice(
         "net_amount": declare(net, at_totals, note=locale_note),
         "tax_amount": declare(tax, at_totals, note=locale_note),
         "total_due": declare(total_due, at_totals, note=locale_note),
-        "payment_terms": declare(STANDARD_TERMS, "page 1, below the totals block"),
+        "payment_terms": declare(f"{STANDARD_TERMS}.", "page 1, below the totals block"),
     }
 
     cases: list[int] = []

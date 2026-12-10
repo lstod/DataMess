@@ -1,0 +1,1503 @@
+[
+  {
+    "source_file": "scan_20260814_113255.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-0739",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-0739",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 5 at x=1310 y=379 px (label 'Invoice number')"
+      },
+      "client_name": {
+        "value": "Calderstone Municipal Collective",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=163 y=436 px (label 'BILL TO')"
+      },
+      "engagement_ref": {
+        "value": "SOW-2025-006",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=1306 y=411 px (label 'Engagement')"
+      },
+      "purchase_order": {
+        "value": "PO-AS617",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 7 at x=1364 y=447 px (label 'Purchase order')"
+      },
+      "billing_period": {
+        "value": "2026-06",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 8 at x=1357 y=489 px (label 'Billing period')"
+      },
+      "issue_date": {
+        "value": "2026-07-04",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 9 at x=1333 y=525 px (label 'Issue date')"
+      },
+      "due_date": {
+        "value": "2026-08-03",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 10 at x=1299 y=561 px (label 'Payment due')"
+      },
+      "subtotal": {
+        "value": null,
+        "confidence": "unreadable",
+        "reason": "not found on page"
+      },
+      "retainer_credit": {
+        "value": "-2211.09",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 16 at x=1373 y=950 px (label 'Less retainer applied on account')"
+      },
+      "net_amount": {
+        "value": "37230.83",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 17 at x=1368 y=1000 px (label 'Net')"
+      },
+      "tax_amount": {
+        "value": "7446.17",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 18 at x=1383 y=1050 px (label 'VAT at 20%')"
+      },
+      "total_due": {
+        "value": "44677.00",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 19 at x=1332 y=1111 px (label 'TOTAL DUE')"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 20 at x=338 y=1258 px (label 'Payment terms')"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_113997.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-0805",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-0805",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=1313 y=377 px (label 'Invoice number')"
+      },
+      "client_name": {
+        "value": "Alderwick Maritime Partners",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 7 at x=165 y=433 px (label 'BILL TO')"
+      },
+      "engagement_ref": {
+        "value": "SOW-2026-007",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 7 at x=1309 y=413 px (label 'Engagement')"
+      },
+      "purchase_order": {
+        "value": "PO-61238",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 25 at x=514 y=1409 px (label 'Please quote')"
+      },
+      "billing_period": {
+        "value": "2026-06",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 9 at x=1359 y=490 px (label 'Billing period')"
+      },
+      "issue_date": {
+        "value": "2026-07-08",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 10 at x=1335 y=527 px (label 'Issue date')"
+      },
+      "due_date": {
+        "value": "2026-08-07",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 11 at x=1301 y=563 px (label 'Payment due')"
+      },
+      "subtotal": {
+        "value": "18518.60",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 18 at x=1370 y=991 px (label 'Subtotal')"
+      },
+      "retainer_credit": {
+        "value": "-1828.60",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 19 at x=1374 y=1041 px (label 'Less retainer applied on account')"
+      },
+      "net_amount": {
+        "value": "16690.00",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 20 at x=1371 y=1091 px (label 'Net')"
+      },
+      "tax_amount": {
+        "value": "3338.00",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 21 at x=1384 y=1141 px (label 'VAT at 20%')"
+      },
+      "total_due": {
+        "value": "20028.00",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 22 at x=1334 y=1202 px (label 'TOTAL DUE')"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 23 at x=339 y=1345 px (label 'Payment terms')"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_114319.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-0816",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-0816",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=1313 y=381 px (label 'Invoice number')"
+      },
+      "client_name": {
+        "value": "Alderwick Maritime Partners",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 7 at x=165 y=436 px (label 'BILL TO')"
+      },
+      "engagement_ref": {
+        "value": "SOW-2026-007",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 7 at x=1309 y=418 px (label 'Engagement')"
+      },
+      "purchase_order": {
+        "value": "PO-41135",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 25 at x=514 y=1410 px (label 'Please quote')"
+      },
+      "billing_period": {
+        "value": "2026-07",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 9 at x=1367 y=490 px (label 'Billing period')"
+      },
+      "issue_date": {
+        "value": "2026-08-08",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 10 at x=1301 y=527 px (label 'Issue date')"
+      },
+      "due_date": {
+        "value": "2026-09-07",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 11 at x=1261 y=564 px (label 'Payment due')"
+      },
+      "subtotal": {
+        "value": "26129.15",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 18 at x=1368 y=992 px (label 'Subtotal')"
+      },
+      "retainer_credit": {
+        "value": "-4741.07",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 19 at x=1374 y=1037 px (label 'Less retainer applied on account')"
+      },
+      "net_amount": {
+        "value": "21388.08",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 20 at x=1369 y=1091 px (label 'Net')"
+      },
+      "tax_amount": {
+        "value": "4277.62",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 21 at x=1383 y=1141 px (label 'VAT at 20%')"
+      },
+      "total_due": {
+        "value": "25665.70",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 22 at x=1334 y=1202 px (label 'TOTAL DUE')"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 23 at x=339 y=1345 px (label 'Payment terms')"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_114551.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-0948",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-0948",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 15 at x=1327 y=392 px (label 'Invoice number')"
+      },
+      "client_name": {
+        "value": "Havelock Transit Trust",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 7 at x=180 y=426 px (label 'BILL TO')"
+      },
+      "engagement_ref": {
+        "value": "SOW-2026-009",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 16 at x=1322 y=424 px (label 'Engagement')"
+      },
+      "purchase_order": {
+        "value": "PO-75328",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 17 at x=1379 y=464 px (label 'Purchase order')"
+      },
+      "billing_period": {
+        "value": "2026-07",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 18 at x=1379 y=501 px (label 'Billing period')"
+      },
+      "issue_date": {
+        "value": "2026-08-04",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 19 at x=1312 y=536 px (label 'Issue date')"
+      },
+      "due_date": {
+        "value": "2026-09-03",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 20 at x=1271 y=572 px (label 'Payment due')"
+      },
+      "subtotal": {
+        "value": "45164.40",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 25 at x=1371 y=914 px (label 'Subtotal')"
+      },
+      "retainer_credit": {
+        "value": "-5554.40",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 26 at x=1377 y=962 px (label 'Less retainer applied on account')"
+      },
+      "net_amount": {
+        "value": "39610.00",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 27 at x=1371 y=1014 px (label 'Net')"
+      },
+      "tax_amount": {
+        "value": "7922.00",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 28 at x=1385 y=1054 px (label 'VAT at 20%')"
+      },
+      "total_due": {
+        "value": "47532.00",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 30 at x=1333 y=1125 px (label 'TOTAL DUE')"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 29 at x=336 y=1248 px (label 'Payment terms')"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_114816.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-0981",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-0981",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=1322 y=389 px (label 'Invoice number')"
+      },
+      "client_name": {
+        "value": "Alderwick Maritime Partners",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 7 at x=173 y=429 px (label 'BILL TO')"
+      },
+      "engagement_ref": {
+        "value": "SOW-2025-010",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 7 at x=1318 y=425 px (label 'Engagement')"
+      },
+      "purchase_order": {
+        "value": "PO-68287",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 24 at x=511 y=1361 px (label 'Please quote')"
+      },
+      "billing_period": {
+        "value": "2026-07",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 9 at x=1375 y=497 px (label 'Billing period')"
+      },
+      "issue_date": {
+        "value": "2026-07-13",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 10 at x=1343 y=533 px (label 'Issue date')"
+      },
+      "due_date": {
+        "value": "2026-08-12",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 11 at x=1309 y=569 px (label 'Payment due')"
+      },
+      "subtotal": {
+        "value": "55532.38",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 17 at x=1370 y=954 px (label 'Subtotal')"
+      },
+      "retainer_credit": {
+        "value": "-8069.75",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 18 at x=1376 y=1004 px (label 'Less retainer applied on account')"
+      },
+      "net_amount": {
+        "value": "47462.63",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 19 at x=1370 y=1055 px (label 'Net')"
+      },
+      "tax_amount": {
+        "value": "9492.52",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 20 at x=1384 y=1105 px (label 'VAT at 20%')"
+      },
+      "total_due": {
+        "value": "56955.15",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 21 at x=1334 y=1165 px (label 'TOTAL DUE')"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 22 at x=336 y=1295 px (label 'Payment terms')"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_115073.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1025",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1025",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=1325 y=391 px (label 'Invoice number')"
+      },
+      "client_name": {
+        "value": "Havelock Transit Trust",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 7 at x=178 y=427 px (label 'BILL TO')"
+      },
+      "engagement_ref": {
+        "value": "SOW-2026-011",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 7 at x=1320 y=426 px (label 'Engagement')"
+      },
+      "purchase_order": {
+        "value": "PO-33816",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 24 at x=510 y=1360 px (label 'Please quote')"
+      },
+      "billing_period": {
+        "value": "2026-06",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 9 at x=1369 y=499 px (label 'Billing period')"
+      },
+      "issue_date": {
+        "value": "2026-07-09",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 10 at x=1344 y=535 px (label 'Issue date')"
+      },
+      "due_date": {
+        "value": "2026-08-08",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 11 at x=1310 y=571 px (label 'Payment due')"
+      },
+      "subtotal": {
+        "value": "30365.78",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 17 at x=1371 y=945 px (label 'Subtotal')"
+      },
+      "retainer_credit": {
+        "value": "-5267.03",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 18 at x=1376 y=1006 px (label 'Less retainer applied on account')"
+      },
+      "net_amount": {
+        "value": "25098.75",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 19 at x=1370 y=1057 px (label 'Net')"
+      },
+      "tax_amount": {
+        "value": "5019.75",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 20 at x=1385 y=1107 px (label 'VAT at 20%')"
+      },
+      "total_due": {
+        "value": "30118.50",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 21 at x=1334 y=1167 px (label 'TOTAL DUE')"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 22 at x=336 y=1293 px (label 'Payment terms')"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_115376.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1421",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1421",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 5 at x=1323 y=389 px (label 'Invoice number')"
+      },
+      "client_name": {
+        "value": "Northfield Transit Corporation",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=176 y=429 px (label 'BILL TO')"
+      },
+      "engagement_ref": {
+        "value": "SOW-2025-016",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=1318 y=425 px (label 'Engagement')"
+      },
+      "purchase_order": {
+        "value": "PO-15175",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 22 at x=511 y=1317 px (label 'Please quote')"
+      },
+      "billing_period": {
+        "value": "2026-05",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 8 at x=1378 y=498 px (label 'Billing period')"
+      },
+      "issue_date": {
+        "value": "2026-06-07",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 9 at x=1335 y=533 px (label 'Issue date')"
+      },
+      "due_date": {
+        "value": "2026-07-07",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 10 at x=1343 y=569 px (label 'Payment due')"
+      },
+      "subtotal": {
+        "value": "23755.75",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 15 at x=1370 y=911 px (label 'Subtotal')"
+      },
+      "retainer_credit": {
+        "value": "-2726.92",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 16 at x=1376 y=961 px (label 'Less retainer applied on account')"
+      },
+      "net_amount": {
+        "value": "21028.83",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 17 at x=1370 y=1011 px (label 'Net')"
+      },
+      "tax_amount": {
+        "value": "4205.77",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 18 at x=1384 y=1061 px (label 'VAT at 20%')"
+      },
+      "total_due": {
+        "value": "25234.60",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 19 at x=1333 y=1121 px (label 'TOTAL DUE')"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 20 at x=336 y=1250 px (label 'Payment terms')"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_115639.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1432",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1432",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 10 at x=1221 y=592 px (label 'Invoice number')"
+      },
+      "client_name": {
+        "value": "Northfield Transit Corporation",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 7 at x=230 y=450 px (label 'BILL TO')"
+      },
+      "engagement_ref": {
+        "value": "SOW-2025-016",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 11 at x=1214 y=653 px (label 'Engagement')"
+      },
+      "purchase_order": {
+        "value": "PO-24139",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 12 at x=1292 y=716 px (label 'Purchase order')"
+      },
+      "billing_period": {
+        "value": "2026-06",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 13 at x=1280 y=777 px (label 'Billing period')"
+      },
+      "issue_date": {
+        "value": "2026-07-04",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 14 at x=1246 y=838 px (label 'Issue date')"
+      },
+      "due_date": {
+        "value": "2026-08-03",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 15 at x=1183 y=899 px (label 'Payment due')"
+      },
+      "subtotal": {
+        "value": "27164.55",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 20 at x=1288 y=1344 px (label 'Subtotal')"
+      },
+      "retainer_credit": {
+        "value": "-4156.22",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 21 at x=1294 y=1410 px (label 'Less retainer applied on account')"
+      },
+      "net_amount": {
+        "value": "23008.33",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 22 at x=1286 y=1459 px (label 'Net')"
+      },
+      "tax_amount": {
+        "value": "4601.67",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 23 at x=1303 y=1540 px (label 'VAT at 20%')"
+      },
+      "total_due": {
+        "value": "27610.00",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 24 at x=1237 y=1618 px (label 'TOTAL DUE')"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 25 at x=426 y=1779 px (label 'Payment terms')"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_116199.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1443",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1443",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 15 at x=1321 y=388 px (label 'Invoice number')"
+      },
+      "client_name": {
+        "value": "Northfield Transit Corporation",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 7 at x=174 y=430 px (label 'BILL TO')"
+      },
+      "engagement_ref": {
+        "value": "SOW-2025-016",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 16 at x=1316 y=424 px (label 'Engagement')"
+      },
+      "purchase_order": {
+        "value": "PO-59566",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 17 at x=1374 y=460 px (label 'Purchase order')"
+      },
+      "billing_period": {
+        "value": "2026-07",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 18 at x=1374 y=496 px (label 'Billing period')"
+      },
+      "issue_date": {
+        "value": "2026-08-06",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 19 at x=1307 y=532 px (label 'Issue date')"
+      },
+      "due_date": {
+        "value": "2026-09-05",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 20 at x=1267 y=568 px (label 'Payment due')"
+      },
+      "subtotal": {
+        "value": null,
+        "confidence": "unreadable",
+        "reason": "not found on page"
+      },
+      "retainer_credit": {
+        "value": "-6084.44",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 27 at x=1376 y=1003 px (label 'Less retainer applied on account')"
+      },
+      "net_amount": {
+        "value": "26418.67",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 28 at x=1370 y=1054 px (label 'Net')"
+      },
+      "tax_amount": {
+        "value": "5283.73",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 29 at x=1384 y=1104 px (label 'VAT at 20%')"
+      },
+      "total_due": {
+        "value": "31702.40",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 30 at x=1334 y=1164 px (label 'TOTAL DUE')"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 31 at x=337 y=1296 px (label 'Payment terms')"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_116370.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1542",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1542",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 5 at x=1314 y=383 px (label 'Invoice number')"
+      },
+      "client_name": {
+        "value": "Kesterly Energy Partners",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=167 y=436 px (label 'BILL TO')"
+      },
+      "engagement_ref": {
+        "value": "SOW-2025-019",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=1310 y=414 px (label 'Engagement')"
+      },
+      "purchase_order": {
+        "value": "PO-41379",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 22 at x=512 y=1320 px (label 'Please quote')"
+      },
+      "billing_period": {
+        "value": "2026-07",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 8 at x=1368 y=491 px (label 'Billing period')"
+      },
+      "issue_date": {
+        "value": "2026-07-23",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 9 at x=1336 y=528 px (label 'Issue date')"
+      },
+      "due_date": {
+        "value": "2026-08-22",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 10 at x=1302 y=564 px (label 'Payment due')"
+      },
+      "subtotal": {
+        "value": "17168.98",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 15 at x=1369 y=903 px (label 'Subtotal')"
+      },
+      "retainer_credit": {
+        "value": "-1574.63",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 16 at x=1374 y=953 px (label 'Less retainer applied on account')"
+      },
+      "net_amount": {
+        "value": "15594.35",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 17 at x=1370 y=1004 px (label 'Net')"
+      },
+      "tax_amount": {
+        "value": "3118.87",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 18 at x=1383 y=1054 px (label 'VAT at 20%')"
+      },
+      "total_due": {
+        "value": "18713.22",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 19 at x=1334 y=1114 px (label 'TOTAL DUE')"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 20 at x=337 y=1256 px (label 'Payment terms')"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_116759.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1586",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1586",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 5 at x=1322 y=389 px (label 'Invoice number')"
+      },
+      "client_name": {
+        "value": "Quarrymoor Maritime Trust",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=174 y=427 px (label 'BILL TO')"
+      },
+      "engagement_ref": {
+        "value": "SOW-2026-020",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=1317 y=425 px (label 'Engagement')"
+      },
+      "purchase_order": {
+        "value": "PO-81096",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 7 at x=1375 y=461 px (label 'Purchase order')"
+      },
+      "billing_period": {
+        "value": "2026-05",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 8 at x=1377 y=497 px (label 'Billing period')"
+      },
+      "issue_date": {
+        "value": "2026-06-08",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 9 at x=1335 y=533 px (label 'Issue date')"
+      },
+      "due_date": {
+        "value": "2026-07-08",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 10 at x=1342 y=569 px (label 'Payment due')"
+      },
+      "subtotal": {
+        "value": "44914.68",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 15 at x=1370 y=910 px (label 'Subtotal')"
+      },
+      "retainer_credit": {
+        "value": "-6195.35",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 16 at x=1376 y=960 px (label 'Less retainer applied on account')"
+      },
+      "net_amount": {
+        "value": "38719.33",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 17 at x=1370 y=1010 px (label 'Net')"
+      },
+      "tax_amount": {
+        "value": "7743.87",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 18 at x=1384 y=1060 px (label 'VAT at 20%')"
+      },
+      "total_due": {
+        "value": "46463.20",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 19 at x=1333 y=1121 px (label 'TOTAL DUE')"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 20 at x=336 y=1251 px (label 'Payment terms')"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_117319.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1696",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1696",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 15 at x=1331 y=395 px (label 'Invoice number')"
+      },
+      "client_name": {
+        "value": "Northfield Transit Corporation",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 7 at x=184 y=422 px (label 'BILL TO')"
+      },
+      "engagement_ref": {
+        "value": "SOW-2025-021",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 16 at x=1326 y=431 px (label 'Engagement')"
+      },
+      "purchase_order": {
+        "value": "PO-84839",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 17 at x=1383 y=468 px (label 'Purchase order')"
+      },
+      "billing_period": {
+        "value": "2026-05",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 18 at x=1385 y=504 px (label 'Billing period')"
+      },
+      "issue_date": {
+        "value": "2026-06-03",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 19 at x=1342 y=539 px (label 'Issue date')"
+      },
+      "due_date": {
+        "value": "2026-07-03",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 20 at x=1349 y=575 px (label 'Payment due')"
+      },
+      "subtotal": {
+        "value": "40596.73",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 26 at x=1372 y=961 px (label 'Subtotal')"
+      },
+      "retainer_credit": {
+        "value": "-4994.98",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 27 at x=1377 y=1011 px (label 'Less retainer applied on account')"
+      },
+      "net_amount": {
+        "value": "35601.75",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 28 at x=1371 y=1062 px (label 'Net')"
+      },
+      "tax_amount": {
+        "value": "7120.35",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 29 at x=1385 y=1112 px (label 'VAT at 20%')"
+      },
+      "total_due": {
+        "value": "42722.10",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 30 at x=1333 y=1171 px (label 'TOTAL DUE')"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 31 at x=335 y=1289 px (label 'Payment terms')"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_117864.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1707",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1707",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 5 at x=1320 y=388 px (label 'Invoice number')"
+      },
+      "client_name": {
+        "value": "Northfield Transit Corporation",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=173 y=431 px (label 'BILL TO')"
+      },
+      "engagement_ref": {
+        "value": null,
+        "confidence": "unreadable",
+        "reason": "not found on page"
+      },
+      "purchase_order": {
+        "value": "PO-20367",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 22 at x=511 y=1318 px (label 'Please quote')"
+      },
+      "billing_period": {
+        "value": "2026-06",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 8 at x=1365 y=496 px (label 'Billing period')"
+      },
+      "issue_date": {
+        "value": "2026-07-09",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 9 at x=1341 y=532 px (label 'Issue date')"
+      },
+      "due_date": {
+        "value": "2026-08-08",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 10 at x=1307 y=568 px (label 'Payment due')"
+      },
+      "subtotal": {
+        "value": "29781.19",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 15 at x=1369 y=909 px (label 'Subtotal')"
+      },
+      "retainer_credit": {
+        "value": "-5571.44",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 16 at x=1375 y=959 px (label 'Less retainer applied on account')"
+      },
+      "net_amount": {
+        "value": "24209.75",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 17 at x=1370 y=1009 px (label 'Net')"
+      },
+      "tax_amount": {
+        "value": "4841.95",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 18 at x=1383 y=1059 px (label 'VAT at 20%')"
+      },
+      "total_due": {
+        "value": "051.70",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 19 at x=1381 y=1120 px (label 'TOTAL DUE')"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 20 at x=337 y=1252 px (label 'Payment terms')"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_118585.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1828",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1828",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 17 at x=1322 y=394 px (label 'Invoice number')"
+      },
+      "client_name": {
+        "value": "Calderstone Municipal Collective",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 7 at x=174 y=422 px (label 'BILL TO')"
+      },
+      "engagement_ref": {
+        "value": "SOW-2025-022",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 18 at x=1317 y=430 px (label 'Engagement')"
+      },
+      "purchase_order": {
+        "value": "PO-59894",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 19 at x=1374 y=467 px (label 'Purchase order')"
+      },
+      "billing_period": {
+        "value": "2026-07",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 20 at x=1374 y=503 px (label 'Billing period')"
+      },
+      "issue_date": {
+        "value": "2026-08-05",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 21 at x=1307 y=538 px (label 'Issue date')"
+      },
+      "due_date": {
+        "value": "2026-09-04",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 22 at x=1266 y=574 px (label 'Payment due')"
+      },
+      "subtotal": {
+        "value": null,
+        "confidence": "unreadable",
+        "reason": "not found on page"
+      },
+      "retainer_credit": {
+        "value": null,
+        "confidence": "unreadable",
+        "reason": "not found on page"
+      },
+      "net_amount": {
+        "value": null,
+        "confidence": "unreadable",
+        "reason": "not found on page"
+      },
+      "tax_amount": {
+        "value": null,
+        "confidence": "unreadable",
+        "reason": "not found on page"
+      },
+      "total_due": {
+        "value": null,
+        "confidence": "unreadable",
+        "reason": "not found on page"
+      },
+      "payment_terms": {
+        "value": null,
+        "confidence": "unreadable",
+        "reason": "not found on page"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_118962.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-1971",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-1971",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 5 at x=1325 y=391 px (label 'Invoice number')"
+      },
+      "client_name": {
+        "value": "Fernhollow Energy Group",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=178 y=427 px (label 'BILL TO')"
+      },
+      "engagement_ref": {
+        "value": "SOW-2026-025",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=1320 y=427 px (label 'Engagement')"
+      },
+      "purchase_order": {
+        "value": "PO-84618",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 22 at x=510 y=1316 px (label 'Please quote')"
+      },
+      "billing_period": {
+        "value": "2026-07",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 8 at x=1378 y=499 px (label 'Billing period')"
+      },
+      "issue_date": {
+        "value": "2026-08-07",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 9 at x=1311 y=535 px (label 'Issue date')"
+      },
+      "due_date": {
+        "value": "2026-09-06",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 10 at x=1270 y=571 px (label 'Payment due')"
+      },
+      "subtotal": {
+        "value": "88843.58",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 15 at x=1371 y=912 px (label 'Subtotal')"
+      },
+      "retainer_credit": {
+        "value": "-4232.67",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 16 at x=1377 y=962 px (label 'Less retainer applied on account')"
+      },
+      "net_amount": {
+        "value": "84610.91",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 17 at x=1371 y=1012 px (label 'Net')"
+      },
+      "tax_amount": {
+        "value": "16922.18",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 18 at x=1372 y=1062 px (label 'VAT at 20%')"
+      },
+      "total_due": {
+        "value": "101533.09",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 19 at x=1316 y=1123 px (label 'TOTAL DUE')"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 20 at x=336 y=1249 px (label 'Payment terms')"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_119129.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-2015",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-2015",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 5 at x=1326 y=391 px (label 'Invoice number')"
+      },
+      "client_name": {
+        "value": "Stonebridge Utilities Trust",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=178 y=426 px (label 'BILL TO')"
+      },
+      "engagement_ref": {
+        "value": "SOW-2026-026",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=1321 y=427 px (label 'Engagement')"
+      },
+      "purchase_order": {
+        "value": "PO-34329",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 23 at x=510 y=1360 px (label 'Please quote')"
+      },
+      "billing_period": {
+        "value": "2026-06",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 8 at x=1370 y=500 px (label 'Billing period')"
+      },
+      "issue_date": {
+        "value": "2026-07-09",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 9 at x=1345 y=536 px (label 'Issue date')"
+      },
+      "due_date": {
+        "value": "2026-08-08",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 10 at x=1311 y=571 px (label 'Payment due')"
+      },
+      "subtotal": {
+        "value": "34810.47",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 16 at x=1371 y=957 px (label 'Subtotal')"
+      },
+      "retainer_credit": {
+        "value": "-7407.64",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 17 at x=1376 y=1007 px (label 'Less retainer applied on account')"
+      },
+      "net_amount": {
+        "value": "27402.83",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 18 at x=1371 y=1058 px (label 'Net')"
+      },
+      "tax_amount": {
+        "value": "5480.57",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 19 at x=1384 y=1108 px (label 'VAT at 20%')"
+      },
+      "total_due": {
+        "value": "32883.40",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 20 at x=1333 y=1168 px (label 'TOTAL DUE')"
+      },
+      "payment_terms": {
+        "value": "Net 30 days from date of issue",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 21 at x=336 y=1292 px (label 'Payment terms')"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_119586.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "invoice",
+    "document_id": "INV-2026-2026",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "invoice_number": {
+        "value": "INV-2026-2026",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 5 at x=1322 y=389 px (label 'Invoice number')"
+      },
+      "client_name": {
+        "value": "Stonebridge Utilities Trust",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=175 y=429 px (label 'BILL TO')"
+      },
+      "engagement_ref": {
+        "value": "SOW-2026-026",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=1318 y=425 px (label 'Engagement')"
+      },
+      "purchase_order": {
+        "value": "PO-28725",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 22 at x=511 y=1317 px (label 'Please quote')"
+      },
+      "billing_period": {
+        "value": "2026-07",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 8 at x=1375 y=497 px (label 'Billing period')"
+      },
+      "issue_date": {
+        "value": "2026-08-03",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 9 at x=1309 y=533 px (label 'Issue date')"
+      },
+      "due_date": {
+        "value": "2026-09-02",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 10 at x=1268 y=569 px (label 'Payment due')"
+      },
+      "subtotal": {
+        "value": "49872.60",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 15 at x=1370 y=910 px (label 'Subtotal')"
+      },
+      "retainer_credit": {
+        "value": "-10611.52",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 16 at x=1362 y=960 px (label 'Less retainer applied on account')"
+      },
+      "net_amount": {
+        "value": "39261.08",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 17 at x=1371 y=1010 px (label 'Net')"
+      },
+      "tax_amount": {
+        "value": "7852.22",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 18 at x=1384 y=1060 px (label 'VAT at 20%')"
+      },
+      "total_due": {
+        "value": "47113.30",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 19 at x=1333 y=1121 px (label 'TOTAL DUE')"
+      },
+      "payment_terms": {
+        "value": "Net 30 days fram date of issue",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 20 at x=336 y=1250 px (label 'Payment terms')"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_119857.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "remittance",
+    "document_id": "REM-2026-1868",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "remittance_ref": {
+        "value": "REM-2026-1868",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 5 at x=1318 y=395 px (label 'Advice number')"
+      },
+      "client_name": {
+        "value": "Kesterly Energy Partners",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=184 y=419 px (label 'PAYMENT RECEIVED FROM')"
+      },
+      "payment_date": {
+        "value": "2026-07-01",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=1351 y=431 px (label 'Payment date')"
+      },
+      "amount_paid": {
+        "value": "37426.45",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 10 at x=1338 y=754 px (label 'TOTAL PAID')"
+      },
+      "invoices_settled": {
+        "value": [
+          "INV-2026-1531"
+        ],
+        "confidence": "high",
+        "evidence": "page 1, OCR line 9 at x=181 y=644 px (label 'INVOICE ... SETTLED')"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_120738.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "remittance",
+    "document_id": "REM-2026-2431",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "remittance_ref": {
+        "value": "REM-2026-2431",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 5 at x=1314 y=392 px (label 'Advice number')"
+      },
+      "client_name": {
+        "value": "Havelock Transit Trust",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=180 y=422 px (label 'PAYMENT RECEIVED FROM')"
+      },
+      "payment_date": {
+        "value": "2026-08-30",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=1313 y=428 px (label 'Payment date')"
+      },
+      "amount_paid": {
+        "value": "84030.50",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 11 at x=1336 y=793 px (label 'TOTAL PAID')"
+      },
+      "invoices_settled": {
+        "value": [
+          "INV-2026-0937",
+          "INV-2026-1025"
+        ],
+        "confidence": "high",
+        "evidence": "page 1, OCR line 9 at x=179 y=647 px (label 'INVOICE ... SETTLED')"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_121637.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "remittance",
+    "document_id": "REM-2026-3788",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "remittance_ref": {
+        "value": "REM-2026-3788",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=1318 y=390 px (label 'Advice number')"
+      },
+      "client_name": {
+        "value": "Fernhollow Energy Group",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 7 at x=183 y=420 px (label 'PAYMENT RECEIVED FROM')"
+      },
+      "payment_date": {
+        "value": "2026-07-09",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 7 at x=1351 y=431 px (label 'Payment date')"
+      },
+      "amount_paid": {
+        "value": "245877.16",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 12 at x=1319 y=796 px (label 'TOTAL PAID')"
+      },
+      "invoices_settled": {
+        "value": [
+          "INV-2026-1960",
+          "INV-2026-2147"
+        ],
+        "confidence": "high",
+        "evidence": "page 1, OCR line 10 at x=181 y=644 px (label 'INVOICE ... SETTLED')"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_122321.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "remittance",
+    "document_id": "REM-2026-7435",
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {
+      "remittance_ref": {
+        "value": "REM-2026-7435",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 6 at x=1307 y=387 px (label 'Advice number')"
+      },
+      "client_name": {
+        "value": "Stonebridge Utilities Trust",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 7 at x=172 y=428 px (label 'PAYMENT RECEIVED FROM')"
+      },
+      "payment_date": {
+        "value": "2026-08-15",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 7 at x=1307 y=424 px (label 'Payment date')"
+      },
+      "amount_paid": {
+        "value": "59093.60",
+        "confidence": "high",
+        "evidence": "page 1, OCR line 12 at x=1333 y=788 px (label 'TOTAL PAID')"
+      },
+      "invoices_settled": {
+        "value": [
+          "INV-2026-2004",
+          "INV-2026-2015"
+        ],
+        "confidence": "high",
+        "evidence": "page 1, OCR line 10 at x=174 y=653 px (label 'INVOICE ... SETTLED')"
+      }
+    }
+  },
+  {
+    "source_file": "scan_20260814_122570.pdf",
+    "pages": [
+      1,
+      1
+    ],
+    "document_type": "out_of_scope",
+    "document_id": null,
+    "supersedes": null,
+    "duplicate_of": null,
+    "fields": {}
+  }
+]

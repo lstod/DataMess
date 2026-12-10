@@ -1,0 +1,67 @@
+{
+  "schema": "docmess-ocr-evidence-sets/1",
+  "sets": [
+    {
+      "id": "original",
+      "scorer": "scripts/compare_ocr.py",
+      "report": "scorecard/ocr-compare/report.json",
+      "rules_sha256": "583711b9b3ec1d654876057ff31b6d155a9e6e3ea9e5e2e5c4a39e5370de9fe1",
+      "run_ids": {
+        "vision": [
+          "vision-1",
+          "vision-2"
+        ],
+        "ocr_model": [
+          "ocr-model-1",
+          "ocr-model-2"
+        ],
+        "ocr_regex": [
+          "ocr-regex-1"
+        ]
+      },
+      "slots": {
+        "vision-1": "vision-1",
+        "vision-2": "vision-2",
+        "ocr-model-1": "ocr-model-1",
+        "ocr-model-2": "ocr-model-2",
+        "ocr-regex-1": "ocr-regex-1"
+      },
+      "manifests_commit": "94bdc533b46c5884ba94d6ef2941276b17a7e7d0",
+      "combined_manifests_sha256": "4c48d00bc09767f904c487658ea5ff54dfe2920d6076eb43eaecc53204e63701",
+      "prereg_commit": "8a602d429dde9ad4242156ac17771ea808f5fe87",
+      "guarded_commit": "8edf9bbef3b6836d9a7a9e03d034589b5577e494",
+      "reproduce_at": "3df065e7815331012491e9115e2545432ccf3675"
+    },
+    {
+      "id": "gt2",
+      "scorer": "scripts/compare_gt2.py",
+      "report": "scorecard/ocr-compare/report-gt2.json",
+      "rules_sha256": "1845b1263427f19ce6610477a1f3b60259053785449d63cbd4f54e96f4297340",
+      "run_ids": {
+        "vision": [
+          "gt2-vision-1",
+          "gt2-vision-2"
+        ],
+        "ocr_model": [
+          "gt2-ocr-model-1",
+          "gt2-ocr-model-2"
+        ],
+        "ocr_regex": [
+          "gt2-ocr-regex-1"
+        ]
+      },
+      "slots": {
+        "gt2-vision-1": "vision-1",
+        "gt2-vision-2": "vision-2",
+        "gt2-ocr-model-1": "ocr-model-1",
+        "gt2-ocr-model-2": "ocr-model-2",
+        "gt2-ocr-regex-1": "ocr-regex-1"
+      },
+      "manifests_commit": "e094d7ec417b0e67bf781fb1c75c83cb823090db",
+      "combined_manifests_sha256": "f41ff8d8996ef98db0e02de5235c3a1bda4796477f48105f16922bece49aa3d4",
+      "prereg_commit": null,
+      "guarded_commit": null,
+      "reproduce_at": null
+    }
+  ]
+}

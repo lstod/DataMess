@@ -49,6 +49,7 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from checks import FIXTURE_SEEDS, Checks, base_parser, run  # noqa: E402
 
+import evidence_sets  # noqa: E402
 import scan_key  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
@@ -67,7 +68,6 @@ REJECTED = {
 }
 BIZDATA_SHA = "db98e8ea1b22f5e49fdcccdd8e7a498f9d16bd77"
 GENERATOR_SHA256 = "ec5f80e55d493bfa0aa2bbf5133a2638a367745116e26cf8a783463bcf54a6e1"
-COMBINED = "4c48d00bc09767f904c487658ea5ff54dfe2920d6076eb43eaecc53204e63701"
 PERIOD = "2026-08"
 HEADER_ORDER = [
     "docmess-ocr-corpus/1",
@@ -391,8 +391,8 @@ def check_index(checks: Checks) -> tuple[dict[str, str], dict]:
                header.get("rejected") == [f"31007 {REJECTED[31007]}"], str(header.get("rejected"))[:120])
 
     recomputed = hashlib.sha256(b"".join((ROOT / str(s) / "manifest.json").read_bytes() for s in TEST_SEEDS)).hexdigest()
-    checks.add("AC-5: # combined-manifests-sha256 equals the recomputation and the spec's value",
-               header.get("combined-manifests-sha256") == recomputed == COMBINED, recomputed)
+    checks.add("AC-5: # combined-manifests-sha256 equals its recomputation from the ten manifests",
+               header.get("combined-manifests-sha256") == recomputed, recomputed)
     expected_lines = {f"{sha256_file(ROOT / r)}  {r}" for r in COMMITTED if r != "MANIFESTS.sha256"}
     checks.add("AC-5: 30 hash lines, each matching its file (shasum -c)",
                len(hashes) == 30 and set(hashes) == expected_lines,
@@ -415,20 +415,114 @@ def find_m() -> str | None:
     return found[-1] if found else None
 
 
-def check_docmess(header: dict[str, str], checks: Checks) -> None:
-    m = find_m()
+def find_e(cwd: Path = REPO) -> str | None:
+    """E: the newest non-merge commit in HEAD's history touching corpus-ocr/ (scan_key.manifests_commit())."""
+    return git("log", "-1", "--no-merges", "--format=%H", "HEAD", "--", "corpus-ocr", cwd=cwd).stdout.strip() or None
+
+
+def header_at(commit: str, cwd: Path = REPO) -> dict[str, str] | None:
+    """The first value of each `# key` line of corpus-ocr/MANIFESTS.sha256 at commit, or None if it has none."""
+    shown = git("show", f"{commit}:corpus-ocr/MANIFESTS.sha256", cwd=cwd)
+    if shown.returncode:
+        return None
+    values: dict[str, str] = {}
+    for line in shown.stdout.splitlines():
+        if line.startswith("# "):
+            key, _, value = line[2:].partition(" ")
+            values.setdefault(key, value)
+    return values
+
+
+def strict_ancestor(a: str, b: str, cwd: Path = REPO) -> bool:
+    return bool(a) and a != b and git("merge-base", "--is-ancestor", a, b, cwd=cwd).returncode == 0
+
+
+def generator_diff(a: str, b: str, cwd: Path = REPO) -> list[str]:
+    diff = git("diff", "--name-only", a, b, "--", *GENERATOR_FILES, cwd=cwd)
+    return diff.stdout.split() if diff.returncode == 0 else [f"git diff failed: {diff.stderr.strip()[:80]}"]
+
+
+def key_problems(commit: str, combined: str | None, cwd: Path = REPO) -> list[str]:
+    """The index at commit records combined (when given), a # docmess that is a strict ancestor of commit, and no
+    generator change between the two."""
+    header = header_at(commit, cwd)
+    if header is None:
+        return [f"{commit[:12]} has no corpus-ocr/MANIFESTS.sha256"]
+    out = []
+    if combined is not None and header.get("combined-manifests-sha256") != combined:
+        out.append(f"combined {header.get('combined-manifests-sha256', '')[:12]} != registered {combined[:12]}")
     docmess = header.get("docmess", "")
-    checks.add("AC-5: # docmess is a strict ancestor of M (the manifest hash commit)",
-               m is not None and docmess != m and git("merge-base", "--is-ancestor", docmess, m).returncode == 0,
-               f"{docmess[:12]} -> {(m or 'no M')[:12]}")
-    if m is None:
+    if not strict_ancestor(docmess, commit, cwd):
+        out.append(f"# docmess {docmess[:12]} is not a strict ancestor of {commit[:12]}")
+    else:
+        changed = generator_diff(docmess, commit, cwd)
+        if changed:
+            out.append(f"generators differ between # docmess {docmess[:12]} and {commit[:12]}: {changed[:3]}")
+    return out
+
+
+def stale_generators(cwd: Path = REPO) -> tuple[str, list[str]]:
+    """(HEAD's index # docmess, the generator files HEAD changes since it)."""
+    docmess = (header_at("HEAD", cwd) or {}).get("docmess", "")
+    return docmess, generator_diff(docmess, "HEAD", cwd) if docmess else ["no # docmess at HEAD"]
+
+
+def row_problems(rows: list[dict[str, Any]], sets: list[dict[str, Any]]) -> list[str]:
+    """Every purpose:test row belongs to a registered set and carries that set's manifests_commit."""
+    out = []
+    for number, row in enumerate(rows, 1):
+        if row.get("purpose") != "test":
+            continue
+        s = evidence_sets.set_of(row.get("run_id"), sets)
+        if s is None:
+            out.append(f"row {number}: run_id {row.get('run_id')!r} is in no evidence set")
+        elif row.get("manifests_commit") != s["manifests_commit"]:
+            out.append(f"row {number} ({row.get('run_id')}): manifests_commit {str(row.get('manifests_commit'))[:12]} "
+                       f"!= set {s['id']}'s {s['manifests_commit'][:12]}")
+    return out
+
+
+def descent_problems(sets: list[dict[str, Any]], m: str, cwd: Path = REPO) -> tuple[int, list[str]]:
+    """runs/<id>/ commits descend from their set's manifests_commit (from M for a run id in no set, such as a
+    fixture run), and ocr/<test seed>/ commits from M. Returns (commits checked, problems)."""
+    listed = git("ls-tree", "-d", "--name-only", "HEAD", "scorecard/ocr-compare/runs/", cwd=cwd).stdout.split()
+    targets = [(path, (evidence_sets.set_of(Path(path).name, sets) or {}).get("manifests_commit", m)) for path in listed]
+    targets += [(f"scorecard/ocr-compare/ocr/{s}", m) for s in TEST_SEEDS]
+    checked, out = 0, []
+    for path, base in targets:
+        for commit in git("rev-list", "--no-merges", "HEAD", "--", path, cwd=cwd).stdout.split():
+            checked += 1
+            if git("merge-base", "--is-ancestor", base, commit, cwd=cwd).returncode != 0:
+                out.append(f"{path} at {commit[:12]} does not descend from {base[:12]}")
+    return checked, out
+
+
+def check_docmess(header: dict[str, str], checks: Checks) -> None:
+    e = find_e()
+    docmess = header.get("docmess", "")
+    checks.add("AC-5: # docmess is a strict ancestor of manifests_commit() (E)",
+               e is not None and strict_ancestor(docmess, e), f"{docmess[:12]} -> {(e or 'no E')[:12]}")
+    if e is not None:
+        changed = generator_diff(docmess, e)
+        checks.add("AC-5: generators and assets are unchanged between # docmess and E", not changed,
+                   " ".join(changed)[:120] or "no diff")
+    docmess, changed = stale_generators()
+    checks.add("AC-7: HEAD's generator files equal those at the index's # docmess", not changed,
+               f"changed since {docmess[:12]}: {' '.join(changed)[:100]}" if changed else f"none changed since {docmess[:12]}")
+
+
+def check_sets(sets: list[dict[str, Any]] | None, checks: Checks) -> None:
+    if sets is None:
         return
-    diff = git("diff", "--name-only", docmess, m, "--", *GENERATOR_FILES)
-    checks.add("AC-5: generators and assets are unchanged between # docmess and M",
-               diff.returncode == 0 and not diff.stdout.strip(), diff.stdout.strip()[:120] or "no diff")
+    for s in sets:
+        problems = key_problems(s["manifests_commit"], s["combined_manifests_sha256"])
+        checks.add(f"AC-7: set {s['id']}: its manifests_commit's index has its combined sha, a strict-ancestor "
+                   "# docmess and unchanged generators", not problems,
+                   "; ".join(problems)[:150] if problems else
+                   f"{s['manifests_commit'][:12]}, combined {s['combined_manifests_sha256'][:12]}")
 
 
-def check_history(checks: Checks) -> None:
+def check_history(sets: list[dict[str, Any]] | None, checks: Checks) -> None:
     m = find_m()
     checks.add("AC-11: a commit in HEAD's history adds corpus-ocr/MANIFESTS.sha256 (M)", m is not None,
                (m or "none")[:12])
@@ -450,18 +544,15 @@ def check_history(checks: Checks) -> None:
     checks.add("AC-11: every corpus-ocr/ commit other than M is a 'Regenerate corpus-ocr:' commit",
                not unprefixed, "only M" if len(touching) == 1 else f"{len(touching) - 1} others; bad: {unprefixed}")
 
-    e = touching[0] if touching else m
-    checks.add("AC-11: scan_key.manifests_commit() is E, the newest commit touching corpus-ocr/",
-               scan_key.manifests_commit() == e, e[:12])
-    def descends(paths: list[str], base: str) -> list[str]:
-        commits = git("rev-list", "--no-merges", "HEAD", "--", *paths).stdout.split()
-        return [c[:12] for c in commits if git("merge-base", "--is-ancestor", base, c).returncode != 0]
-    bad = descends(["scorecard/ocr-compare"], m)
+    commits = git("rev-list", "--no-merges", "HEAD", "--", "scorecard/ocr-compare").stdout.split()
+    bad = [c[:12] for c in commits if git("merge-base", "--is-ancestor", m, c).returncode != 0]
     checks.add("AC-11: every commit touching scorecard/ocr-compare/ descends from M", not bad, str(bad) if bad else "all do")
-    bad = descends(["scorecard/ocr-compare/runs", *(f"scorecard/ocr-compare/ocr/{s}" for s in TEST_SEEDS)], e)
-    checks.add("AC-11: every runs/ or ocr/<test seed>/ commit descends from E", not bad, str(bad) if bad else "all do")
+    if sets is not None:
+        checked, problems = descent_problems(sets, m)
+        checks.add("AC-7: runs/<id>/ commits descend from their set's manifests_commit, ocr/<test seed>/ from M",
+                   not problems, "; ".join(problems)[:150] if problems else f"{checked} commits")
 
-    if CALLS.is_file():
+    if CALLS.is_file() and sets is not None:
         rows, broken = [], 0
         for line in CALLS.read_text().splitlines():
             if not line.strip():
@@ -470,10 +561,11 @@ def check_history(checks: Checks) -> None:
                 rows.append(json.loads(line))
             except ValueError:
                 broken += 1
-        tests = [r for r in rows if r.get("purpose") == "test"]
-        wrong = [r.get("manifests_commit") for r in tests if r.get("manifests_commit") != e]
-        checks.add("AC-11: every calls.jsonl purpose:test row has manifests_commit == E", not wrong and not broken,
-                   f"{len(tests)} test rows, {len(wrong)} wrong, {broken} unparseable")
+        problems = row_problems(rows, sets)
+        tests = sum(1 for r in rows if r.get("purpose") == "test")
+        checks.add("AC-7: every calls.jsonl purpose:test row is in a set and has that set's manifests_commit",
+                   not problems and not broken,
+                   "; ".join(problems)[:150] if problems else f"{tests} test rows, {broken} unparseable")
 
     remote = git("branch", "-r", "--contains", m).stdout.split()
     checks.add("AC-11: M is on a remote-tracking branch", bool(remote), " ".join(remote) or "on no remote-tracking branch")
@@ -768,9 +860,99 @@ def check_corpus_unchanged(before: dict[str, str], checks: Checks) -> None:
                after == before and head.returncode == 0, "unchanged" if after == before else "CHANGED")
 
 
+def synthetic_registry(scratch: Path, sets: list[dict[str, Any]], checks: Checks) -> None:
+    """Every set id and every gt2 literal of this harness lives here (AC-5): the registry-driven assertions on
+    synthetic rows and sets, then a generator fix and a regenerated index committed in a scratch clone."""
+    before = git("status", "--porcelain").stdout
+    first = sets[0]
+    head = git("rev-parse", "HEAD").stdout.strip()
+    gt2_ids = [f"gt2-{r}" for r in ("vision-1", "vision-2", "ocr-model-1", "ocr-model-2", "ocr-regex-1")]
+    gt2 = next((s for s in sets if s["id"] == "gt2"), None) or {
+        "id": "gt2", "run_ids": {"vision": gt2_ids[:2], "ocr_model": gt2_ids[2:4], "ocr_regex": gt2_ids[4:]},
+        "manifests_commit": head}
+    both = sets if gt2 in sets else [*sets, gt2]
+    gt2_commit = gt2["manifests_commit"]
+    own = first["run_ids"]["vision"][0]
+
+    def row(run_id: str, commit: str, purpose: str = "test") -> dict[str, Any]:
+        return {"purpose": purpose, "run_id": run_id, "manifests_commit": commit}
+
+    clean = row_problems([row(own, first["manifests_commit"]), row(gt2_ids[0], gt2_commit),
+                          row("fixture-vision-1", "0" * 40, "fixture")], both)
+    checks.add("registry: rows of two sets, each on its own manifests_commit, and a fixture row pass", not clean,
+               "; ".join(clean)[:150] or "3 rows")
+    for case, what, rows in (
+        (2, "a gt2 row on the original manifests_commit", [row(gt2_ids[0], first["manifests_commit"])]),
+        (3, "an original row on gt2's manifests_commit", [row(own, gt2_commit)]),
+        (None, "a test row whose run id is in no set", [row("gt3-vision-1", head)]),
+    ):
+        found = row_problems(rows, both)
+        label = f"AC-9 case {case}: " if case else ""
+        checks.add(f"registry: {label}{what} fails the AC-7 row assertion", len(found) == 1, "; ".join(found)[:150])
+
+    found = key_problems(first["manifests_commit"], "0" * 64)
+    checks.add("registry: a registered combined sha that the index does not record fails",
+               len(found) == 1 and found[0].startswith("combined "), "; ".join(found)[:150])
+    docmess = (header_at(first["manifests_commit"]) or {}).get("docmess", "")
+    found = key_problems(docmess, None)
+    checks.add("registry: a manifests_commit with no index fails", found == [f"{docmess[:12]} has no corpus-ocr/MANIFESTS.sha256"],
+               "; ".join(found)[:150])
+    _, found = descent_problems([dict(first, manifests_commit=head)], find_m() or head)
+    checks.add("registry: a set whose manifests_commit is newer than its runs fails the descent assertion",
+               bool(found) and all("does not descend from" in f for f in found), f"{len(found)}: {found[0][:120] if found else ''}")
+
+    clone = scratch / "registry-clone"
+    git("clone", "-q", "--no-checkout", str(REPO), str(clone), cwd=scratch)
+    git("checkout", "-q", "--detach", head, cwd=clone)
+
+    def commit(message: str) -> str:
+        git("add", "-A", cwd=clone)
+        git("-c", "user.name=check_ocr_corpus", "-c", "user.email=check@invalid", "-c", "commit.gpgsign=false",
+            "-c", "core.hooksPath=/dev/null", "commit", "-q", "-m", message, cwd=clone)
+        return git("rev-parse", "HEAD", cwd=clone).stdout.strip()
+
+    rows = [json.loads(x) for x in (clone / CALLS.relative_to(REPO)).read_text().splitlines() if x.strip()]
+    m = find_m() or head
+
+    def state() -> list[str]:
+        e = find_e(clone) or ""
+        out = [f"stale: {stale_generators(clone)[1]}"] if stale_generators(clone)[1] else []
+        out += [f"E: {p}" for p in key_problems(e, None, clone)]
+        out += [f"set {s['id']}: {p}" for s in sets for p in key_problems(s["manifests_commit"], s["combined_manifests_sha256"], clone)]
+        out += row_problems(rows, sets) + descent_problems(sets, m, clone)[1]
+        return out
+
+    with (clone / "scripts" / "documents.py").open("a") as fh:
+        fh.write("# a generator fix\n")
+    g = commit("Fix the corpus generator: scratch")
+    at_g = state()
+    checks.add("registry: after a scratch generator commit only the staleness assertion fails",
+               len(at_g) == 1 and at_g[0].startswith("stale: ") and "'scripts/documents.py'" in at_g[0],
+               "; ".join(at_g)[:150])
+    index = clone / "corpus-ocr" / "MANIFESTS.sha256"
+    old = (header_at("HEAD", clone) or {}).get("docmess", "")
+    index.write_text(index.read_text().replace(f"# docmess {old}\n", f"# docmess {g}\n", 1))
+    commit("Regenerate corpus-ocr: scratch")
+    at_e = state()
+    checks.add("registry: a scratch 'Regenerate corpus-ocr:' commit with # docmess at the fix clears it, "
+               "with no set current", not at_e and find_e(clone) != first["manifests_commit"], "; ".join(at_e)[:150] or "none")
+
+    shutil.rmtree(clone, ignore_errors=True)
+    after = git("status", "--porcelain").stdout
+    checks.add("registry: the real tree's git status --porcelain is unchanged", after == before,
+               f"{len(before.splitlines())} lines before, {len(after.splitlines())} after")
+
+
 def check_corpus_ocr(scratch: Path, args: Any, state: dict[str, Any], checks: Checks) -> None:
+    try:
+        sets = evidence_sets.load()
+        loaded = f"{len(sets)} set(s): {', '.join(s['id'] for s in sets)}"
+    except SystemExit as exc:
+        sets, loaded = None, str(exc).splitlines()[0][:150]
+    checks.add("AC-7: evidence_sets.load() accepts the registry", sets is not None, loaded)
     header, header_vers = check_index(checks)
     check_docmess(header, checks)
+    check_sets(sets, checks)
     check_gitignore(checks)
     manifests = {s: json.loads((ROOT / str(s) / "manifest.json").read_text()) for s in TEST_SEEDS}
     check_key(manifests, checks)
@@ -780,8 +962,10 @@ def check_corpus_ocr(scratch: Path, args: Any, state: dict[str, Any], checks: Ch
     check_pixel_refusals(scratch, with_inbox, checks)
     check_previews(manifests, checks)
     check_evidence(header_vers, state, checks)
-    check_history(checks)
+    check_history(sets, checks)
     check_committed_refusal(scratch, checks)
+    if sets is not None:
+        synthetic_registry(scratch, sets, checks)
 
     if args.regen:
         problem = state["regen_problem"]
