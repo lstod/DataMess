@@ -34,7 +34,11 @@ hashes compared, the positive control, and the Docker and pixel proofs. It refus
 ``DOCMESS_BIZDATA_ROOT`` is set, because ``bizdata.py``'s fallback is a live checkout.
 
 The constants below are restated from the spec, not imported, so this file can disagree with
-the scripts it checks rather than agreeing with itself.
+the scripts it checks rather than agreeing with itself. The test run ids are the exception:
+they are every run id of every evidence set in ``scorecard/ocr-compare/evidence-sets.json``,
+read through ``evidence_sets.load()``, and the harness asserts that the load succeeds. Each run
+is then held to its own set: its answer key, its rules, its pre-registration and the commit
+that froze its guarded files.
 """
 
 from __future__ import annotations
@@ -58,16 +62,31 @@ from typing import Any, Callable, Iterator
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from checks import Checks, base_parser, run  # noqa: E402
+import evidence_sets  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 SCRIPTS = REPO / "scripts"
 OUT = REPO / "scorecard" / "ocr-compare"
 OCR_ROOT = REPO / "corpus-ocr"
+REGISTRY_REL = "scorecard/ocr-compare/evidence-sets.json"
+
+
+def registered() -> tuple[list[dict[str, Any]], str]:
+    """(every evidence set, '') or ([], load()'s refusal line)."""
+    try:
+        return evidence_sets.load(), ""
+    except SystemExit as exc:
+        return [], str(exc.code)
+
+
+SETS, SETS_ERROR = registered()
+TEST_RUN_IDS = tuple(rid for s in SETS for rid in evidence_sets.run_ids(s))
+MODEL_TEST_RUN_IDS = tuple(rid for s in SETS for p in ("vision", "ocr_model") for rid in s["run_ids"][p])
+SET_OF = {rid: s for s in SETS for rid in evidence_sets.run_ids(s)}
+CURRENT = next((s for s in SETS if s["reproduce_at"] is None), None)
 
 # Restated from the spec.
 LABELS = ("pixels", "preflight", "tesseract", "regex", "thresholds", "prompts", "sources", "model", "ledger", "timing", "history", "repo")
-TEST_RUN_IDS = ("vision-1", "vision-2", "ocr-model-1", "ocr-model-2", "ocr-regex-1")
-MODEL_TEST_RUN_IDS = ("vision-1", "vision-2", "ocr-model-1", "ocr-model-2")
 FIXTURE_RUN_IDS = ("fixture-vision-1", "fixture-ocr-model-1", "fixture-ocr-regex-1")
 STAGES = ("vision", "tesseract", "ocr_model", "ocr_regex")
 GUARDED = (
@@ -83,7 +102,10 @@ GUARDED = (
     "scripts/ocr_preflight.py",
     "scripts/page_pixels.py",
     "scripts/tune_thresholds.py",
+    "scripts/evidence_sets.py",
+    REGISTRY_REL,
 )
+REGISTRY_SCHEMA = "docmess-ocr-evidence-sets/1"
 FIXTURE_SEEDS = (42, 43, *range(9001, 9016))
 TUNING_SEEDS = (42, 43, 9001)
 TEST_SEEDS = (31001, 31002, 31003, 31004, 31005, 31006, 31008, 31009, 31010, 31011)
@@ -367,22 +389,74 @@ def check_pixels(scratch: Path, args: Any, state: dict, checks: Checks) -> None:
 
 
 FAKE_IMAGE = "sha256:" + "a" * 64
-COMPARE_COMMIT, GUARDED_COMMIT = "c" * 40, "d" * 40
+COMPARE_COMMIT = "c" * 40
+BENCH_RULES = "e" * 64
+
+
+# ------------------------------------------------------------------------------ scratch registries
+
+
+def pipeline_run_ids(prefix: str = "") -> dict[str, list[str]]:
+    """Run ids shaped like a set's: two vision runs, two ocr-model runs, one regex run."""
+    return {"vision": [f"{prefix}vision-1", f"{prefix}vision-2"], "ocr_model": [f"{prefix}ocr-model-1", f"{prefix}ocr-model-2"],
+            "ocr_regex": [f"{prefix}ocr-regex-1"]}
+
+
+def registry_entry(set_id: str, manifests_commit: str, prefix: str = "", **changes: Any) -> dict[str, Any]:
+    """A scratch evidence set in the §4 key order: current, null commits, scored by compare_ocr.py with BENCH_RULES."""
+    ids = pipeline_run_ids(prefix)
+    entry = {
+        "id": set_id,
+        "scorer": "scripts/compare_ocr.py",
+        "report": f"scorecard/ocr-compare/report-{set_id}.json",
+        "rules_sha256": BENCH_RULES,
+        "run_ids": ids,
+        "slots": {rid: rid for p in ("vision", "ocr_model", "ocr_regex") for rid in ids[p]},
+        "manifests_commit": manifests_commit,
+        "combined_manifests_sha256": "0" * 64,
+        "prereg_commit": None,
+        "guarded_commit": None,
+        "reproduce_at": None,
+    }
+    entry.update(changes)
+    return entry
+
+
+def write_registry(path: Path, sets: list[dict[str, Any]]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"schema": REGISTRY_SCHEMA, "sets": sets}, indent=2, ensure_ascii=False) + "\n")
+
+
+def scratch_commit(root: Path, message: str, *rels: str) -> str:
+    """Commit rels in the scratch repo at root (made on first use) and return its new HEAD. Never pushed."""
+    if not (root / ".git").exists():
+        git("init", "-q", cwd=root)
+    git("add", "--", *rels, cwd=root)
+    done = git("-c", "core.hooksPath=/dev/null", "-c", "user.name=check_ocr_extract", "-c", "user.email=scratch@invalid",
+               "-c", "commit.gpgsign=false", "commit", "-q", "-m", message, "--", *rels, cwd=root)
+    if done.returncode != 0:
+        raise SystemExit(f"error: scratch commit in {root} failed: {first_line(done.stderr or done.stdout)}")
+    return git("rev-parse", "HEAD", cwd=root).stdout.strip()
 
 
 class Bench:
     """A scratch scorecard/ocr-compare plus a fixture tree, and probes that make a test run pass.
 
     Every refusal case starts from this passing baseline and changes exactly one thing, so the
-    line it gets is that cause's own line and not an earlier check's.
+    line it gets is that cause's own line and not an earlier check's. The bench root is a scratch
+    repo whose one commit adds a registry with one current set (run ids shaped like the first
+    set's, rules BENCH_RULES); that commit is the bench's A*, so P11b and P21b pass too.
     """
 
-    def __init__(self, scratch: Path, name: str) -> None:
+    def __init__(self, scratch: Path, name: str, reproduce_at: str | None = None) -> None:
         import scan_key
 
         self.root = scratch_dir(scratch, name)
         self.out = self.root / "ocr-compare"
         self.out.mkdir()
+        self.current = registry_entry(name, module("ocr_preflight").manifests_commit(), reproduce_at=reproduce_at)
+        write_registry(self.out / "evidence-sets.json", [self.current])
+        self.guarded = scratch_commit(self.root, "Register the bench's evidence set", "ocr-compare/evidence-sets.json")
         self.fixtures = self.root / "fixtures"
         tree = holdout_copy(self.fixtures, "42")
         scan_key.write_pixel_hashes(tree)
@@ -415,8 +489,8 @@ class Bench:
         pf = module("ocr_preflight")
         base = {
             "uncommitted": lambda paths: [],
-            "compare_rules": lambda: subprocess.CompletedProcess([], 0, "e" * 64 + "\n", ""),
-            "last_commit": lambda paths: COMPARE_COMMIT if "scripts/compare_ocr.py" in paths else GUARDED_COMMIT,
+            "compare_rules": lambda scorer: subprocess.CompletedProcess([], 0, BENCH_RULES + "\n", ""),
+            "last_commit": lambda paths: COMPARE_COMMIT if "scripts/compare_ocr.py" in paths else self.guarded,
             "on_origin": lambda sha: True,
             "image_id": lambda: FAKE_IMAGE,
         }
@@ -447,6 +521,7 @@ def check_preflight(scratch: Path, args: Any, state: dict, checks: Checks) -> No
     bench = Bench(scratch, "preflight")
     check_preflight_part1(bench, checks)
     check_preflight_part2(scratch, bench, checks)
+    synthetic_registry(scratch, checks)
     checks.add("the repo's own calls.jsonl and timing.jsonl are untouched", (sha256_or_none(OUT / "calls.jsonl"), sha256_or_none(OUT / "timing.jsonl")) == real)
 
 
@@ -623,16 +698,16 @@ def check_preflight_part2(scratch: Path, bench: Bench, checks: Checks) -> None:
     refusal(checks, bench, "P10: an uncommitted compare_ocr.py", vision1, "error: scripts/compare_ocr.py has uncommitted changes",
             uncommitted=lambda paths: ["scripts/compare_ocr.py"] if "scripts/compare_ocr.py" in paths else [])
     refusal(checks, bench, "P11: --print-rules-sha256 exits 1", vision1, "error: scripts/compare_ocr.py --print-rules-sha256 failed: exit 1: boom",
-            compare_rules=lambda: subprocess.CompletedProcess([], 1, "", "boom\n"))
+            compare_rules=lambda scorer: subprocess.CompletedProcess([], 1, "", "boom\n"))
     refusal(checks, bench, "P11: --print-rules-sha256 prints no sha256", vision1,
             "error: scripts/compare_ocr.py --print-rules-sha256 failed: printed 'rules', not 64 hex characters",
-            compare_rules=lambda: subprocess.CompletedProcess([], 0, "rules\n", ""))
+            compare_rules=lambda scorer: subprocess.CompletedProcess([], 0, "rules\n", ""))
     refusal(checks, bench, "P12: the last compare_ocr.py commit is not on origin", vision1,
             f"error: commit {COMPARE_COMMIT} (last to touch scripts/compare_ocr.py) is not on any origin branch; push it first",
             on_origin=lambda sha: sha != COMPARE_COMMIT)
     refusal(checks, bench, "P21: A* (last guarded commit) is not on origin", vision1,
-            f"error: commit {GUARDED_COMMIT} (last to touch a pre-registered path) is not on any origin branch; push it first",
-            on_origin=lambda sha: sha != GUARDED_COMMIT)
+            f"error: commit {bench.guarded} (last to touch a pre-registered path) is not on any origin branch; push it first",
+            on_origin=lambda sha: sha != bench.guarded)
     other = "sha256:" + "b" * 64
     bulk = lambda: pf.preflight("test", "tesseract", [], None, None, False, "bulk")  # noqa: E731
     refusal(checks, bench, "P13: a changed image ID", bulk, f"error: {IMAGE_TAG} is {other}, tesseract-image.json records {FAKE_IMAGE}", image_id=lambda: other)
@@ -743,6 +818,156 @@ def check_preflight_part2(scratch: Path, bench: Bench, checks: Checks) -> None:
             dry[0] is None and real[0] == 1 and real[1].endswith("is missing"),
             f"dry {dry[0]}, real {real[1][:60]}",
         )
+
+
+def synthetic_registry(scratch: Path, checks: Checks) -> None:
+    """AC-4's load() refusals and AC-14's preflight cases, on scratch registries committed in scratch repos.
+
+    The one place a set id or a later set's run ids are written out (AC-5); everything else reads
+    them from the registry. Each preflight case is a --dry-run against a bench whose registry has
+    retired its first set and appended a gt2-like current one, as R2 will.
+    """
+    pf = module("ocr_preflight")
+
+    def repo(name: str) -> tuple[Path, Path, str]:
+        """A scratch repo with a corpus-ocr commit (its manifests_commit()), and where its registry goes."""
+        root = scratch_dir(scratch, f"registry-{name}")
+        (root / "corpus-ocr").mkdir()
+        (root / "corpus-ocr" / "MANIFESTS.sha256").write_text(f"# {name}\n")
+        return root, root / REGISTRY_REL, scratch_commit(root, "Add corpus-ocr", "corpus-ocr/MANIFESTS.sha256")
+
+    def commit(root: Path, sets: list[dict[str, Any]], message: str = "Register") -> str:
+        write_registry(root / REGISTRY_REL, sets)
+        return scratch_commit(root, message, REGISTRY_REL)
+
+    def refuses(label: str, path: Path, rule: int, needle: str) -> None:
+        with patched(evidence_sets, "REGISTRY", path):
+            code, msg = exits(evidence_sets.load)
+        line = first_line(msg)
+        checks.add(f"AC-4: load() refuses {label} with its rule {rule} line",
+                   code == 1 and line.startswith(f"error: {REGISTRY_REL}: rule {rule}: ") and needle in line, line[:110] or f"exit {code}")
+
+    # AC-4: the seven refusals, then a legal append.
+    root, path, e = repo("canonical")
+    path.parent.mkdir(parents=True)
+    path.write_text(json.dumps({"schema": REGISTRY_SCHEMA, "sets": [registry_entry("first", e)]}) + "\n")
+    scratch_commit(root, "Register", REGISTRY_REL)
+    refuses("a non-canonical file", path, 1, "not canonical")
+    root, path, e = repo("unknown-key")
+    commit(root, [registry_entry("first", e, extra=1)])
+    refuses("an unknown key", path, 1, "unknown key 'extra'")
+    root, path, e = repo("duplicate")
+    commit(root, [registry_entry("first", e, reproduce_at=e), registry_entry("gt2", e)])
+    refuses("a duplicate run id", path, 2, "run id vision-1 is in evidence set first and in evidence set gt2")
+    root, path, e = repo("two-current")
+    commit(root, [registry_entry("first", e), registry_entry("gt2", e, "gt2-")])
+    refuses("two current sets", path, 4, "2 sets are current")
+    root, path, e = repo("other-key")
+    commit(root, [registry_entry("gt2", "1" * 40, "gt2-")])
+    refuses("a current set whose manifests_commit is not manifests_commit()", path, 4, f"records manifests_commit {'1' * 40}, but manifests_commit() is {e}")
+    root, path, e = repo("named")
+    first = commit(root, [registry_entry("first", e)])
+    (root / "later.txt").write_text("a commit after the registry\n")
+    r2 = scratch_commit(root, "Later", "later.txt")
+    commit(root, [registry_entry("first", e, reproduce_at=r2), registry_entry("gt2", e, "gt2-", prereg_commit=r2)], "Register gt2")
+    refuses("a new entry naming a commit after the registry's first", path, 3, f"names prereg_commit {r2}, which is not a strict ancestor of commit {first}")
+    root, path, e = repo("edited")
+    commit(root, [registry_entry("first", e)])
+    edited = commit(root, [registry_entry("first", e, rules_sha256="f" * 64)], "Edit")
+    refuses("a committed entry edited later", path, 5, f"commit {edited} changes committed evidence set first (rules_sha256)")
+    root, path, e = repo("append")
+    commit(root, [registry_entry("first", e)])
+    added = commit(root, [registry_entry("first", e, reproduce_at=e), registry_entry("gt2", e, "gt2-")], "Register gt2")
+    with patched(evidence_sets, "REGISTRY", path):
+        code, msg = exits(evidence_sets.load)
+        live = evidence_sets.current() if code is None else None
+        derived = (evidence_sets.prereg_commit(live), evidence_sets.guarded_commit(live)) if live else None
+    checks.add("AC-4: reproduce_at null -> sha in the commit appending gt2 loads; gt2 is current, its commits derived as that commit",
+               code is None and bool(live) and live["id"] == "gt2" and derived == (added, added), first_line(msg)[:110] or derived)
+
+    # AC-14: the preflight with gt2 current, and with no current set.
+    bench = Bench(scratch, "registry-gt2")
+    mc, first = bench.current["manifests_commit"], bench.guarded
+    gt2 = registry_entry("gt2", mc, "gt2-")
+    write_registry(bench.out / "evidence-sets.json", [{**bench.current, "reproduce_at": first}, gt2])
+    bench.guarded = scratch_commit(bench.root, "Register gt2", "ocr-compare/evidence-sets.json")
+    none = Bench(scratch, "registry-none", reproduce_at=COMPARE_COMMIT)
+
+    def dry(pipeline: str, run_id: str | None, mode: str | None = None) -> Callable[[], Any]:
+        return lambda: pf.preflight("test", pipeline, [31001], None, run_id, False, mode, dry_run=True)
+
+    def cases() -> None:
+        got: dict[str, Any] = {}
+
+        def baseline() -> None:
+            with quiet() as buf:
+                got["ctx"] = pf.preflight("test", "vision", [31001], None, "gt2-vision-1", False, None, dry_run=True)
+                pf.report_ok(got["ctx"])
+            got["out"] = buf.getvalue().strip()
+
+        with bench.probes():
+            code, msg = exits(baseline)
+        stamps = got["ctx"].stamps if "ctx" in got else {}
+        checks.add("AC-14 baseline: with gt2 current, a gt2-vision-1 test --dry-run passes, stamped with gt2's rules and A*",
+                   code is None and got.get("out") == "preflight ok: 22 pages" and stamps.get("compare_rules_sha256") == BENCH_RULES
+                   and stamps.get("guarded_commit") == bench.guarded, first_line(msg)[:110] or got.get("out"))
+
+        who = {"vision": "--pipeline vision", "ocr_model": "--pipeline ocr_model", "ocr_regex": "ocr_regex.py"}
+        for pipeline, rid in zip(who, (ids[0] for ids in bench.current["run_ids"].values())):
+            refusal(checks, bench, f"AC-14 P20: {rid} with gt2 current", dry(pipeline, rid),
+                    f"error: --run-id {rid} is not valid for --purpose test with {who[pipeline]}; expected {', '.join(gt2['run_ids'][pipeline])}")
+        refusal(checks, bench, "AC-14 P11b: the scorer prints a rules sha256 gt2 did not register", dry("vision", "gt2-vision-1"),
+                f"error: scripts/compare_ocr.py --print-rules-sha256 printed {'f' * 64}, but evidence set gt2 records {BENCH_RULES}",
+                compare_rules=lambda scorer: subprocess.CompletedProcess([], 0, "f" * 64 + "\n", ""))
+        refusal(checks, bench, "AC-14 P21: the registry commit (A*) is not pushed", dry("vision", "gt2-vision-1"),
+                f"error: commit {bench.guarded} (last to touch a pre-registered path) is not on any origin branch; push it first",
+                on_origin=lambda sha: sha != bench.guarded)
+        refusal(checks, bench, "AC-14 P21b: A* is not gt2's guarded_commit", dry("vision", "gt2-vision-1"),
+                f"error: A* {first} is not evidence set gt2's guarded_commit {bench.guarded}",
+                last_commit=lambda paths: COMPARE_COMMIT if "scripts/compare_ocr.py" in paths else first)
+
+        calls = bench.out / "calls.jsonl"
+        saved = calls.read_bytes()
+        calls.write_bytes(saved + (json.dumps({"purpose": "test", "run_id": "gt2-vision-2", "seed": 31001}) + "\n").encode())
+        refusal(checks, bench, "AC-14 P19: gt2-vision-1 once gt2-vision-2 has test rows", dry("vision", "gt2-vision-1"),
+                "error: run gt2-vision-1 refused: calls.jsonl already has purpose:test rows for gt2-vision-2; run 1 must finish before run 2 starts")
+        calls.write_bytes(saved)
+        bench.write("runs/ocr-model-1/run.json", {"run_id": "ocr-model-1", "finished_at": "2026-12-08T01:00:00.000Z"})
+        refusal(checks, bench, "AC-14 P18: gt2-ocr-model-2 before gt2-ocr-model-1 finished (the first set's run does not count)",
+                dry("ocr_model", "gt2-ocr-model-2"),
+                "error: run gt2-ocr-model-2 refused: gt2-ocr-model-1 is not finished (runs/gt2-ocr-model-1/run.json has no finished_at); finish or resume gt2-ocr-model-1 first")
+        shutil.rmtree(bench.out / "runs")
+        (bench.out / "timing.jsonl").write_text(json.dumps({"kind": "gate", "poll_s": 60}) + "\n")
+        refusal(checks, bench, "AC-14 P22: a timed pass with a gate row already in timing.jsonl", dry("tesseract", None, "timed"),
+                "error: the timed pass runs once, for --purpose test only; timing.jsonl already has a gate row")
+        (bench.out / "timing.jsonl").write_text("")
+
+        # An uncommitted gt3 entry naming R2, with gt2 retired: P6; committed but not pushed: load()'s rule 3, raised at P24.
+        gt3 = registry_entry("gt3", mc, "gt3-", prereg_commit=bench.guarded)
+        write_registry(bench.out / "evidence-sets.json", [{**bench.current, "reproduce_at": first}, {**gt2, "reproduce_at": bench.guarded}, gt3])
+
+        def scratch_uncommitted(paths: Any) -> list[str]:
+            dirty = git("status", "--porcelain", "--", "ocr-compare/evidence-sets.json", cwd=bench.root).stdout.strip()
+            return [REGISTRY_REL] if REGISTRY_REL in paths and dirty else []
+
+        refusal(checks, bench, "AC-14 P6: an uncommitted registry (a gt3 entry naming R2)", dry("vision", "gt3-vision-1"),
+                f"error: {REGISTRY_REL} is not committed (untracked or differs from HEAD); commit A must hold it before a test run",
+                uncommitted=scratch_uncommitted)
+        scratch_commit(bench.root, "Register gt3", "ocr-compare/evidence-sets.json")
+        refusal(checks, bench, "AC-14 P24: the gt3 entry committed, not pushed, raises load()'s rule 3", dry("vision", "gt3-vision-1"),
+                f"error: {REGISTRY_REL}: rule 3: evidence set gt3 names prereg_commit {bench.guarded}, which is not a strict ancestor of "
+                f"commit {first}, the first to add the registry; only sets that predate the registry may name commits")
+        git("reset", "-q", "--hard", bench.guarded, cwd=bench.root)
+
+        refusal(checks, none, "AC-14 P24: tesseract_ocr.py --mode bulk --purpose test with no current set", dry("tesseract", None, "bulk"),
+                f"error: no evidence set in {REGISTRY_REL} is current for manifests_commit {mc}; register one before a test run")
+        refusal(checks, none, "AC-14 P20: a model-pipeline test run with no current set", dry("vision", "vision-1"),
+                "error: --run-id vision-1 is not valid for --purpose test with --pipeline vision; expected no run id")
+
+    made: list[Any] = []
+    with patched(module("vision_extract"), "make_client", lambda *a, **k: made.append(a)):
+        cases()
+    checks.add("AC-14: no preflight case constructed a model client", not made, len(made))
 
 
 OCR_PAGE_SH = """#!/bin/sh
@@ -2173,7 +2398,7 @@ def check_model_test(scratch: Path, checks: Checks) -> None:
     info = json.loads((bench.out / "runs" / "vision-1" / "run.json").read_text()) if (bench.out / "runs" / "vision-1" / "run.json").is_file() else {}
     want = RUN_JSON_KEYS[:7] + RUN_JSON_TEST_KEYS + RUN_JSON_KEYS[7:]
     checks.add("AC-28: a test run.json has the §4.10 keys including the test stamps, R and the guarded changes",
-               list(info) == want and info.get("guarded_commit") == GUARDED_COMMIT and info.get("compare_rules_commit") == COMPARE_COMMIT, sorted(set(info) ^ set(want)))
+               list(info) == want and info.get("guarded_commit") == bench.guarded and info.get("compare_rules_commit") == COMPARE_COMMIT, sorted(set(info) ^ set(want)))
 
 
 def pf_rows(out: Path) -> list[dict[str, Any]]:
@@ -2281,17 +2506,19 @@ def check_ledger_evidence(checks: Checks) -> None:
     pricing = json.loads((OUT / "pricing.json").read_text())
     problems = row_findings(rows, pricing)
     checks.add("AC-30: every committed ledger row has every §4.9 key; wall_s and usd recompute", not problems, problems[:2] or len(rows))
-    stamp = None
-    try:
-        stamp = module("ocr_preflight").manifests_commit()
-    except (SystemExit, Exception):  # noqa: BLE001
-        pass
     infos = {rid: run_info(rid) for rid in TEST_RUN_IDS}
+
+    def own_stamps(run_id: Any, item: dict[str, Any]) -> bool:
+        """item's manifests_commit and compare_rules_sha256 are those of run_id's evidence set."""
+        s = SET_OF.get(run_id)
+        return bool(s) and (item.get("manifests_commit"), item.get("compare_rules_sha256")) == (s["manifests_commit"], s["rules_sha256"])
+
     bad12 = [r["ts"] for r in rows if r.get("purpose") == "test" and not (
-        r.get("manifests_commit") == stamp == (infos.get(r["run_id"]) or {}).get("manifests_commit")
-        and re.fullmatch(r"[0-9a-f]{64}", str(r.get("compare_rules_sha256"))) and r["compare_rules_sha256"] == (infos.get(r["run_id"]) or {}).get("compare_rules_sha256"))]
+        own_stamps(r.get("run_id"), r) and own_stamps(r.get("run_id"), infos.get(r.get("run_id")) or {}))]
     bad12 += [r["ts"] for r in rows if r.get("purpose") != "test" and (r.get("manifests_commit") is not None or r.get("compare_rules_sha256") is not None)]
-    checks.add("AC-12: test rows carry manifests_commit and compare_rules_sha256 equal to their run.json; other rows null", not bad12, bad12[:2])
+    checks.add("AC-12: test rows carry their evidence set's manifests_commit and rules sha, as their run.json does; other rows null", not bad12, bad12[:2])
+    bad_runs = [rid for rid, info in infos.items() if info and not own_stamps(rid, info)]
+    checks.add("AC-12: every test run.json carries its evidence set's manifests_commit and compare_rules_sha256", not bad_runs, bad_runs[:3])
     ok200 = [r for r in rows if r.get("http_status") == 200]
     checks.add("AC-31: every HTTP 200 row's model_returned starts claude-sonnet-5-5", all(str(r.get("model_returned")).startswith(MODEL) for r in ok200))
     models = {r["model_returned"] for r in ok200 if r.get("purpose") == "test"}
@@ -2329,13 +2556,18 @@ def check_ledger_evidence(checks: Checks) -> None:
         if mine:
             want = {(s, e["source_file"]) for s, es in test_pages().items() for e in es}
             checks.add(f"AC-10: every test page of {rid} has its primary row", mine == want, f"{len(mine)} of {len(want)}")
-    for p in ("vision", "ocr-model"):
-        one = [ms(r["ts"]) for r in rows if r.get("purpose") == "test" and r.get("run_id") == f"{p}-1"]
-        two = [ms(r["ts"]) for r in rows if r.get("purpose") == "test" and r.get("run_id") == f"{p}-2"]
+    for first, second in run_pairs():
+        one = [ms(r["ts"]) for r in rows if r.get("purpose") == "test" and r.get("run_id") == first]
+        two = [ms(r["ts"]) for r in rows if r.get("purpose") == "test" and r.get("run_id") == second]
         if one and two:
-            checks.add(f"AC-42: every {p}-1 test row is earlier than every {p}-2 test row", max(one) < min(two))
+            checks.add(f"AC-42: every {first} test row is earlier than every {second} test row", max(one) < min(two))
         else:
-            skip(f"purpose:test rows for both {p}-1 and {p}-2 (AC-42)")
+            skip(f"purpose:test rows for both {first} and {second} (AC-42)")
+
+
+def run_pairs() -> list[tuple[str, str]]:
+    """(run 1, run 2) for each model pipeline of each evidence set that has two runs."""
+    return [tuple(s["run_ids"][p]) for s in SETS for p in ("vision", "ocr_model") if len(s["run_ids"][p]) == 2]
 
 
 def check_model_evidence(checks: Checks) -> None:
@@ -2406,7 +2638,7 @@ def check_model_evidence(checks: Checks) -> None:
         checks.add(f"AC-28: {rid}/run.json counts match the files", counts.get("records") == n_rec and counts.get("failures_by_kind") == dict(sorted(kinds.items()))
                    and counts.get("pages") == sum(len(e) for e in pages.values()), counts)
         checks.add(f"AC-43: {rid}/run.json thresholds_sha256 is the committed thresholds.json's", info.get("thresholds_sha256") == t_sha)
-        if rid != "vision-1" and rid != "vision-2":
+        if rid not in SET_OF[rid]["run_ids"]["vision"]:
             checks.add(f"AC-43: {rid}/run.json image_id is tesseract-image.json's", info.get("image_id") == image, info.get("image_id"))
         if names["R"]:
             checks.add(f"AC-44: {rid}/run.json rehearsal_commit is R and is an ancestor of its git_head",
@@ -2418,7 +2650,8 @@ def check_model_evidence(checks: Checks) -> None:
     if test_rows:
         bad = [r["ts"] for r in test_rows if r["system_prompt_sha256"] != manifest.get("vision-system.md" if r["pipeline"] == "vision" else "ocr-model-system.md")]
         checks.add("AC-43: every purpose:test row's system_prompt_sha256 is prompts/manifest.json's for its pipeline", not bad, bad[:2])
-    layer_a = [r for r in rows if str(r.get("run_id")).startswith("ocr-model-")]
+    layer_a_ids = {rid for s in SETS for rid in s["run_ids"]["ocr_model"]}
+    layer_a = [r for r in rows if r.get("run_id") in layer_a_ids]
     if layer_a:
         entries = {(s, e["source_file"]): e for s, es in pages.items() for e in es}
         bad = []
@@ -2431,11 +2664,14 @@ def check_model_evidence(checks: Checks) -> None:
             if r["user_prompt_sha256"] != hashlib.sha256(ocr_turn(r["source_file"], e["document_type"], json.loads(path.read_text())).encode()).hexdigest():
                 bad.append(r["source_file"])
         checks.add("AC-34: each ocr-model row's ocr_sha256 is the committed OCR file's, and its rebuilt user turn matches", not bad, bad[:2])
-        per: dict[tuple, set] = {}
-        for r in layer_a:
-            if r["run_id"] in ("ocr-model-1", "ocr-model-2"):
-                per.setdefault((r["seed"], r["source_file"]), set()).add((r["ocr_sha256"], r["system_prompt_sha256"]))
-        checks.add("AC-34: ocr-model-1 and ocr-model-2 used the same ocr_sha256 and system_prompt_sha256 per page", all(len(v) == 1 for v in per.values()))
+        for s in SETS:
+            pair = s["run_ids"]["ocr_model"]
+            per: dict[tuple, set] = {}
+            for r in layer_a:
+                if r["run_id"] in pair:
+                    per.setdefault((r["seed"], r["source_file"]), set()).add((r["ocr_sha256"], r["system_prompt_sha256"]))
+            if per:
+                checks.add(f"AC-34: {' and '.join(pair)} used the same ocr_sha256 and system_prompt_sha256 per page", all(len(v) == 1 for v in per.values()))
     else:
         skip("ocr-model ledger rows (AC-34)")
 
@@ -2485,37 +2721,66 @@ def check_sources(scratch: Path, args: Any, state: dict, checks: Checks) -> None
     )
 
 
+GENERATORS = ("scripts/corpus.py", "scripts/documents.py")
+GENERATOR_FIX = "Fix the corpus generator:"
+
+
+def manifests_anchor() -> str:
+    """M: the commit that first adds corpus-ocr/MANIFESTS.sha256 ('' when not there)."""
+    m = git("log", "--no-merges", "--diff-filter=A", "--format=%H", "--", "corpus-ocr/MANIFESTS.sha256").stdout.split()
+    return m[-1] if m else ""
+
+
 def check_history(scratch: Path, args: Any, state: dict, checks: Checks) -> None:
     """AC-38's diffs against main and M."""
-    paths = ["corpus/", "corpus-holdout/", "scorecard/scores.jsonl", "skills/", "scripts/reconcile.py", "scripts/degrade.py", "scripts/corpus.py"]
+    paths = ["corpus/", "corpus-holdout/", "scorecard/scores.jsonl", "skills/", "scripts/reconcile.py", "scripts/degrade.py"]
     diff = git("diff", "--exit-code", "--stat", "main", "--", *paths)
-    checks.add("AC-38: corpus, holdout, scores, Skills, reconcile, degrade and corpus.py equal main", diff.returncode == 0, diff.stdout.strip()[:120] or "no diff")
-    m = git("log", "--no-merges", "--diff-filter=A", "--format=%H", "--", "corpus-ocr/MANIFESTS.sha256").stdout.split()
-    m = m[-1] if m else ""
+    checks.add("AC-38: corpus, holdout, scores, Skills, reconcile and degrade equal main", diff.returncode == 0, diff.stdout.strip()[:120] or "no diff")
+    bad = []
+    for sha in git("log", "--format=%H", "main..HEAD", "--", *GENERATORS).stdout.split():
+        touched = set(git("show", "--name-only", "--format=", sha).stdout.split())
+        if not touched <= set(GENERATORS) or not git("show", "-s", "--format=%s", sha).stdout.startswith(GENERATOR_FIX):
+            bad.append(sha[:9])
+    checks.add(f"AC-38: every commit after main touching corpus.py or documents.py touches only those and has a '{GENERATOR_FIX}' subject", not bad, bad[:3])
+    m = manifests_anchor()
     diff = git("diff", "--exit-code", "--stat", m, "--", "scripts/scan_key.py") if m else None
     checks.add("AC-38: scripts/scan_key.py equals M", bool(m) and diff.returncode == 0, f"M {m[:9]}" + ("" if diff is None else f" {diff.stdout.strip()[:80]}"))
     check_history_evidence(checks)
 
 
 def check_history_evidence(checks: Checks) -> None:
-    """AC-11: A, A* and R in order, frozen, pushed, and earlier than anything a test run wrote."""
+    """AC-11 per evidence set: A, then each set's pre-registration and guarded commits, in order, frozen,
+    pushed, and earlier than anything the set's test runs wrote."""
+    checks.add("AC-8: evidence-sets.json loads under rules 1 to 5", not SETS_ERROR, SETS_ERROR[:110] or len(SETS))
     names = commit_names()
-    a, astar = names["A"], names["A*"]
+    a = names["A"]
     if not a:
         skip("commit A, the first commit adding scorecard/ocr-compare/thresholds.json (AC-11)")
         return
-    try:
-        e = module("ocr_preflight").manifests_commit()
-    except (SystemExit, Exception):  # noqa: BLE001
-        e = ""
-    checks.add("AC-11: commit A descends from scan_key.manifests_commit()", ancestor(e, a), (e[:9], a[:9]))
-    checks.add("AC-11: A* is on an origin branch", on_origin(astar), astar[:9])
-    checks.add("AC-11: git diff --quiet <A*> HEAD -- <guarded paths> holds at the final HEAD", git("diff", "--quiet", astar, "HEAD", "--", *GUARDED).returncode == 0)
+    m = manifests_anchor()
+    checks.add("AC-11: commit A descends from M", ancestor(m, a), (m[:9], a[:9]))
+    test_rows = [r for r in ledger_rows() if r.get("purpose") == "test"]
+    for s in SETS:
+        pre, frozen_at = evidence_sets.prereg_commit(s), evidence_sets.guarded_commit(s)
+        checks.add(f"AC-11: {s['id']}: prereg_commit and guarded_commit descend from its manifests_commit",
+                   ancestor(s["manifests_commit"], pre) and ancestor(s["manifests_commit"], frozen_at), (str(pre)[:9], str(frozen_at)[:9]))
+        checks.add(f"AC-11: {s['id']}: prereg_commit is on an origin branch", on_origin(pre or ""), str(pre)[:9])
+        ids = evidence_sets.run_ids(s)
+        when = [ms(r["ts"]) for r in test_rows if r.get("run_id") in ids]
+        when += [ms(i["started_at"]) for i in (run_info(rid) for rid in ids) if i]
+        if when:
+            checks.add(f"AC-11: {s['id']}: prereg_commit's committer time is earlier than every test ts and started_at of the set",
+                       bool(pre) and commit_time(pre) < min(when), str(pre)[:9])
+    if CURRENT:
+        frozen_at = evidence_sets.guarded_commit(CURRENT) or ""
+        checks.add(f"AC-11: {CURRENT['id']} (current): git diff --quiet <guarded_commit> HEAD -- <guarded paths>",
+                   bool(frozen_at) and git("diff", "--quiet", frozen_at, "HEAD", "--", *GUARDED).returncode == 0, frozen_at[:9])
+    else:
+        skip("a current evidence set (AC-11: its guarded paths frozen to HEAD)")
     frozen = git("log", "--format=%H", f"{a}..HEAD", "--", "scorecard/ocr-compare/thresholds.json", "scripts/ocr_regex.py").stdout.split()
     checks.add("AC-11: thresholds.json and ocr_regex.py are unchanged since A", not frozen, frozen[:2])
     a_ms = commit_time(a)
     stamps = []
-    test_rows = [r for r in ledger_rows() if r.get("purpose") == "test"]
     if test_rows:
         stamps.append(("the earliest purpose:test ledger ts", min(ms(r["ts"]) for r in test_rows)))
     infos = {rid: run_info(rid) for rid in TEST_RUN_IDS}
@@ -2543,10 +2808,13 @@ def check_history_evidence(checks: Checks) -> None:
     for rid, info in infos.items():
         if not info:
             continue
+        s = SET_OF[rid]
+        pre, frozen_at = evidence_sets.prereg_commit(s) or "", evidence_sets.guarded_commit(s) or ""
         head, crc = info.get("git_head", ""), info.get("compare_rules_commit", "")
-        checks.add(f"AC-11: {rid}: compare_rules_commit is an ancestor of git_head and on an origin branch", ancestor(crc, head) and on_origin(crc), crc[:9])
-        checks.add(f"AC-11: {rid}: git_head descends from A*, with no guarded change between them, and guarded_commit is A*",
-                   ancestor(astar, head) and git("diff", "--quiet", astar, head, "--", *GUARDED).returncode == 0 and info.get("guarded_commit") == astar)
+        checks.add(f"AC-11: {rid}: compare_rules_commit is its set's prereg_commit and an ancestor of git_head", crc == pre and ancestor(crc, head), crc[:9])
+        checks.add(f"AC-11: {rid}: guarded_commit is its set's, git_head descends from it, with no guarded change between them",
+                   info.get("guarded_commit") == frozen_at and ancestor(frozen_at, head) and git("diff", "--quiet", frozen_at, head, "--", *GUARDED).returncode == 0,
+                   (str(info.get("guarded_commit"))[:9], frozen_at[:9]))
 
 
 def check_repo(scratch: Path, args: Any, state: dict, checks: Checks) -> None:
@@ -2613,13 +2881,26 @@ def main() -> int:
 
 # ------------------------------------------------------------------------------ --full: the tamper harness
 
-STEP7 = (
-    ("vision_extract.py", ("--pipeline", "vision", "--purpose", "test", "--run-id", "vision-1")),
-    ("vision_extract.py", ("--pipeline", "ocr_model", "--purpose", "test", "--run-id", "ocr-model-1")),
-    ("ocr_regex.py", ("--purpose", "test", "--run-id", "ocr-regex-1")),
-    ("tesseract_ocr.py", ("--purpose", "test", "--mode", "bulk")),
-    ("tesseract_ocr.py", ("--purpose", "test", "--mode", "timed")),
-)
+def step7(s: dict[str, Any] | None) -> tuple:
+    """Step 7's five test commands with the evidence set's first run ids; () with no set, when every one would stop at P20 or P24."""
+    if s is None:
+        return ()
+    ids = s["run_ids"]
+    return (
+        ("vision_extract.py", ("--pipeline", "vision", "--purpose", "test", "--run-id", ids["vision"][0])),
+        ("vision_extract.py", ("--pipeline", "ocr_model", "--purpose", "test", "--run-id", ids["ocr_model"][0])),
+        ("ocr_regex.py", ("--purpose", "test", "--run-id", ids["ocr_regex"][0])),
+        ("tesseract_ocr.py", ("--purpose", "test", "--mode", "bulk")),
+        ("tesseract_ocr.py", ("--purpose", "test", "--mode", "timed")),
+    )
+
+
+def next_run_id(ids: list[str]) -> str:
+    """The run id after a set's last one for a pipeline (vision-2 -> vision-3): never valid."""
+    return f"{ids[-1].rpartition('-')[0]}-{len(ids) + 1}"
+
+
+STEP7 = step7(CURRENT)
 OCR_STEP7 = STEP7[1:]
 MARK = "tamper-harness:"
 PATCHED_DETAIL = "manifests_commit made to fail"
@@ -2667,7 +2948,7 @@ if "image_id" in patches:
 if "manifests_commit" in patches:
     pf.manifests_commit = fail_commit
 if "compare_rules" in patches:
-    pf.compare_rules = lambda: subprocess.CompletedProcess([], 1, "", %(compare)r + "\\n")
+    pf.compare_rules = lambda scorer: subprocess.CompletedProcess([], 1, "", %(compare)r + "\\n")
 if "record_inspect" in patches:
     seen = []
     pf.subprocess.run = lambda argv, **kw: seen.append([argv, kw.get("timeout")]) or subprocess.CompletedProcess(argv, 1, "", "")
@@ -3031,8 +3312,7 @@ def full_test_scope(h: Tamper, checks: Checks) -> None:
         ("one page_sha256 altered", {"page_sha256": "0" * 64}, f"page_sha256 {'0' * 64} != reference {refs[vname + '#1']}"),
         ("one image_id altered", {"image_id": OTHER_IMAGE}, f"image_id {OTHER_IMAGE} != tesseract-image.json {image_id}"),
     )
-    p23 = (("vision_extract.py", ("--pipeline", "ocr_model", "--purpose", "test", "--run-id", "ocr-model-1", "--seed", "31001")),
-           ("ocr_regex.py", ("--purpose", "test", "--run-id", "ocr-regex-1", "--seed", "31001")))
+    p23 = tuple((name, (*argv, "--seed", "31001")) for name, argv in STEP7[1:3])
     for label, change, detail in cases:
         if change is None:
             victim.unlink()
@@ -3047,19 +3327,20 @@ def full_stamps(h: Tamper, checks: Checks) -> None:
     h.restore()
     h.each("AC-7 P9: manifests_commit made to fail", STEP7, f"error: cannot compute scan_key.manifests_commit(): {PATCHED_DETAIL}",
            patches={"manifests_commit": True})
+    scorer = CURRENT["scorer"]
     h.restore()
-    with (h.wt / "scripts" / "compare_ocr.py").open("ab") as fh:
+    with (h.wt / scorer).open("ab") as fh:
         fh.write(b"\n")
-    h.each("AC-7 P10: an uncommitted compare_ocr.py", STEP7, "error: scripts/compare_ocr.py has uncommitted changes")
+    h.each("AC-7 P10: an uncommitted scorer", STEP7, f"error: {scorer} has uncommitted changes")
     h.restore()
-    h.each("AC-7 P11: --print-rules-sha256 made to fail", STEP7, f"error: scripts/compare_ocr.py --print-rules-sha256 failed: exit 1: {COMPARE_DETAIL}",
+    h.each("AC-7 P11: --print-rules-sha256 made to fail", STEP7, f"error: {scorer} --print-rules-sha256 failed: exit 1: {COMPARE_DETAIL}",
            patches={"compare_rules": True})
 
     comment = lambda p: p.write_bytes(p.read_bytes() + b"# tamper harness: an unpushed local commit\n")  # noqa: E731
     h.restore()
-    sha = h.commit("scripts/compare_ocr.py", comment, "tamper harness: P12")
-    h.each("AC-7 P12: the last compare_ocr.py commit is not on origin", STEP7,
-           f"error: commit {sha} (last to touch scripts/compare_ocr.py) is not on any origin branch; push it first")
+    sha = h.commit(scorer, comment, "tamper harness: P12")
+    h.each("AC-7 P12: the last scorer commit is not on origin", STEP7,
+           f"error: commit {sha} (last to touch {scorer}) is not on any origin branch; push it first")
     checks.add("AC-7 P12: the local commit is on no origin branch (never pushed)", not on_origin(sha), sha[:9])
     h.restore()
     sha = h.commit("scripts/tune_thresholds.py", comment, "tamper harness: P21")
@@ -3109,7 +3390,8 @@ def full_run_scope(h: Tamper, checks: Checks) -> None:
         fh.writelines(json.dumps({"purpose": "smoke", "run_id": "smoke", "seed": 42, "source_file": "tamper.pdf"}) + "\n" for _ in range(10 - have))
     h.each("AC-8 P14: a ledger that already has 10 smoke rows", smoke, "error: smoke calls would exceed 10 (10 already in calls.jsonl)", extra=("--out", smoke_out, "--dry-run"))
 
-    seeded = {"runs/vision-1/31001.json": STEP7[0], "runs/ocr-model-1/31001.json": STEP7[1], "runs/ocr-regex-1/31001.json": STEP7[2], "ocr/31001": STEP7[3]}
+    seeded = {f"runs/{argv[argv.index('--run-id') + 1]}/31001.json": (name, argv) for name, argv in STEP7[:3]}
+    seeded["ocr/31001"] = STEP7[3]
     for rel, (name, argv) in seeded.items():
         h.restore()
         target = h.out / rel
@@ -3122,12 +3404,13 @@ def full_run_scope(h: Tamper, checks: Checks) -> None:
                  f"error: scorecard/ocr-compare/{rel} exists; pass --resume to recover an interrupted run (pages already attempted are never redone)")
 
     h.restore()
+    v, o, r = (CURRENT["run_ids"][p] for p in ("vision", "ocr_model", "ocr_regex"))
     p20 = (
-        ("vision_extract.py", ("--pipeline", "ocr_model", "--purpose", "test", "--run-id", "vision-1"), "--pipeline ocr_model", "ocr-model-1, ocr-model-2"),
-        ("vision_extract.py", ("--pipeline", "vision", "--purpose", "test", "--run-id", "ocr-model-2"), "--pipeline vision", "vision-1, vision-2"),
-        ("ocr_regex.py", ("--purpose", "test", "--run-id", "ocr-regex-2"), "ocr_regex.py", "ocr-regex-1"),
-        ("vision_extract.py", ("--pipeline", "vision", "--purpose", "test", "--run-id", "vision-3"), "--pipeline vision", "vision-1, vision-2"),
-        ("vision_extract.py", ("--pipeline", "vision", "--purpose", "tuning", "--run-id", "vision-1", *fx, "--seed", "42", "--out", tuning_out), "--pipeline vision", "fixture-vision-<k>"),
+        ("vision_extract.py", ("--pipeline", "ocr_model", "--purpose", "test", "--run-id", v[0]), "--pipeline ocr_model", ", ".join(o)),
+        ("vision_extract.py", ("--pipeline", "vision", "--purpose", "test", "--run-id", o[-1]), "--pipeline vision", ", ".join(v)),
+        ("ocr_regex.py", ("--purpose", "test", "--run-id", next_run_id(r)), "ocr_regex.py", ", ".join(r)),
+        ("vision_extract.py", ("--pipeline", "vision", "--purpose", "test", "--run-id", next_run_id(v)), "--pipeline vision", ", ".join(v)),
+        ("vision_extract.py", ("--pipeline", "vision", "--purpose", "tuning", "--run-id", v[0], *fx, "--seed", "42", "--out", tuning_out), "--pipeline vision", "fixture-vision-<k>"),
         ("vision_extract.py", ("--pipeline", "vision", "--purpose", "smoke", "--run-id", "fixture-vision-1", *fx, "--seed", "42", "--out", smoke_out), "--pipeline vision", "smoke"),
     )
     for name, argv, who, expected in p20:
@@ -3144,7 +3427,10 @@ def full_run_scope(h: Tamper, checks: Checks) -> None:
     # AC-42: run order, on seeded copies.
     import scan_key
 
-    for p, pipe in (("vision", "vision"), ("ocr-model", "ocr_model")):
+    for pipe in ("vision", "ocr_model"):
+        if len(CURRENT["run_ids"][pipe]) != 2:
+            continue
+        p = CURRENT["run_ids"][pipe][0][:-2]
         run2 = ("--pipeline", pipe, "--purpose", "test", "--run-id", f"{p}-2", "--dry-run")
         run1 = ("--pipeline", pipe, "--purpose", "test", "--run-id", f"{p}-1", "--dry-run")
         h.restore()
@@ -3201,10 +3487,13 @@ def check_full(scratch: Path, args: Any, state: dict, checks: Checks) -> None:
         seeds = [int(s) for s in t.get("tuning_seeds", [])]
         if regenerate_fixtures(wt, fixtures, seeds, checks):
             full_pixels(fixtures, t, checks)
-            full_positive(h, checks)
-            full_test_scope(h, checks)
-            full_stamps(h, checks)
-            full_run_scope(h, checks)
+            if STEP7:
+                full_positive(h, checks)
+                full_test_scope(h, checks)
+                full_stamps(h, checks)
+                full_run_scope(h, checks)
+            else:
+                skip("a current evidence set (--full: the positive control and the test-run tamper cases launch its run ids)")
             logged = [line for line in h.docker_log.read_text().splitlines() if line.strip()]
             checks.add("AC-6, AC-9: the runners asked docker for nothing but 'image inspect'", all(line.startswith("image inspect") for line in logged),
                        sorted({line.split()[0] for line in logged}))

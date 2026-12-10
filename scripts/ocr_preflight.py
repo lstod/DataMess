@@ -16,16 +16,23 @@ stop at the first failure, print exactly one ``error: ...`` line (a few pass ``s
 own multi-line text through) and exit 1. Before the guard passes nothing has been read past
 the reference files, no client or container exists, and no ledger or timing row is written.
 
-The numbers P1..P23 are stable labels from the spec, not the order. The order is:
-P1, P2, P3, P20, P4, P5, P6, P7, P8, P9, P10, P11, P12, P21, P19, P18, P22, P13, P14, P15,
-P16, P17, P23 -- cheap argument checks first, then the answer key, then the pre-registered
-files and the commits that froze them, then run state, then the pages.
+The numbers P1..P24 are stable labels from the spec, not the order. The order is:
+P1, P2, P3, P20, P4, P5, P6, P7, P8, P9, P24, P10, P11, P11b, P12, P21, P21b, P19, P18, P22,
+P13, P14, P15, P16, P17, P23 -- cheap argument checks first, then the answer key, then the
+pre-registered files and the commits that froze them, then run state, then the pages.
+
+**Which comparison a test run belongs to** is not written here. The registry,
+``scorecard/ocr-compare/evidence-sets.json`` (read through ``evidence_sets``), names every
+evidence set; the current one supplies the test run ids, the run order, the scorer whose rules
+are stamped on each row and the commit that froze the guarded files. So a new comparison is a
+registry entry and its own scorer, and the registry and its loader are guarded files themselves.
 
 **No environment test hooks.** Each thing the guard asks the outside world -- git, ``docker
-image inspect``, ``compare_ocr.py --print-rules-sha256`` -- is one module function, so
+image inspect``, the current scorer's ``--print-rules-sha256`` -- is one module function, so
 check_ocr_extract.py can replace it in-process for one cause at a time. The paths under
 ``scorecard/ocr-compare/`` are module attributes that ``relocate`` rebinds for the same
-reason; every runner reads them as ``ocr_preflight.<NAME>`` at call time, never by copying.
+reason (the registry, and the run ids read from it, included); every runner reads them as
+``ocr_preflight.<NAME>`` at call time, never by copying.
 
 It also holds the few helpers the runners share -- the ledger append that ``fsync``s, the
 millisecond timestamps, the host load figures -- so there is one of each.
@@ -45,6 +52,7 @@ from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import evidence_sets  # noqa: E402
 import scan_key  # noqa: E402
 from checks import FIXTURE_SEEDS  # noqa: E402
 
@@ -72,21 +80,35 @@ GUARDED = (
     "scripts/ocr_preflight.py",
     "scripts/page_pixels.py",
     "scripts/tune_thresholds.py",
+    "scripts/evidence_sets.py",
+    "scorecard/ocr-compare/evidence-sets.json",
 )
-TEST_RUN_IDS = {
-    "vision": ("vision-1", "vision-2"),
-    "ocr_model": ("ocr-model-1", "ocr-model-2"),
-    "ocr_regex": ("ocr-regex-1",),
-}
 TUNING_PREFIX = {"vision": "fixture-vision", "ocr_model": "fixture-ocr-model", "ocr_regex": "fixture-ocr-regex"}
-P18_PREFIX = {"vision-2": "vision", "ocr-model-2": "ocr-model"}
-P19_PREFIX = {"vision-1": "vision", "ocr-model-1": "ocr-model"}
 FIX = "  fix"
+
+# Built from the registry's current set by relocate(): {pipeline: test run ids}, and for each
+# model pipeline with a <p>-1, <p>-2 pair, run 2 -> <p> (P18) and run 1 -> <p> (P19).
+# All empty when no set is current, so P20 then accepts no test run id.
+TEST_RUN_IDS: dict[str, tuple[str, ...]] = {}
+P18_PREFIX: dict[str, str] = {}
+P19_PREFIX: dict[str, str] = {}
+
+
+def run_order(current: dict[str, Any] | None) -> tuple[dict[str, tuple[str, ...]], dict[str, str], dict[str, str]]:
+    """(TEST_RUN_IDS, P18_PREFIX, P19_PREFIX) for an evidence set, or all empty for None."""
+    ids = {p: tuple(current["run_ids"].get(p, ())) if current else () for p in evidence_sets.PIPELINES}
+    p18, p19 = {}, {}
+    for pipeline in ("vision", "ocr_model"):
+        pair = ids[pipeline]
+        if len(pair) == 2 and pair[0].endswith("-1") and pair[1] == pair[0][:-2] + "-2":
+            p19[pair[0]] = p18[pair[1]] = pair[0][:-2]
+    return ids, p18, p19
 
 
 def relocate(out: Path) -> None:
     """Point every scorecard/ocr-compare path at ``out``. The check uses it on scratch copies."""
-    global OUT, CALLS, TIMING, RUNS, OCR_DIR, THRESHOLDS, PRICING, SOURCES, IMAGE_JSON, PROMPTS
+    global OUT, CALLS, TIMING, RUNS, OCR_DIR, THRESHOLDS, PRICING, SOURCES, IMAGE_JSON, PROMPTS, REGISTRY
+    global TEST_RUN_IDS, P18_PREFIX, P19_PREFIX
     OUT = Path(out)
     CALLS = OUT / "calls.jsonl"
     TIMING = OUT / "timing.jsonl"
@@ -97,9 +119,14 @@ def relocate(out: Path) -> None:
     SOURCES = OUT / "sources.json"
     IMAGE_JSON = OUT / "tesseract-image.json"
     PROMPTS = OUT / "prompts"
-
-
-relocate(REPO / "scorecard" / "ocr-compare")
+    REGISTRY = evidence_sets.REGISTRY = OUT / "evidence-sets.json"
+    # A registry load() refuses still names its run ids here, so a test run gets past P20 to the
+    # refusal that explains it: P6 when the registry is uncommitted, P24 when it is committed.
+    try:
+        current = evidence_sets.current(manifests_commit())
+    except SystemExit:
+        current = evidence_sets.current_as_written()
+    TEST_RUN_IDS, P18_PREFIX, P19_PREFIX = run_order(current)
 
 
 # ------------------------------------------------------------------------------ shared helpers
@@ -240,10 +267,10 @@ def load_test_manifests(corpus_root: Path) -> dict[int, dict]:
     return scan_key.load_test_manifests(corpus_root, require_committed=True)
 
 
-def compare_rules() -> subprocess.CompletedProcess:
-    """``compare_ocr.py --print-rules-sha256``, the rules ocr-compare will score with."""
+def compare_rules(scorer: str) -> subprocess.CompletedProcess:
+    """``<scorer> --print-rules-sha256``, the rules the current evidence set will be scored with."""
     return subprocess.run(
-        [sys.executable, str(SCRIPTS / "compare_ocr.py"), "--print-rules-sha256"],
+        [sys.executable, str(REPO / scorer), "--print-rules-sha256"],
         cwd=REPO,
         capture_output=True,
         text=True,
@@ -260,6 +287,10 @@ def image_id() -> str | None:
         timeout=30,
     )
     return out.stdout.strip() if out.returncode == 0 and out.stdout.strip() else None
+
+
+# After the probes, because reading the registry's current set asks manifests_commit().
+relocate(REPO / "scorecard" / "ocr-compare")
 
 
 # ------------------------------------------------------------------------------ the guard
@@ -393,12 +424,18 @@ def preflight(
             _fail(f"error: cannot compute scan_key.manifests_commit(): {str(exc).splitlines()[0] if str(exc) else type(exc).__name__}")
         if not stamps["manifests_commit"]:
             _fail("error: cannot compute scan_key.manifests_commit(): it returned an empty string")
+        # P24: an evidence set is registered for this answer key; a registry load() refuses stops here too.
+        current = evidence_sets.current(stamps["manifests_commit"])
+        if current is None:
+            _fail(f"error: no evidence set in {evidence_sets.REL} is current for manifests_commit {stamps['manifests_commit']}; "
+                  "register one before a test run")
+        scorer = current["scorer"]
         # P10
-        if uncommitted(["scripts/compare_ocr.py"]):
-            _fail("error: scripts/compare_ocr.py has uncommitted changes")
+        if uncommitted([scorer]):
+            _fail(f"error: {scorer} has uncommitted changes")
         # P11
         try:
-            done = compare_rules()
+            done = compare_rules(scorer)
             printed = (done.stdout or "").strip()
             if done.returncode != 0:
                 detail = f"exit {done.returncode}" + (f": {(done.stderr or '').strip().splitlines()[0]}" if (done.stderr or "").strip() else "")
@@ -409,17 +446,24 @@ def preflight(
         except (OSError, subprocess.TimeoutExpired) as exc:
             detail = f"{type(exc).__name__}: {exc}"
         if detail:
-            _fail(f"error: scripts/compare_ocr.py --print-rules-sha256 failed: {detail}")
+            _fail(f"error: {scorer} --print-rules-sha256 failed: {detail}")
+        # P11b: the rules are the ones the set registered.
+        if printed != current["rules_sha256"]:
+            _fail(f"error: {scorer} --print-rules-sha256 printed {printed}, but evidence set {current['id']} records {current['rules_sha256']}")
         stamps["compare_rules_sha256"] = printed
         # P12
-        sha = last_commit(["scripts/compare_ocr.py"])
+        sha = last_commit([scorer])
         if not sha or not on_origin(sha):
-            _fail(f"error: commit {sha or '<none>'} (last to touch scripts/compare_ocr.py) is not on any origin branch; push it first")
+            _fail(f"error: commit {sha or '<none>'} (last to touch {scorer}) is not on any origin branch; push it first")
         stamps["compare_rules_commit"] = sha
         # P21
         astar = last_commit(GUARDED)
         if not astar or not on_origin(astar):
             _fail(f"error: commit {astar or '<none>'} (last to touch a pre-registered path) is not on any origin branch; push it first")
+        # P21b: A* is the commit that froze the current set's guarded files.
+        frozen = evidence_sets.guarded_commit(current)
+        if astar != frozen:
+            _fail(f"error: A* {astar} is not evidence set {current['id']}'s guarded_commit {frozen}")
         stamps["guarded_commit"] = astar
         # P19: run 1 never starts once run 2 has begun.
         if run_id in P19_PREFIX:
