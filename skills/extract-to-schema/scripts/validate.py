@@ -31,10 +31,13 @@ this because that assertion failed: the Skill was packaged wrongly. Zip the *dir
 from __future__ import annotations
 
 import argparse
+import copy
 import json
+import re
 import sys
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any, Callable, Iterator
 
 FINGERPRINT = "docmess-validate/1"
 
@@ -76,6 +79,138 @@ def _pages_ascending(
 DocMessValidator = validators.extend(
     Draft202012Validator, {"pagesAscending": _pages_ascending}
 )
+
+
+def parse_money(value: Any) -> Decimal | None:
+    """A money string as a Decimal, or None if it is not money. A verbatim copy of the scorer's.
+
+    The scorer is ``reconcile.as_decimal`` in the DocMess repository, which this file cannot
+    import. Two parsers that disagree on ``"1.234,56"`` would let the sign check and the scorer
+    read different numbers off the same field, so ``check_sign.py`` holds this copy to the
+    original on every money string in the answer keys and the runs. Anything in the repository
+    passes ``reconcile.as_decimal`` itself as ``sign_check``'s ``parse``.
+    """
+    if isinstance(value, (int, float)):
+        return Decimal(str(value))
+    if not isinstance(value, str):
+        return None
+    text = value.strip().replace(" ", "").replace("\u00a0", "")
+    text = re.sub(r"^[A-Z]{0,3}[£$€]?", "", text)
+    if re.fullmatch(r"-?\d{1,3}(\.\d{3})+,\d{2}", text):  # 1.234,56
+        text = text.replace(".", "").replace(",", ".")
+    else:
+        text = text.replace(",", "")
+    try:
+        return Decimal(text)
+    except InvalidOperation:
+        return None
+
+
+SIGN_FIELD = "retainer_credit"
+
+
+def _figure(fields: dict[str, Any], name: str, parse: Callable[[Any], Any]) -> Decimal | None:
+    """The figure a field asserts, or None if it asserts none: absent, unreadable, null, or not
+    a finite amount. ``Decimal("nan") > 0`` raises, so NaN and Infinity count as not read."""
+    field = fields.get(name)
+    if not isinstance(field, dict) or field.get("confidence") == "unreadable" or field.get("value") is None:
+        return None
+    try:
+        amount = parse(field["value"])
+    except (ArithmeticError, ValueError, TypeError):
+        return None
+    if not isinstance(amount, Decimal) or not amount.is_finite():
+        return None
+    return amount
+
+
+def sign_check(
+    records: list[dict[str, Any]], parse: Callable[[Any], Any] | None = None
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Protect the sign of an invoice's retainer credit. Returns (checked records, changes).
+
+    The invoice prints the credit negative, on a line reading "Less retainer applied on
+    account -9,814.23", and its own arithmetic is ``subtotal + credit == net``. A reading that
+    drops the minus sign is still the right amount, and nothing else in the contract notices.
+    So, for each invoice whose credit was read:
+
+    - **A, the arithmetic proves the sign.** Subtotal and net were read and ``subtotal - |credit|
+      == net`` to the cent: the credit is ``-|credit|``. Only a positive credit changes, and only
+      its sign; confidence, evidence and reason stay as they were.
+    - **B, the arithmetic contradicts the reading.** Subtotal and net were read and neither sign
+      reconciles: one of the three figures is wrong and this cannot say which. The value stays and
+      the credit is marked ``low``, with the sums in the reason.
+    - **C, the arithmetic cannot be checked.** Subtotal or net was not read and the credit is
+      positive. A retainer credit on an invoice is never positive, so it is marked ``low``. The
+      value stays: without the arithmetic there is no proof of what it should be.
+
+    Nothing is derived. No figure that was not read is filled in, and no value other than the
+    credit's sign is ever changed, which is the same line ``SKILL.md`` draws for the total.
+
+    ``parse`` reads every money string; it defaults to ``parse_money``. The input is not mutated.
+    """
+    parse = parse or parse_money
+    checked = copy.deepcopy(records)
+    changes: list[dict[str, Any]] = []
+    for index, record in enumerate(checked):
+        if not isinstance(record, dict) or record.get("document_type") != "invoice":
+            continue
+        fields = record.get("fields")
+        if not isinstance(fields, dict):
+            continue
+        credit = _figure(fields, SIGN_FIELD, parse)
+        if credit is None:
+            continue
+        subtotal = _figure(fields, "subtotal", parse)
+        net = _figure(fields, "net_amount", parse)
+        size = abs(credit)
+        note = None
+        if subtotal is not None and net is not None:
+            if subtotal - size == net:
+                if credit <= 0:
+                    continue
+                part = "A"
+            elif subtotal + size == net:
+                continue
+            else:
+                part = "B"
+                note = (
+                    f"sign check B: subtotal {format(subtotal, 'f')} less {format(size, 'f')} is not net "
+                    f"{format(net, 'f')}, and neither is subtotal plus {format(size, 'f')}; check all three figures"
+                )
+        elif credit > 0:
+            unread = [name for name, amount in (("subtotal", subtotal), ("net_amount", net)) if amount is None]
+            part = "C"
+            note = (
+                "sign check C: a retainer credit on an invoice is never positive, and the arithmetic cannot "
+                f"be checked because {' and '.join(unread)} {'is' if len(unread) == 1 else 'are'} not read"
+            )
+        else:
+            continue
+
+        field = fields[SIGN_FIELD]
+        before = (field.get("value"), field.get("confidence"))
+        if part == "A":
+            field["value"] = format(-size, "f")
+        else:
+            reason = field.get("reason")
+            if field.get("confidence") == "low" and isinstance(reason, str) and note in reason:
+                continue
+            field["confidence"] = "low"
+            field["reason"] = f"{reason} {note}" if reason else note
+        changes.append({
+            "index": index,
+            "source_file": record.get("source_file"),
+            "document_id": record.get("document_id"),
+            "part": part,
+            "field": SIGN_FIELD,
+            "value_before": before[0],
+            "value_after": field.get("value"),
+            "confidence_before": before[1],
+            "confidence_after": field.get("confidence"),
+            "note": note,
+        })
+    return checked, changes
 
 
 def load(path: Path) -> list[dict[str, Any]]:
@@ -152,6 +287,13 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Validate DocMess extraction records.")
     ap.add_argument("path", type=Path, help="extractions.json, or any file holding records")
     ap.add_argument("--quiet", "-q", action="store_true", help="Failures only.")
+    ap.add_argument(
+        "--sign-check",
+        type=Path,
+        metavar="OUT",
+        help="If every record holds, also apply the retainer credit sign check and write the checked "
+        "records to OUT and the list of changes to OUT.changes.json.",
+    )
     args = ap.parse_args()
 
     if not SCHEMA.is_file():
@@ -193,6 +335,26 @@ def main() -> int:
         )
         fields = sum(len(r.get("fields") or {}) for r in records)
         print(f"  ok    {fields} fields, {flagged} flagged for review, 0 breaches")
+
+    if args.sign_check is not None:
+        checked, changes = sign_check(records)
+        changes_path = args.sign_check.with_name(args.sign_check.name + ".changes.json")
+        args.sign_check.write_text(json.dumps(checked, indent=2) + "\n")
+        changes_path.write_text(json.dumps(changes, indent=2) + "\n")
+        parts = {p: sum(1 for c in changes if c["part"] == p) for p in "ABC"}
+        print(
+            f"sign-check: {len(changes)} changes (A {parts['A']}, B {parts['B']}, C {parts['C']}) "
+            f"-> {args.sign_check}"
+        )
+        breaches = [
+            describe(error, index)
+            for index, record in enumerate(checked)
+            for error in sorted(validator.iter_errors(record), key=lambda e: list(e.absolute_path))
+        ]
+        if breaches:
+            for line in breaches:
+                print(f"  FAIL  {line}")
+            return 1
     return 0
 
 
