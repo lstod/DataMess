@@ -115,6 +115,13 @@ The three sign-check rows are the same outputs after an arithmetic check on the 
   payment terms at the full stop. Vision has two remaining errors: it still drops that full stop
   on about a third of invoices (56), and it drops the minus sign on a negative retainer credit
   (50).
+- **With the sign check, OCR plus model pulls ahead.** A free arithmetic check on the sign of
+  `retainer_credit`, pre-registered under `sign-check-prereg`, removes every dropped minus sign
+  from both model pipelines. Vision's remaining error is the dropped full stop in `payment_terms`,
+  which arithmetic can't catch, so OCR plus model moves ahead: 99.4% (99.0–99.7) against 97.5%
+  (96.8–98.1). Vision's flag precision falls to 17 of 27, because corrected credits keep the `low`
+  flag the model had already put on them. The full report is
+  [docs/evidence/ocr-compare/report-gt2s.md](docs/evidence/ocr-compare/report-gt2s.md).
 - **Flags:** vision's are the only ones that can be trusted, at 17 of 17. The rules never read the
   handwriting, so they miss all ten contradictions in case 8.
 - **Cost per 1,000 pages:** USD 21.06 for vision, USD 16.85 for OCR plus model and USD 0.005 for
