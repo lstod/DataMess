@@ -1,0 +1,575 @@
+{
+  "rules_sha256": "3f68cb12581f9dd66bc2b4a563bb03a55ba9a194553e27d9cdc3d85c3eeb9cbc",
+  "schema": "docmess-sign-check/1",
+  "seeds": {
+    "31001": {
+      "changes": [
+        {
+          "confidence_after": "high",
+          "confidence_before": "high",
+          "document_id": "INV-2026-0989",
+          "field": "retainer_credit",
+          "index": 6,
+          "note": null,
+          "part": "A",
+          "source_file": "scan_20260814_115955.pdf",
+          "value_after": "-2922.83",
+          "value_before": "2922.83"
+        },
+        {
+          "confidence_after": "high",
+          "confidence_before": "high",
+          "document_id": "INV-2026-1177",
+          "field": "retainer_credit",
+          "index": 11,
+          "note": null,
+          "part": "A",
+          "source_file": "scan_20260814_119226.pdf",
+          "value_after": "-3303.39",
+          "value_before": "3303.39"
+        },
+        {
+          "confidence_after": "low",
+          "confidence_before": "low",
+          "document_id": "INV-2026-1185",
+          "field": "retainer_credit",
+          "index": 13,
+          "note": null,
+          "part": "A",
+          "source_file": "scan_20260814_119633.pdf",
+          "value_after": "-3222.64",
+          "value_before": "3222.64"
+        },
+        {
+          "confidence_after": "high",
+          "confidence_before": "high",
+          "document_id": "INV-2026-1193",
+          "field": "retainer_credit",
+          "index": 14,
+          "note": null,
+          "part": "A",
+          "source_file": "scan_20260814_120009.pdf",
+          "value_after": "-11565.03",
+          "value_before": "11565.03"
+        }
+      ],
+      "output_sha256": "641f8f8ccfdac9ccaaca9940e818f9cdcf06c8a150645f10e24de3875c2b7805",
+      "source_sha256": "187b2e47f995c8b559a65c148fc44072c61b4feec2380abfb411ce733fe0b989"
+    },
+    "31002": {
+      "changes": [
+        {
+          "confidence_after": "high",
+          "confidence_before": "high",
+          "document_id": "INV-2026-0948",
+          "field": "retainer_credit",
+          "index": 3,
+          "note": null,
+          "part": "A",
+          "source_file": "scan_20260814_114551.pdf",
+          "value_after": "-5554.40",
+          "value_before": "5554.40"
+        },
+        {
+          "confidence_after": "high",
+          "confidence_before": "high",
+          "document_id": "INV-2026-1707",
+          "field": "retainer_credit",
+          "index": 12,
+          "note": null,
+          "part": "A",
+          "source_file": "scan_20260814_117864.pdf",
+          "value_after": "-5571.44",
+          "value_before": "5571.44"
+        }
+      ],
+      "output_sha256": "40555bf2b764d3b70a65fca4728f03773736ec9bbb08ee124a2b74d460c36f50",
+      "source_sha256": "5a0bc721796361b98fb0899d8c72752125c7c315b17f7069e51eda9c0ef61424"
+    },
+    "31003": {
+      "changes": [
+        {
+          "confidence_after": "high",
+          "confidence_before": "high",
+          "document_id": "INV-2026-0766",
+          "field": "retainer_credit",
+          "index": 2,
+          "note": null,
+          "part": "A",
+          "source_file": "scan_20260814_114902.pdf",
+          "value_after": "-101763.58",
+          "value_before": "101763.58"
+        },
+        {
+          "confidence_after": "high",
+          "confidence_before": "high",
+          "document_id": "INV-2026-0898",
+          "field": "retainer_credit",
+          "index": 3,
+          "note": null,
+          "part": "A",
+          "source_file": "scan_20260814_115602.pdf",
+          "value_after": "-9905.42",
+          "value_before": "9905.42"
+        },
+        {
+          "confidence_after": "low",
+          "confidence_before": "low",
+          "document_id": "INV-2026-1018",
+          "field": "retainer_credit",
+          "index": 5,
+          "note": null,
+          "part": "A",
+          "source_file": "scan_20260814_116846.pdf",
+          "value_after": "-2422.08",
+          "value_before": "2422.08"
+        },
+        {
+          "confidence_after": "high",
+          "confidence_before": "high",
+          "document_id": "INV-2026-1546",
+          "field": "retainer_credit",
+          "index": 8,
+          "note": null,
+          "part": "A",
+          "source_file": "scan_20260814_118217.pdf",
+          "value_after": "-3803.30",
+          "value_before": "3803.30"
+        },
+        {
+          "confidence_after": "high",
+          "confidence_before": "high",
+          "document_id": "INV-2026-1990",
+          "field": "retainer_credit",
+          "index": 12,
+          "note": null,
+          "part": "A",
+          "source_file": "scan_20260814_120786.pdf",
+          "value_after": "-9143.50",
+          "value_before": "9143.50"
+        },
+        {
+          "confidence_after": "high",
+          "confidence_before": "high",
+          "document_id": "INV-2026-2206",
+          "field": "retainer_credit",
+          "index": 13,
+          "note": null,
+          "part": "A",
+          "source_file": "scan_20260814_121590.pdf",
+          "value_after": "-5642.08",
+          "value_before": "5642.08"
+        },
+        {
+          "confidence_after": "high",
+          "confidence_before": "high",
+          "document_id": "INV-2026-2614",
+          "field": "retainer_credit",
+          "index": 16,
+          "note": null,
+          "part": "A",
+          "source_file": "scan_20260814_122985.pdf",
+          "value_after": "-4483.05",
+          "value_before": "4483.05"
+        }
+      ],
+      "output_sha256": "749e048e92f7cee4383024a0dd959d4f3d4056a8771a3f49aa263d97c7b43564",
+      "source_sha256": "80c18e1de8f7c5945181ce460c8642da93dfa2f3cf55b14af220aa73b324f6eb"
+    },
+    "31004": {
+      "changes": [
+        {
+          "confidence_after": "high",
+          "confidence_before": "high",
+          "document_id": "INV-2026-0508",
+          "field": "retainer_credit",
+          "index": 1,
+          "note": null,
+          "part": "A",
+          "source_file": "scan_20260814_114096.pdf",
+          "value_after": "-5447.61",
+          "value_before": "5447.61"
+        },
+        {
+          "confidence_after": "low",
+          "confidence_before": "low",
+          "document_id": "INV-2026-0712",
+          "field": "retainer_credit",
+          "index": 4,
+          "note": null,
+          "part": "A",
+          "source_file": "scan_20260814_116005.pdf",
+          "value_after": "-7562.75",
+          "value_before": "7562.75"
+        },
+        {
+          "confidence_after": "high",
+          "confidence_before": "high",
+          "document_id": "INV-2026-1948",
+          "field": "retainer_credit",
+          "index": 10,
+          "note": null,
+          "part": "A",
+          "source_file": "scan_20260814_118637.pdf",
+          "value_after": "-8935.85",
+          "value_before": "8935.85"
+        }
+      ],
+      "output_sha256": "5ace79a8cae066b4d8d28c41c1cc15439ba5f8ca2917a932ab27c25959cb7f11",
+      "source_sha256": "30ce0bbfb7525eabf04036110559b9b3cd1e8b635856e5e9260b42039294542f"
+    },
+    "31005": {
+      "changes": [
+        {
+          "confidence_after": "high",
+          "confidence_before": "high",
+          "document_id": "INV-2026-0840",
+          "field": "retainer_credit",
+          "index": 2,
+          "note": null,
+          "part": "A",
+          "source_file": "scan_20260814_114379.pdf",
+          "value_after": "-1850.13",
+          "value_before": "1850.13"
+        },
+        {
+          "confidence_after": "high",
+          "confidence_before": "high",
+          "document_id": "INV-2026-1353",
+          "field": "retainer_credit",
+          "index": 8,
+          "note": null,
+          "part": "A",
+          "source_file": "scan_20260814_118209.pdf",
+          "value_after": "-2200.24",
+          "value_before": "2200.24"
+        },
+        {
+          "confidence_after": "low",
+          "confidence_before": "low",
+          "document_id": "INV-2026-1821",
+          "field": "retainer_credit",
+          "index": 12,
+          "note": null,
+          "part": "A",
+          "source_file": "scan_20260814_119926.pdf",
+          "value_after": "-2021.21",
+          "value_before": "2021.21"
+        }
+      ],
+      "output_sha256": "7a19275922c9ea9f2c8fd9dfc70aa54bf6a97d9ab76f96bf743565f72af5344c",
+      "source_sha256": "6325e3f86250a3aa11e9ef89d9fbebbc51f2165b345ca1e37bc8094a24f2efc8"
+    },
+    "31006": {
+      "changes": [
+        {
+          "confidence_after": "high",
+          "confidence_before": "high",
+          "document_id": "INV-2026-0779",
+          "field": "retainer_credit",
+          "index": 4,
+          "note": null,
+          "part": "A",
+          "source_file": "scan_20260814_115400.pdf",
+          "value_after": "-35293.46",
+          "value_before": "35293.46"
+        },
+        {
+          "confidence_after": "high",
+          "confidence_before": "high",
+          "document_id": "INV-2026-1088",
+          "field": "retainer_credit",
+          "index": 13,
+          "note": null,
+          "part": "A",
+          "source_file": "scan_20260814_121045.pdf",
+          "value_after": "-10566.65",
+          "value_before": "10566.65"
+        },
+        {
+          "confidence_after": "high",
+          "confidence_before": "high",
+          "document_id": "INV-2026-1115",
+          "field": "retainer_credit",
+          "index": 14,
+          "note": null,
+          "part": "A",
+          "source_file": "scan_20260814_121761.pdf",
+          "value_after": "-3136.17",
+          "value_before": "3136.17"
+        }
+      ],
+      "output_sha256": "225366e96f99c0e92261f7c2b0f869e9580298d889bcdf6f8a209f478245ae36",
+      "source_sha256": "de42d152b2ccf3eaf7ac6d7f0cb7bbee028c7518460077ba2574dc887db52c58"
+    },
+    "31008": {
+      "changes": [
+        {
+          "confidence_after": "low",
+          "confidence_before": "low",
+          "document_id": "INV-2026-0620",
+          "field": "retainer_credit",
+          "index": 4,
+          "note": null,
+          "part": "A",
+          "source_file": "scan_20260814_114967.pdf",
+          "value_after": "-1622.50",
+          "value_before": "1622.50"
+        },
+        {
+          "confidence_after": "high",
+          "confidence_before": "high",
+          "document_id": "INV-2026-1004",
+          "field": "retainer_credit",
+          "index": 7,
+          "note": null,
+          "part": "A",
+          "source_file": "scan_20260814_116283.pdf",
+          "value_after": "-3788.41",
+          "value_before": "3788.41"
+        },
+        {
+          "confidence_after": "high",
+          "confidence_before": "high",
+          "document_id": "INV-2026-1196",
+          "field": "retainer_credit",
+          "index": 9,
+          "note": null,
+          "part": "A",
+          "source_file": "scan_20260814_117224.pdf",
+          "value_after": "-49944.69",
+          "value_before": "49944.69"
+        }
+      ],
+      "output_sha256": "6d23bdab5fb11fc7e20ae6d595b27963135203899c7dbbe04ab38702c9133dde",
+      "source_sha256": "fb017db1ea0c4ff6f209a2e50b1039ec946efcbeee7ae49d73740473d41b3de6"
+    },
+    "31009": {
+      "changes": [
+        {
+          "confidence_after": "high",
+          "confidence_before": "high",
+          "document_id": "INV-2026-1555",
+          "field": "retainer_credit",
+          "index": 2,
+          "note": null,
+          "part": "A",
+          "source_file": "scan_20260814_114949.pdf",
+          "value_after": "-3975.99",
+          "value_before": "3975.99"
+        },
+        {
+          "confidence_after": "high",
+          "confidence_before": "high",
+          "document_id": "INV-2026-1636",
+          "field": "retainer_credit",
+          "index": 4,
+          "note": null,
+          "part": "A",
+          "source_file": "scan_20260814_116106.pdf",
+          "value_after": "-6166.78",
+          "value_before": "6166.78"
+        },
+        {
+          "confidence_after": "high",
+          "confidence_before": "high",
+          "document_id": "INV-2026-1708",
+          "field": "retainer_credit",
+          "index": 5,
+          "note": null,
+          "part": "A",
+          "source_file": "scan_20260814_116280.pdf",
+          "value_after": "-6736.08",
+          "value_before": "6736.08"
+        },
+        {
+          "confidence_after": "low",
+          "confidence_before": "low",
+          "document_id": "INV-2026-2374",
+          "field": "retainer_credit",
+          "index": 11,
+          "note": null,
+          "part": "A",
+          "source_file": "scan_20260814_120780.pdf",
+          "value_after": "-4837.75",
+          "value_before": "4837.75"
+        },
+        {
+          "confidence_after": "low",
+          "confidence_before": "low",
+          "document_id": "INV-2026-2536",
+          "field": "retainer_credit",
+          "index": 13,
+          "note": null,
+          "part": "A",
+          "source_file": "scan_20260814_121521.pdf",
+          "value_after": "-8689.62",
+          "value_before": "8689.62"
+        }
+      ],
+      "output_sha256": "5ca3e0cb34989595eb9d9522a3dd3a47d2f59aa46376c9ad848c7b2b8a065e7e",
+      "source_sha256": "bf93951bc8b3a82d6fcbb008fb64f8c6c0a71c3ec52e12c6e9e35494b2367f82"
+    },
+    "31010": {
+      "changes": [
+        {
+          "confidence_after": "high",
+          "confidence_before": "high",
+          "document_id": "INV-2026-0404",
+          "field": "retainer_credit",
+          "index": 1,
+          "note": null,
+          "part": "A",
+          "source_file": "scan_20260814_113922.pdf",
+          "value_after": "-7856.75",
+          "value_before": "7856.75"
+        },
+        {
+          "confidence_after": "high",
+          "confidence_before": "high",
+          "document_id": "INV-2026-0664",
+          "field": "retainer_credit",
+          "index": 6,
+          "note": null,
+          "part": "A",
+          "source_file": "scan_20260814_116962.pdf",
+          "value_after": "-3185.46",
+          "value_before": "3185.46"
+        },
+        {
+          "confidence_after": "high",
+          "confidence_before": "high",
+          "document_id": "INV-2026-0774",
+          "field": "retainer_credit",
+          "index": 7,
+          "note": null,
+          "part": "A",
+          "source_file": "scan_20260814_117774.pdf",
+          "value_after": "-1382.55",
+          "value_before": "1382.55"
+        },
+        {
+          "confidence_after": "high",
+          "confidence_before": "high",
+          "document_id": "INV-2026-0829",
+          "field": "retainer_credit",
+          "index": 9,
+          "note": null,
+          "part": "A",
+          "source_file": "scan_20260814_118665.pdf",
+          "value_after": "-24476.80",
+          "value_before": "24476.80"
+        },
+        {
+          "confidence_after": "high",
+          "confidence_before": "high",
+          "document_id": "INV-2026-1054",
+          "field": "retainer_credit",
+          "index": 17,
+          "note": null,
+          "part": "A",
+          "source_file": "scan_20260814_124003.pdf",
+          "value_after": "-5653.44",
+          "value_before": "5653.44"
+        }
+      ],
+      "output_sha256": "4016475510d36b89eaa1911e7ffffd3db37709790631974ed3a0591c898d6851",
+      "source_sha256": "ff0f96e81593614ea2328b67c85360083676a7adf1bd836eb8c60938e864d77f"
+    },
+    "31011": {
+      "changes": [
+        {
+          "confidence_after": "high",
+          "confidence_before": "high",
+          "document_id": "INV-2026-0532",
+          "field": "retainer_credit",
+          "index": 1,
+          "note": null,
+          "part": "A",
+          "source_file": "scan_20260814_113994.pdf",
+          "value_after": "-13255.52",
+          "value_before": "13255.52"
+        },
+        {
+          "confidence_after": "high",
+          "confidence_before": "high",
+          "document_id": "INV-2026-0982",
+          "field": "retainer_credit",
+          "index": 4,
+          "note": null,
+          "part": "A",
+          "source_file": "scan_20260814_115764.pdf",
+          "value_after": "-3515.16",
+          "value_before": "3515.16"
+        },
+        {
+          "confidence_after": "high",
+          "confidence_before": "high",
+          "document_id": "INV-2026-1180",
+          "field": "retainer_credit",
+          "index": 5,
+          "note": null,
+          "part": "A",
+          "source_file": "scan_20260814_116015.pdf",
+          "value_after": "-5645.86",
+          "value_before": "5645.86"
+        },
+        {
+          "confidence_after": "high",
+          "confidence_before": "high",
+          "document_id": "INV-2026-1306",
+          "field": "retainer_credit",
+          "index": 8,
+          "note": null,
+          "part": "A",
+          "source_file": "scan_20260814_118220.pdf",
+          "value_after": "-6517.98",
+          "value_before": "6517.98"
+        },
+        {
+          "confidence_after": "low",
+          "confidence_before": "low",
+          "document_id": "INV-2026-1513",
+          "field": "retainer_credit",
+          "index": 13,
+          "note": null,
+          "part": "A",
+          "source_file": "scan_20260814_120659.pdf",
+          "value_after": "-6288.98",
+          "value_before": "6288.98"
+        },
+        {
+          "confidence_after": "low",
+          "confidence_before": "low",
+          "document_id": "INV-2026-1522",
+          "field": "retainer_credit",
+          "index": 14,
+          "note": null,
+          "part": "A",
+          "source_file": "scan_20260814_121222.pdf",
+          "value_after": "-12517.50",
+          "value_before": "12517.50"
+        },
+        {
+          "confidence_after": "high",
+          "confidence_before": "high",
+          "document_id": "INV-2026-1657",
+          "field": "retainer_credit",
+          "index": 16,
+          "note": null,
+          "part": "A",
+          "source_file": "scan_20260814_122014.pdf",
+          "value_after": "-2492.64",
+          "value_before": "2492.64"
+        }
+      ],
+      "output_sha256": "085e6bfd0e161ab72787ee64094b3f9dc70ab5f749a07ca3d62fd96ff81cf1b6",
+      "source_sha256": "5eac769df59440e82bd93a1112af75a236910678892b1bf68dd0b96169d05b6b"
+    }
+  },
+  "sign_check_py_sha256": "f4388d857091aded8f31200f6dd716a5702c6f1ed6caf9b8c9530e54ae11e48d",
+  "source_run": "gt2-vision-2",
+  "tag": "sign-check-prereg",
+  "tag_commit": "432c2a42693667ea106c583eb8fdff6e7b328178",
+  "validate_py_sha256": "0f7f5bb00d601b13c5e7a7e657e904d85f6335c400dab71df609abfcbe9d9c9c"
+}
