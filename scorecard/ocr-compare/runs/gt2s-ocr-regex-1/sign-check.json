@@ -1,0 +1,86 @@
+{
+  "rules_sha256": "3f68cb12581f9dd66bc2b4a563bb03a55ba9a194553e27d9cdc3d85c3eeb9cbc",
+  "schema": "docmess-sign-check/1",
+  "seeds": {
+    "31001": {
+      "changes": [],
+      "output_sha256": "65c6c1db1cf66817183ec3267269e7adcdc4b147406288deb55c35a9a590d0dd",
+      "source_sha256": "65c6c1db1cf66817183ec3267269e7adcdc4b147406288deb55c35a9a590d0dd"
+    },
+    "31002": {
+      "changes": [],
+      "output_sha256": "761f61b244d80693f2e217e9fac45acd8b0dfc42d9cbfc544d4aa41921de2750",
+      "source_sha256": "761f61b244d80693f2e217e9fac45acd8b0dfc42d9cbfc544d4aa41921de2750"
+    },
+    "31003": {
+      "changes": [],
+      "output_sha256": "6b2c1faa046b9dc3f92b11ed51a6db5319098418ea8bb5d446eaffb6d2e5cc6f",
+      "source_sha256": "6b2c1faa046b9dc3f92b11ed51a6db5319098418ea8bb5d446eaffb6d2e5cc6f"
+    },
+    "31004": {
+      "changes": [],
+      "output_sha256": "72057f0436aa70db7fcc8257cc48e806ebcd41c3b5c86ef700bade08577688a9",
+      "source_sha256": "72057f0436aa70db7fcc8257cc48e806ebcd41c3b5c86ef700bade08577688a9"
+    },
+    "31005": {
+      "changes": [],
+      "output_sha256": "8bdcce294daca051f3bb4cdf40f0c90555c617e1f2849b595fdfa42c635ec12c",
+      "source_sha256": "8bdcce294daca051f3bb4cdf40f0c90555c617e1f2849b595fdfa42c635ec12c"
+    },
+    "31006": {
+      "changes": [
+        {
+          "confidence_after": "low",
+          "confidence_before": "high",
+          "document_id": "INV-2026-0779",
+          "field": "retainer_credit",
+          "index": 4,
+          "note": "sign check B: subtotal 231203.46 less 35293.46 is not net -195910.00, and neither is subtotal plus 35293.46; check all three figures",
+          "part": "B",
+          "source_file": "scan_20260814_115400.pdf",
+          "value_after": "-35293.46",
+          "value_before": "-35293.46"
+        },
+        {
+          "confidence_after": "low",
+          "confidence_before": "high",
+          "document_id": "INV-2026-1052",
+          "field": "retainer_credit",
+          "index": 10,
+          "note": "sign check B: subtotal 43723.62 less 73611.45 is not net 40112.17, and neither is subtotal plus 73611.45; check all three figures",
+          "part": "B",
+          "source_file": "scan_20260814_119384.pdf",
+          "value_after": "-73611.45",
+          "value_before": "-73611.45"
+        }
+      ],
+      "output_sha256": "8c56e33019d2c2485d76f3100293bcc716d3786f21ac334928c8353ebbf859ef",
+      "source_sha256": "e98f556316f571aeb10656b3c235b4ad7437987c934fab1bd2d116a75922bfb5"
+    },
+    "31008": {
+      "changes": [],
+      "output_sha256": "e1c74f066b1a404ad5a1d4585a8dee49af8e672b57358feb1c34f40bdaaf4b3b",
+      "source_sha256": "e1c74f066b1a404ad5a1d4585a8dee49af8e672b57358feb1c34f40bdaaf4b3b"
+    },
+    "31009": {
+      "changes": [],
+      "output_sha256": "45ba8b4598eb91552ff9200abdad758dff95b99776807b2261408b771e219912",
+      "source_sha256": "45ba8b4598eb91552ff9200abdad758dff95b99776807b2261408b771e219912"
+    },
+    "31010": {
+      "changes": [],
+      "output_sha256": "6600cc619b5da370423c25dcaec3487f854c326597917b379efd9afa6f5d4b37",
+      "source_sha256": "6600cc619b5da370423c25dcaec3487f854c326597917b379efd9afa6f5d4b37"
+    },
+    "31011": {
+      "changes": [],
+      "output_sha256": "3380f032ed4a2ce105f840133c01bcbac5ffe1387e7e2ff2b68db8289b1af710",
+      "source_sha256": "3380f032ed4a2ce105f840133c01bcbac5ffe1387e7e2ff2b68db8289b1af710"
+    }
+  },
+  "sign_check_py_sha256": "f4388d857091aded8f31200f6dd716a5702c6f1ed6caf9b8c9530e54ae11e48d",
+  "source_run": "gt2-ocr-regex-1",
+  "tag": "sign-check-prereg",
+  "tag_commit": "432c2a42693667ea106c583eb8fdff6e7b328178",
+  "validate_py_sha256": "0f7f5bb00d601b13c5e7a7e657e904d85f6335c400dab71df609abfcbe9d9c9c"
+}
