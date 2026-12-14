@@ -1,0 +1,10 @@
+{
+  "schema": "docmess-sign-check-v2-prereg/1",
+  "tag": "sign-check-v2-prereg",
+  "base_commit": "7cb7293",
+  "rules_sha256": "69b6daa22ab9f415264a77ab1fae75d14ef905096e47fb6e5d2ae7418a50a719",
+  "validate_py_sha256": "cf7c7a8f649cde311e5c4e432fac01158942d150bb0289a437fb62397fe14174",
+  "sign_check_v2_py_sha256": "160d5ff9ddf8d7078568f1b50920315a533bfce5fba137b97c5cb830454b8dbd",
+  "compare_gt2c_py_sha256": "bec68a01513cca82a1a16000c0eb74c3e4c702fcceaa2d0a07047b16a195f02e",
+  "note": "Written before the rule was applied to any gt2 or gt2s run, and to any scorecard extraction except the one disclosed reference-perfect CLI smoke test (0 changes; RULES_SIGN_V2 disclosures). rules_sha256 is compare_gt2c.py --print-rules-sha256."
+}
