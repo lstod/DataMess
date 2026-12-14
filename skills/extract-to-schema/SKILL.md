@@ -152,16 +152,16 @@ way you read it and why. Only if there is nothing to resolve it against is it `u
 
 ## Validate before you hand anything back
 
-The Skill bundles `scripts/validate.py`. Run it on your output:
+The Skill bundles `scripts/validate.py`. Run it on your output, with the sign check:
 
 ```bash
-python scripts/validate.py extractions.json
+python scripts/validate.py --sign-check checked.json extractions.json
 ```
 
 It exits non-zero and names the exact JSON pointer of every record that breaks the contract.
-**Fix the records; do not adjust the validator, and do not write a replacement for it.** It
-prints a fingerprint line beginning `docmess-validate/1` — a run that does not show that line
-did not run this script, and the contract has not actually been checked.
+**Fix the records; do not adjust the validator, and do not write a replacement for it.** Once every record holds it writes `checked.json`: hand that in, keep `checked.json.changes.json` beside it, and use `checked.json` wherever `extractions.json` would go next, the workbook included.
+The check is there because a dropped minus on the retainer credit is the right amount with the wrong sign, and nothing else in the contract notices. The fingerprint line begins `docmess-validate/1` and names `+sign-check-v2`, and a line beginning `sign-check-v2:` shows the check was applied —
+a run that does not show both did not run this script, and the contract has not actually been checked.
 
 If the script is missing, stop and say so rather than validating by inspection.
 

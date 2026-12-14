@@ -3,6 +3,8 @@
 
     python scripts/validate.py extractions.json
     python scripts/validate.py extractions.json --quiet     one line per failure, no summary
+    python scripts/validate.py --sign-check checked.json extractions.json
+                                                            also write the sign-checked records
 
 Exits 0 if every record holds, non-zero otherwise, naming the JSON pointer of each breach.
 
@@ -213,6 +215,82 @@ def sign_check(
     return checked, changes
 
 
+SIGN_CHECK_RULES = "sign-check-v2"
+
+
+def sign_check_v2(
+    records: list[dict[str, Any]], parse: Callable[[Any], Any] | None = None
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """The sign check, then clear the ``low`` the arithmetic confirms. Returns (checked records, changes).
+
+    ``sign_check`` runs first, unchanged: parts A, B and C above. Then:
+
+    - **A+, the arithmetic confirms the value.** The credit is ``low``, subtotal and net were read
+      and neither is ``low`` or ``unreadable``, and ``subtotal - |credit| == net`` to the cent. The
+      sum confirms the digits and the sign, which is what the ``low`` doubted, so the credit
+      becomes ``high``: evidence kept, reason removed, because a ``high`` carries none. The change
+      records the sums and the removed reason, so nothing the reading said is lost.
+
+    A flagged subtotal or net cannot vouch for the credit: the sum would rest on a figure the
+    reading itself doubted. A credit B or C flagged is never cleared, because its figures don't
+    reconcile or were not all read. A ``low`` credit whose reason already holds the B or C note
+    gets no second change from ``sign_check``, so running the check twice changes nothing.
+
+    The changes are ``sign_check``'s and A+'s in record order, so a credit read positive and
+    flagged gets two: A, then A+. The input is not mutated.
+    """
+    parse = parse or parse_money
+    checked, changes = sign_check(records, parse)
+    for index, record in enumerate(checked):
+        if not isinstance(record, dict) or record.get("document_type") != "invoice":
+            continue
+        fields = record.get("fields")
+        if not isinstance(fields, dict):
+            continue
+        field = fields.get(SIGN_FIELD)
+        if not isinstance(field, dict) or field.get("confidence") != "low":
+            continue
+        credit = _figure(fields, SIGN_FIELD, parse)
+        subtotal = _figure(fields, "subtotal", parse)
+        net = _figure(fields, "net_amount", parse)
+        if credit is None or subtotal is None or net is None:
+            continue
+        if any(fields[name].get("confidence") in ("low", "unreadable") for name in ("subtotal", "net_amount")):
+            continue
+        size = abs(credit)
+        if subtotal - size != net:
+            continue
+        reason = field.pop("reason", None)
+        field["confidence"] = "high"
+        changes.append({
+            "index": index,
+            "source_file": record.get("source_file"),
+            "document_id": record.get("document_id"),
+            "part": "A+",
+            "field": SIGN_FIELD,
+            "value_before": field.get("value"),
+            "value_after": field.get("value"),
+            "confidence_before": "low",
+            "confidence_after": "high",
+            "note": (
+                f"confirmed by arithmetic: subtotal {format(subtotal, 'f')} less {format(size, 'f')} "
+                f"is net {format(net, 'f')}"
+            ),
+            "reason_before": reason,
+        })
+    changes.sort(key=lambda change: change["index"])
+    return checked, changes
+
+
+def _same_file(a: Path, b: Path) -> bool:
+    if a.resolve() == b.resolve():
+        return True
+    try:
+        return a.exists() and b.exists() and a.samefile(b)
+    except OSError:
+        return False
+
+
 def load(path: Path) -> list[dict[str, Any]]:
     """Accept a bare list, or an object with a ``documents`` or ``records`` key.
 
@@ -291,10 +369,25 @@ def main() -> int:
         "--sign-check",
         type=Path,
         metavar="OUT",
-        help="If every record holds, also apply the retainer credit sign check and write the checked "
-        "records to OUT and the list of changes to OUT.changes.json.",
+        help="If every record holds, also apply the retainer credit sign check (sign-check-v2: A, B, C, "
+        "then A+, which clears the low flag the arithmetic confirms) and write the checked records to "
+        "OUT and the list of changes to OUT.changes.json. OUT must be a new file, not the input.",
     )
     args = ap.parse_args()
+
+    changes_path = None
+    if args.sign_check is not None:
+        changes_path = args.sign_check.with_name(args.sign_check.name + ".changes.json")
+        if _same_file(args.sign_check, args.path):
+            raise SystemExit(
+                f"{FINGERPRINT} error: --sign-check OUT is the input file {args.path}; "
+                "write the checked records to a new file"
+            )
+        if _same_file(changes_path, args.path):
+            raise SystemExit(
+                f"{FINGERPRINT} error: {args.path} is the change list --sign-check OUT would write; "
+                "write the checked records to a new file"
+            )
 
     if not SCHEMA.is_file():
         raise SystemExit(
@@ -316,7 +409,8 @@ def main() -> int:
             bad_records += 1
             failures.extend(describe(error, index) for error in errors)
 
-    print(f"{FINGERPRINT}  {len(records)} records  {args.path}")
+    rules = f" +{SIGN_CHECK_RULES}" if args.sign_check is not None else ""
+    print(f"{FINGERPRINT}{rules}  {len(records)} records  {args.path}")
     if failures:
         for line in failures:
             print(f"  FAIL  {line}")
@@ -324,6 +418,11 @@ def main() -> int:
             f"\n{bad_records} of {len(records)} records break the contract "
             f"({len(failures)} breaches). Fix the records, not the validator."
         )
+        if args.sign_check is not None:
+            for stale in (args.sign_check, changes_path):
+                if stale.is_file():
+                    stale.unlink()
+                    print(f"{SIGN_CHECK_RULES}: not applied; removed stale {stale}")
         return 1
 
     if not args.quiet:
@@ -337,14 +436,17 @@ def main() -> int:
         print(f"  ok    {fields} fields, {flagged} flagged for review, 0 breaches")
 
     if args.sign_check is not None:
-        checked, changes = sign_check(records)
-        changes_path = args.sign_check.with_name(args.sign_check.name + ".changes.json")
+        checked, changes = sign_check_v2(records)
         args.sign_check.write_text(json.dumps(checked, indent=2) + "\n")
         changes_path.write_text(json.dumps(changes, indent=2) + "\n")
-        parts = {p: sum(1 for c in changes if c["part"] == p) for p in "ABC"}
+        parts = {p: sum(1 for c in changes if c["part"] == p) for p in ("A", "A+", "B", "C")}
         print(
-            f"sign-check: {len(changes)} changes (A {parts['A']}, B {parts['B']}, C {parts['C']}) "
-            f"-> {args.sign_check}"
+            f"{SIGN_CHECK_RULES}: A+ {parts['A+']} cleared (confirmed by arithmetic); "
+            f"{len(changes)} changes in {changes_path}"
+        )
+        print(
+            f"sign-check: {parts['A'] + parts['B'] + parts['C']} changes "
+            f"(A {parts['A']}, B {parts['B']}, C {parts['C']}) -> {args.sign_check}"
         )
         breaches = [
             describe(error, index)
