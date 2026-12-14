@@ -108,8 +108,13 @@ OCR comparison on scans only, 10 test seeds, folding on, overall, with Wilson 95
 | `vision-1` + sign check | 97.5% (96.8–98.1) | 100.0% (99.8–100.0) | 63.0% (44.2–78.5) | 100.0% (83.9–100.0) |
 | `ocr-model-1` + sign check | 99.4% (99.0–99.7) | 99.7% (99.4–99.9) | 24.7% (16.4–35.4) | 100.0% (83.9–100.0) |
 | `ocr-regex-1` + sign check | 92.6% (91.4–93.6) | 100.0% (99.8–100.0) | 10.8% (5.9–18.7) | 50.0% (29.9–70.1) |
+| `vision-1` + sign check v2 | 97.5% (96.8–98.1) | 100.0% (99.8–100.0) | 100.0% (81.6–100.0) | 100.0% (83.9–100.0) |
+| `ocr-model-1` + sign check v2 | 99.4% (99.0–99.7) | 99.7% (99.4–99.9) | 26.8% (17.8–38.0) | 100.0% (83.9–100.0) |
+| `ocr-regex-1` + sign check v2 | 92.6% (91.4–93.6) | 100.0% (99.8–100.0) | 10.8% (5.9–18.7) | 50.0% (29.9–70.1) |
 
 The three sign-check rows are the same outputs after an arithmetic check on the sign of `retainer_credit`, pre-registered under the tag `sign-check-prereg`, with no new model call: [report-gt2s.json](scorecard/ocr-compare/report-gt2s.json).
+
+The three `+ sign check v2` rows are the same outputs after sign check v2, which also clears the low flag on a retainer credit the invoice's own arithmetic confirms, pre-registered under the tag `sign-check-v2-prereg`, with no new model call: [report-gt2c.json](scorecard/ocr-compare/report-gt2c.json).
 
 - **Accuracy:** vision and OCR plus model are not separated. Both beat the rules, which cut the
   payment terms at the full stop. Vision has two remaining errors: it still drops that full stop
