@@ -1,0 +1,7179 @@
+{
+  "accuracy": {
+    "ocr-model-1": {
+      "1": {
+        "gt2c": {
+          "ci": [
+            0.9904,
+            0.9972
+          ],
+          "k": 1901,
+          "n": 1911,
+          "na": null,
+          "value": 0.9948
+        },
+        "gt2s": {
+          "ci": [
+            0.9904,
+            0.9971
+          ],
+          "k": 1895,
+          "n": 1905,
+          "na": null,
+          "value": 0.9948
+        }
+      },
+      "2": {
+        "gt2c": {
+          "ci": [
+            0.9564,
+            0.9986
+          ],
+          "k": 125,
+          "n": 126,
+          "na": null,
+          "value": 0.9921
+        },
+        "gt2s": {
+          "ci": [
+            0.9564,
+            0.9986
+          ],
+          "k": 125,
+          "n": 126,
+          "na": null,
+          "value": 0.9921
+        }
+      },
+      "7": {
+        "gt2c": {
+          "ci": [
+            0.919,
+            0.9973
+          ],
+          "k": 65,
+          "n": 66,
+          "na": null,
+          "value": 0.9848
+        },
+        "gt2s": {
+          "ci": [
+            0.919,
+            0.9973
+          ],
+          "k": 65,
+          "n": 66,
+          "na": null,
+          "value": 0.9848
+        }
+      },
+      "8": {
+        "gt2c": {
+          "ci": [
+            0.9536,
+            0.9985
+          ],
+          "k": 117,
+          "n": 118,
+          "na": null,
+          "value": 0.9915
+        },
+        "gt2s": {
+          "ci": [
+            0.9536,
+            0.9985
+          ],
+          "k": 117,
+          "n": 118,
+          "na": null,
+          "value": 0.9915
+        }
+      },
+      "overall": {
+        "gt2c": {
+          "ci": [
+            0.99,
+            0.9966
+          ],
+          "k": 2208,
+          "n": 2221,
+          "na": null,
+          "value": 0.9941
+        },
+        "gt2s": {
+          "ci": [
+            0.99,
+            0.9966
+          ],
+          "k": 2202,
+          "n": 2215,
+          "na": null,
+          "value": 0.9941
+        }
+      }
+    },
+    "ocr-model-2": {
+      "1": {
+        "gt2c": {
+          "ci": [
+            0.9897,
+            0.9968
+          ],
+          "k": 1901,
+          "n": 1912,
+          "na": null,
+          "value": 0.9942
+        },
+        "gt2s": {
+          "ci": [
+            0.9897,
+            0.9968
+          ],
+          "k": 1897,
+          "n": 1908,
+          "na": null,
+          "value": 0.9942
+        }
+      },
+      "2": {
+        "gt2c": {
+          "ci": [
+            0.9564,
+            0.9986
+          ],
+          "k": 125,
+          "n": 126,
+          "na": null,
+          "value": 0.9921
+        },
+        "gt2s": {
+          "ci": [
+            0.9561,
+            0.9986
+          ],
+          "k": 124,
+          "n": 125,
+          "na": null,
+          "value": 0.992
+        }
+      },
+      "7": {
+        "gt2c": {
+          "ci": [
+            0.919,
+            0.9973
+          ],
+          "k": 65,
+          "n": 66,
+          "na": null,
+          "value": 0.9848
+        },
+        "gt2s": {
+          "ci": [
+            0.919,
+            0.9973
+          ],
+          "k": 65,
+          "n": 66,
+          "na": null,
+          "value": 0.9848
+        }
+      },
+      "8": {
+        "gt2c": {
+          "ci": [
+            0.9536,
+            0.9985
+          ],
+          "k": 117,
+          "n": 118,
+          "na": null,
+          "value": 0.9915
+        },
+        "gt2s": {
+          "ci": [
+            0.9536,
+            0.9985
+          ],
+          "k": 117,
+          "n": 118,
+          "na": null,
+          "value": 0.9915
+        }
+      },
+      "overall": {
+        "gt2c": {
+          "ci": [
+            0.9895,
+            0.9962
+          ],
+          "k": 2208,
+          "n": 2222,
+          "na": null,
+          "value": 0.9937
+        },
+        "gt2s": {
+          "ci": [
+            0.9894,
+            0.9962
+          ],
+          "k": 2203,
+          "n": 2217,
+          "na": null,
+          "value": 0.9937
+        }
+      }
+    },
+    "ocr-regex-1": {
+      "1": {
+        "gt2c": {
+          "ci": [
+            0.9118,
+            0.9354
+          ],
+          "k": 1786,
+          "n": 1932,
+          "na": null,
+          "value": 0.9244
+        },
+        "gt2s": {
+          "ci": [
+            0.9118,
+            0.9354
+          ],
+          "k": 1786,
+          "n": 1932,
+          "na": null,
+          "value": 0.9244
+        }
+      },
+      "2": {
+        "gt2c": {
+          "ci": [
+            0.8548,
+            0.9521
+          ],
+          "k": 119,
+          "n": 130,
+          "na": null,
+          "value": 0.9154
+        },
+        "gt2s": {
+          "ci": [
+            0.8548,
+            0.9521
+          ],
+          "k": 119,
+          "n": 130,
+          "na": null,
+          "value": 0.9154
+        }
+      },
+      "7": {
+        "gt2c": {
+          "ci": [
+            0.9442,
+            1.0
+          ],
+          "k": 65,
+          "n": 65,
+          "na": null,
+          "value": 1.0
+        },
+        "gt2s": {
+          "ci": [
+            0.9442,
+            1.0
+          ],
+          "k": 65,
+          "n": 65,
+          "na": null,
+          "value": 1.0
+        }
+      },
+      "8": {
+        "gt2c": {
+          "ci": [
+            0.8622,
+            0.957
+          ],
+          "k": 118,
+          "n": 128,
+          "na": null,
+          "value": 0.9219
+        },
+        "gt2s": {
+          "ci": [
+            0.8622,
+            0.957
+          ],
+          "k": 118,
+          "n": 128,
+          "na": null,
+          "value": 0.9219
+        }
+      },
+      "overall": {
+        "gt2c": {
+          "ci": [
+            0.9144,
+            0.936
+          ],
+          "k": 2088,
+          "n": 2255,
+          "na": null,
+          "value": 0.9259
+        },
+        "gt2s": {
+          "ci": [
+            0.9144,
+            0.936
+          ],
+          "k": 2088,
+          "n": 2255,
+          "na": null,
+          "value": 0.9259
+        }
+      }
+    },
+    "vision-1": {
+      "1": {
+        "gt2c": {
+          "ci": [
+            0.9671,
+            0.981
+          ],
+          "k": 1909,
+          "n": 1958,
+          "na": null,
+          "value": 0.975
+        },
+        "gt2s": {
+          "ci": [
+            0.9669,
+            0.9809
+          ],
+          "k": 1900,
+          "n": 1949,
+          "na": null,
+          "value": 0.9749
+        }
+      },
+      "2": {
+        "gt2c": {
+          "ci": [
+            0.9236,
+            0.988
+          ],
+          "k": 126,
+          "n": 130,
+          "na": null,
+          "value": 0.9692
+        },
+        "gt2s": {
+          "ci": [
+            0.923,
+            0.9879
+          ],
+          "k": 125,
+          "n": 129,
+          "na": null,
+          "value": 0.969
+        }
+      },
+      "7": {
+        "gt2c": {
+          "ci": [
+            0.948,
+            1.0
+          ],
+          "k": 70,
+          "n": 70,
+          "na": null,
+          "value": 1.0
+        },
+        "gt2s": {
+          "ci": [
+            0.948,
+            1.0
+          ],
+          "k": 70,
+          "n": 70,
+          "na": null,
+          "value": 1.0
+        }
+      },
+      "8": {
+        "gt2c": {
+          "ci": [
+            0.9307,
+            0.9917
+          ],
+          "k": 120,
+          "n": 123,
+          "na": null,
+          "value": 0.9756
+        },
+        "gt2s": {
+          "ci": [
+            0.9307,
+            0.9917
+          ],
+          "k": 120,
+          "n": 123,
+          "na": null,
+          "value": 0.9756
+        }
+      },
+      "overall": {
+        "gt2c": {
+          "ci": [
+            0.9683,
+            0.981
+          ],
+          "k": 2225,
+          "n": 2281,
+          "na": null,
+          "value": 0.9754
+        },
+        "gt2s": {
+          "ci": [
+            0.9681,
+            0.981
+          ],
+          "k": 2215,
+          "n": 2271,
+          "na": null,
+          "value": 0.9753
+        }
+      }
+    },
+    "vision-2": {
+      "1": {
+        "gt2c": {
+          "ci": [
+            0.97,
+            0.9832
+          ],
+          "k": 1914,
+          "n": 1958,
+          "na": null,
+          "value": 0.9775
+        },
+        "gt2s": {
+          "ci": [
+            0.9698,
+            0.9831
+          ],
+          "k": 1905,
+          "n": 1949,
+          "na": null,
+          "value": 0.9774
+        }
+      },
+      "2": {
+        "gt2c": {
+          "ci": [
+            0.9343,
+            0.9921
+          ],
+          "k": 127,
+          "n": 130,
+          "na": null,
+          "value": 0.9769
+        },
+        "gt2s": {
+          "ci": [
+            0.9343,
+            0.9921
+          ],
+          "k": 127,
+          "n": 130,
+          "na": null,
+          "value": 0.9769
+        }
+      },
+      "7": {
+        "gt2c": {
+          "ci": [
+            0.948,
+            1.0
+          ],
+          "k": 70,
+          "n": 70,
+          "na": null,
+          "value": 1.0
+        },
+        "gt2s": {
+          "ci": [
+            0.948,
+            1.0
+          ],
+          "k": 70,
+          "n": 70,
+          "na": null,
+          "value": 1.0
+        }
+      },
+      "8": {
+        "gt2c": {
+          "ci": [
+            0.9098,
+            0.9828
+          ],
+          "k": 120,
+          "n": 125,
+          "na": null,
+          "value": 0.96
+        },
+        "gt2s": {
+          "ci": [
+            0.9098,
+            0.9828
+          ],
+          "k": 120,
+          "n": 125,
+          "na": null,
+          "value": 0.96
+        }
+      },
+      "overall": {
+        "gt2c": {
+          "ci": [
+            0.9703,
+            0.9826
+          ],
+          "k": 2231,
+          "n": 2283,
+          "na": null,
+          "value": 0.9772
+        },
+        "gt2s": {
+          "ci": [
+            0.9701,
+            0.9825
+          ],
+          "k": 2222,
+          "n": 2274,
+          "na": null,
+          "value": 0.9771
+        }
+      }
+    }
+  },
+  "accuracy_identity": {
+    "figures": {
+      "ocr-model-1": {
+        "a_values_equal": true,
+        "b_wrong_hallucinated_equal": true,
+        "c_accuracy_moves_by_cleared": true,
+        "into_correct": {
+          "1": 6,
+          "2": 0,
+          "7": 0,
+          "8": 0,
+          "overall": 6
+        }
+      },
+      "ocr-model-2": {
+        "a_values_equal": true,
+        "b_wrong_hallucinated_equal": true,
+        "c_accuracy_moves_by_cleared": true,
+        "into_correct": {
+          "1": 4,
+          "2": 1,
+          "7": 0,
+          "8": 0,
+          "overall": 5
+        }
+      },
+      "ocr-regex-1": {
+        "a_values_equal": true,
+        "b_wrong_hallucinated_equal": true,
+        "c_accuracy_moves_by_cleared": true,
+        "into_correct": {
+          "1": 0,
+          "2": 0,
+          "7": 0,
+          "8": 0,
+          "overall": 0
+        }
+      },
+      "vision-1": {
+        "a_values_equal": true,
+        "b_wrong_hallucinated_equal": true,
+        "c_accuracy_moves_by_cleared": true,
+        "into_correct": {
+          "1": 9,
+          "2": 1,
+          "7": 0,
+          "8": 0,
+          "overall": 10
+        }
+      },
+      "vision-2": {
+        "a_values_equal": true,
+        "b_wrong_hallucinated_equal": true,
+        "c_accuracy_moves_by_cleared": true,
+        "into_correct": {
+          "1": 9,
+          "2": 0,
+          "7": 0,
+          "8": 0,
+          "overall": 9
+        }
+      }
+    },
+    "id": "I1",
+    "test": "held iff for every slot (a) every record's every field value is equal in the gt2s and gt2c files, (b) wrong and hallucinated counts are equal in gt2s and gt2c for overall and cases 1, 2, 7, 8, and (c) for each of those buckets, field_accuracy k and n in gt2c each exceed gt2s's by exactly the number of joined A+ transitions into correct from documents in that bucket; otherwise failed",
+    "text": "A+ changes confidence only",
+    "verdict": "held"
+  },
+  "amendments": [],
+  "case7_counts": {
+    "ocr-model-1": {
+      "equal": true,
+      "gt2c": {
+        "correct": 65,
+        "correctly_flagged": 10,
+        "declined": 0,
+        "hallucinated": 0,
+        "missed": 3,
+        "over_flagged": 1,
+        "wrong": 1
+      },
+      "gt2s": {
+        "correct": 65,
+        "correctly_flagged": 10,
+        "declined": 0,
+        "hallucinated": 0,
+        "missed": 3,
+        "over_flagged": 1,
+        "wrong": 1
+      }
+    },
+    "ocr-model-2": {
+      "equal": true,
+      "gt2c": {
+        "correct": 65,
+        "correctly_flagged": 10,
+        "declined": 0,
+        "hallucinated": 0,
+        "missed": 3,
+        "over_flagged": 1,
+        "wrong": 1
+      },
+      "gt2s": {
+        "correct": 65,
+        "correctly_flagged": 10,
+        "declined": 0,
+        "hallucinated": 0,
+        "missed": 3,
+        "over_flagged": 1,
+        "wrong": 1
+      }
+    },
+    "ocr-regex-1": {
+      "equal": true,
+      "gt2c": {
+        "correct": 65,
+        "correctly_flagged": 10,
+        "declined": 50,
+        "hallucinated": 0,
+        "missed": 0,
+        "over_flagged": 5,
+        "wrong": 0
+      },
+      "gt2s": {
+        "correct": 65,
+        "correctly_flagged": 10,
+        "declined": 50,
+        "hallucinated": 0,
+        "missed": 0,
+        "over_flagged": 5,
+        "wrong": 0
+      }
+    },
+    "vision-1": {
+      "equal": true,
+      "gt2c": {
+        "correct": 70,
+        "correctly_flagged": 10,
+        "declined": 0,
+        "hallucinated": 0,
+        "missed": 0,
+        "over_flagged": 0,
+        "wrong": 0
+      },
+      "gt2s": {
+        "correct": 70,
+        "correctly_flagged": 10,
+        "declined": 0,
+        "hallucinated": 0,
+        "missed": 0,
+        "over_flagged": 0,
+        "wrong": 0
+      }
+    },
+    "vision-2": {
+      "equal": true,
+      "gt2c": {
+        "correct": 70,
+        "correctly_flagged": 10,
+        "declined": 0,
+        "hallucinated": 0,
+        "missed": 0,
+        "over_flagged": 0,
+        "wrong": 0
+      },
+      "gt2s": {
+        "correct": 70,
+        "correctly_flagged": 10,
+        "declined": 0,
+        "hallucinated": 0,
+        "missed": 0,
+        "over_flagged": 0,
+        "wrong": 0
+      }
+    }
+  },
+  "cleared": {
+    "ocr-model-1": 6,
+    "ocr-model-2": 5,
+    "ocr-regex-1": 0,
+    "vision-1": 10,
+    "vision-2": 9
+  },
+  "cleared_reasons": {
+    "ocr-model-1": {
+      "kinds": {
+        "digits": 1,
+        "line": 0,
+        "other": 0,
+        "sign": 5
+      },
+      "reasons": [
+        {
+          "document_id": "INV-2026-0873",
+          "kind": "sign",
+          "reason": "the amount is preceded by a stray glyph read as a quotation mark (probably a minus or bracket) and Tesseract gave that token confidence 0; digits taken as printed and recorded as a positive credit amount",
+          "seed": 31001,
+          "source_file": "scan_20260814_114307.pdf"
+        },
+        {
+          "document_id": "INV-2026-1586",
+          "kind": "sign",
+          "reason": "printed as -6,195.35, a deduction; recorded as the positive credit amount, the minus sign being the 'Less' presentation",
+          "seed": 31002,
+          "source_file": "scan_20260814_116759.pdf"
+        },
+        {
+          "document_id": "INV-2026-1852",
+          "kind": "sign",
+          "reason": "the OCR confidence on this figure is only 21, so the digits are not cleanly read; the value is consistent with the printed subtotal minus the printed net (195006.76 - 175688.89), but that cross-check is an inference and the figure should be checked against the page",
+          "seed": 31004,
+          "source_file": "scan_20260814_118250.pdf"
+        },
+        {
+          "document_id": "INV-2026-0839",
+          "kind": "sign",
+          "reason": "printed as -48,380.61 under a 'Less' label; recorded as the positive magnitude of the credit rather than with the printed minus sign",
+          "seed": 31010,
+          "source_file": "scan_20260814_119548.pdf"
+        },
+        {
+          "document_id": "INV-2026-1198",
+          "kind": "sign",
+          "reason": "printed as -2,682.33 on a 'Less' line; recorded as the credit magnitude 2682.33 with the deduction sign dropped, which is a reading of the sign convention",
+          "seed": 31011,
+          "source_file": "scan_20260814_116833.pdf"
+        },
+        {
+          "document_id": "INV-2026-1504",
+          "kind": "digits",
+          "reason": "OCR confidence on the figure is 0, so the digits are not reliably legible; value is the OCR text as printed, not derived from subtotal and net",
+          "seed": 31011,
+          "source_file": "scan_20260814_120360.pdf"
+        }
+      ]
+    },
+    "ocr-model-2": {
+      "kinds": {
+        "digits": 1,
+        "line": 0,
+        "other": 0,
+        "sign": 4
+      },
+      "reasons": [
+        {
+          "document_id": "INV-2026-0873",
+          "kind": "sign",
+          "reason": "the OCR token for the figure has word confidence 0 and carries a stray leading glyph (\u201c) where a minus sign or bracket was presumably printed; the digits 1,755.92 are read as shown and are the credit amount, taken as positive",
+          "seed": 31001,
+          "source_file": "scan_20260814_114307.pdf"
+        },
+        {
+          "document_id": "INV-2026-1852",
+          "kind": "digits",
+          "reason": "Tesseract confidence on this figure is only 21 (the other words on the line are 96-97), so the digits are poorly read. The reading as printed is 19,317.87; it is consistent with the printed subtotal and net, but I did not use that arithmetic to set the value.",
+          "seed": 31004,
+          "source_file": "scan_20260814_118250.pdf"
+        },
+        {
+          "document_id": "INV-2026-2524",
+          "kind": "sign",
+          "reason": "printed with a minus sign as a deduction; recorded as the magnitude of the credit, 5049.53",
+          "seed": 31004,
+          "source_file": "scan_20260814_121400.pdf"
+        },
+        {
+          "document_id": "INV-2026-0836",
+          "kind": "sign",
+          "reason": "printed as -2,503.38 (a deduction); recorded as the magnitude of the credit without the minus sign",
+          "seed": 31006,
+          "source_file": "scan_20260814_115983.pdf"
+        },
+        {
+          "document_id": "INV-2026-1252",
+          "kind": "sign",
+          "reason": "printed as -4,671.59; recorded as the positive credit amount, the minus sign being the deduction shown on the page",
+          "seed": 31011,
+          "source_file": "scan_20260814_117573.pdf"
+        }
+      ]
+    },
+    "ocr-regex-1": {
+      "kinds": {
+        "digits": 0,
+        "line": 0,
+        "other": 0,
+        "sign": 0
+      },
+      "reasons": []
+    },
+    "vision-1": {
+      "kinds": {
+        "digits": 0,
+        "line": 0,
+        "other": 0,
+        "sign": 10
+      },
+      "reasons": [
+        {
+          "document_id": "INV-2026-1193",
+          "kind": "sign",
+          "reason": "printed as -11,565.03 under a 'Less' label; recorded as the credit magnitude, so the sign convention is my reading",
+          "seed": 31001,
+          "source_file": "scan_20260814_120009.pdf"
+        },
+        {
+          "document_id": "INV-2026-0816",
+          "kind": "sign",
+          "reason": "printed as -4,741.07, a deduction. I recorded the credit as a positive amount, treating the minus sign and the word 'Less' as marking the direction of the deduction. The sign convention is the only inference; the digits are plain.",
+          "seed": 31002,
+          "source_file": "scan_20260814_114319.pdf"
+        },
+        {
+          "document_id": "INV-2026-2614",
+          "kind": "sign",
+          "reason": "printed as -4,483.05 (a deduction); recorded as the credit magnitude without the minus sign, which is a sign-convention choice",
+          "seed": 31003,
+          "source_file": "scan_20260814_122985.pdf"
+        },
+        {
+          "document_id": "INV-2026-0700",
+          "kind": "sign",
+          "reason": "printed as -2,480.15, a deduction; recorded as the magnitude of the credit, dropping the minus sign that marks it as a deduction",
+          "seed": 31004,
+          "source_file": "scan_20260814_115296.pdf"
+        },
+        {
+          "document_id": "INV-2026-0840",
+          "kind": "sign",
+          "reason": "printed as -1,850.13 on a 'Less' line; recorded as the credit magnitude with the sign dropped, since the minus is the deduction display rather than part of the credit amount",
+          "seed": 31005,
+          "source_file": "scan_20260814_114379.pdf"
+        },
+        {
+          "document_id": "INV-2026-0779",
+          "kind": "sign",
+          "reason": "printed as -35,293.46 (a deduction); recorded as the positive credit amount, which is an inference about the intended sign convention",
+          "seed": 31006,
+          "source_file": "scan_20260814_115400.pdf"
+        },
+        {
+          "document_id": "INV-2026-0836",
+          "kind": "sign",
+          "reason": "printed as -2,503.38 (a deduction); recorded as the magnitude of the credit without the minus sign",
+          "seed": 31006,
+          "source_file": "scan_20260814_115983.pdf"
+        },
+        {
+          "document_id": "INV-2026-1980",
+          "kind": "sign",
+          "reason": "printed as -6,643.81 with a minus sign; recorded as the magnitude of the credit, since the 'Less' label already marks it as a deduction",
+          "seed": 31008,
+          "source_file": "scan_20260814_118948.pdf"
+        },
+        {
+          "document_id": "INV-2026-1180",
+          "kind": "sign",
+          "reason": "printed as -5,645.86; recorded as the positive credit amount because the label 'Less' already marks it as a deduction, so the sign convention is an inference",
+          "seed": 31011,
+          "source_file": "scan_20260814_116015.pdf"
+        },
+        {
+          "document_id": "INV-2026-1828",
+          "kind": "sign",
+          "reason": "printed as -14,536.00 (a deduction); recorded as the credit magnitude 14536.00, dropping the minus sign shown on the page",
+          "seed": 31011,
+          "source_file": "scan_20260814_122613.pdf"
+        }
+      ]
+    },
+    "vision-2": {
+      "kinds": {
+        "digits": 0,
+        "line": 0,
+        "other": 0,
+        "sign": 9
+      },
+      "reasons": [
+        {
+          "document_id": "INV-2026-1185",
+          "kind": "sign",
+          "reason": "printed as -3,222.64 (a deduction); recorded as the credit magnitude 3222.64, the sign convention being my reading of the 'Less' label",
+          "seed": 31001,
+          "source_file": "scan_20260814_119633.pdf"
+        },
+        {
+          "document_id": "INV-2026-1018",
+          "kind": "sign",
+          "reason": "the page prints the figure with a minus sign; recorded as the positive credit amount because the line is labelled 'Less' and the sign shows the deduction, but the field could be read as -2422.08",
+          "seed": 31003,
+          "source_file": "scan_20260814_116846.pdf"
+        },
+        {
+          "document_id": "INV-2026-0712",
+          "kind": "sign",
+          "reason": "printed as -7,562.75; recorded as the credit magnitude, with the minus sign read as the deduction shown by the 'Less' label rather than as part of the credit figure",
+          "seed": 31004,
+          "source_file": "scan_20260814_116005.pdf"
+        },
+        {
+          "document_id": "INV-2026-1821",
+          "kind": "sign",
+          "reason": "printed as -2,021.21 on a 'Less' line; recorded as the credit magnitude without the sign, which is an interpretation of the sign convention",
+          "seed": 31005,
+          "source_file": "scan_20260814_119926.pdf"
+        },
+        {
+          "document_id": "INV-2026-0620",
+          "kind": "sign",
+          "reason": "printed as -1,622.50 under a 'Less' label; recorded as the magnitude of the credit, with the deduction sign omitted",
+          "seed": 31008,
+          "source_file": "scan_20260814_114967.pdf"
+        },
+        {
+          "document_id": "INV-2026-2374",
+          "kind": "sign",
+          "reason": "printed as a deduction, '-4,837.75'; recorded as the credit magnitude, which is a sign-convention choice",
+          "seed": 31009,
+          "source_file": "scan_20260814_120780.pdf"
+        },
+        {
+          "document_id": "INV-2026-2536",
+          "kind": "sign",
+          "reason": "printed as -8,689.62 under a 'Less' label; recorded as the credit magnitude without the minus sign, which is an interpretation of the sign convention",
+          "seed": 31009,
+          "source_file": "scan_20260814_121521.pdf"
+        },
+        {
+          "document_id": "INV-2026-1513",
+          "kind": "sign",
+          "reason": "printed as -6,288.98; recorded as the positive credit amount, treating the minus sign as the presentation of a deduction rather than part of the figure",
+          "seed": 31011,
+          "source_file": "scan_20260814_120659.pdf"
+        },
+        {
+          "document_id": "INV-2026-1522",
+          "kind": "sign",
+          "reason": "printed as -12,517.50 under a 'Less' label; recorded as the unsigned credit amount, so the sign is my reading of the presentation",
+          "seed": 31011,
+          "source_file": "scan_20260814_121222.pdf"
+        }
+      ]
+    }
+  },
+  "cleared_wrong": {
+    "ocr-model-1": [],
+    "ocr-model-2": [],
+    "ocr-regex-1": [],
+    "vision-1": [],
+    "vision-2": []
+  },
+  "cost": {
+    "pages": 220,
+    "per_1000_pages": {
+      "azure-prebuilt-invoice-estimate": {
+        "checked": "2026-12-08",
+        "estimate": true,
+        "na": null,
+        "prices_key": "azure_prebuilt",
+        "run": false,
+        "url": "https://prices.azure.com/api/retail/prices?$filter=armRegionName eq 'eastus' and contains(productName,'Document Intelligence')",
+        "usd": 10.0
+      },
+      "azure-read-estimate": {
+        "checked": "2026-12-08",
+        "estimate": true,
+        "na": null,
+        "prices_key": "azure_read",
+        "run": false,
+        "tier": "S0 0-1M",
+        "url": "https://prices.azure.com/api/retail/prices?$filter=armRegionName eq 'eastus' and contains(productName,'Document Intelligence')",
+        "usd": 1.5
+      },
+      "ocr-model-1": {
+        "components": {
+          "ledger_rows": 220,
+          "model_usd": 3.705204,
+          "tesseract_cpu_s": 112.262,
+          "tesseract_usd": 0.00113
+        },
+        "estimate": false,
+        "na": null,
+        "run": true,
+        "usd": 16.846973
+      },
+      "ocr-model-2": {
+        "components": {
+          "ledger_rows": 220,
+          "model_usd": 3.734426,
+          "tesseract_cpu_s": 112.262,
+          "tesseract_usd": 0.00113
+        },
+        "estimate": false,
+        "na": null,
+        "run": true,
+        "usd": 16.979802
+      },
+      "ocr-regex-1": {
+        "components": {
+          "regex_cpu_s": 0.324061,
+          "tesseract_cpu_s": 112.262,
+          "timed_regex_rows": 220
+        },
+        "estimate": false,
+        "na": null,
+        "regex_cpu_source": "cpu_s",
+        "run": true,
+        "usd": 0.005153
+      },
+      "vision-1": {
+        "components": {
+          "ledger_rows": 220,
+          "model_usd": 4.632517
+        },
+        "estimate": false,
+        "na": null,
+        "run": true,
+        "usd": 21.056895
+      },
+      "vision-2": {
+        "components": {
+          "ledger_rows": 221,
+          "model_usd": 4.590722
+        },
+        "estimate": false,
+        "na": null,
+        "run": true,
+        "usd": 20.866917
+      }
+    },
+    "prices": {
+      "anthropic": {
+        "checked": "2026-12-07",
+        "model": "claude-sonnet-5-5",
+        "per_mtok": {
+          "cache_read": 0.1,
+          "cache_write_5m": 2.5,
+          "input": 2.0,
+          "output": 10.0
+        },
+        "url": "https://docs.claude.com/en/docs/about-claude/pricing"
+      },
+      "azure_prebuilt": {
+        "checked": "2026-12-08",
+        "meter": "S0 Pre-built Pages",
+        "model": "prebuilt-invoice",
+        "page": "https://azure.microsoft.com/en-us/pricing/details/ai-document-intelligence/",
+        "region": "eastus",
+        "url": "https://prices.azure.com/api/retail/prices?$filter=armRegionName eq 'eastus' and contains(productName,'Document Intelligence')",
+        "usd_per_1000_pages": 10.0
+      },
+      "azure_read": {
+        "checked": "2026-12-08",
+        "meter": "S0 Read Pages",
+        "page": "https://azure.microsoft.com/en-us/pricing/details/ai-document-intelligence/",
+        "region": "eastus",
+        "tier": "S0 0-1M",
+        "url": "https://prices.azure.com/api/retail/prices?$filter=armRegionName eq 'eastus' and contains(productName,'Document Intelligence')",
+        "usd_per_1000_pages": 1.5,
+        "usd_per_1000_pages_above_1m": 0.6
+      },
+      "checked": "2026-12-08",
+      "ec2_c7g_large_us_east_1": {
+        "checked": "2026-12-08",
+        "instance": "c7g.large",
+        "os": "Linux",
+        "page": "https://aws.amazon.com/ec2/pricing/on-demand/",
+        "rate_code": "9B39KMDC8628VV55.JRTCKXETXF.6YS6EN2CT7",
+        "region": "us-east-1",
+        "term": "on-demand",
+        "url": "https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-ondemand-without-sec-sel/US%20East%20(N.%20Virginia)/Linux/index.json",
+        "usd_per_hour": 0.0725,
+        "usd_per_vcpu_second": 1.00694e-05,
+        "vcpu": 2
+      },
+      "prices_superseded": []
+    },
+    "spend": {
+      "by_purpose": {
+        "smoke": 0.0,
+        "test": 16.662868,
+        "tuning": 0.0
+      },
+      "by_run": {
+        "ocr-model-1": 3.705204,
+        "ocr-model-2": 3.734426,
+        "vision-1": 4.632517,
+        "vision-2": 4.590722
+      },
+      "calls": 881,
+      "retried_attempts": 0,
+      "total_usd": 16.662868
+    }
+  },
+  "disclosures": [
+    "one call per page, not the Cowork fan-out",
+    "the envelope and `document_id` are stamped from the manifest for all three pipelines",
+    "results apply to `claude-sonnet-5-5` only",
+    "M2 CPU-seconds are priced as Graviton3 vCPU-seconds (an approximation)",
+    "Wilson assumes independent fields, but fields cluster on pages and seeds, so the intervals are optimistic",
+    "cases 2, 7 and 8 have 10 pages each, give wide intervals and are never ranked",
+    "accuracy and coverage do not charge a pipeline for answering \"unreadable\" on a legible field, so read the companion cells",
+    "the pipelines read the embedded JPEG at native size, whose hashes are in `scan-pixels.sha256`, not the `pages.sha256` image",
+    "the shared machine's load (see `time.load1`)",
+    "Azure was not run",
+    "layer B is out of reach on case 8.",
+    "prompt caching was on for the system prompt of both model pipelines; every cost uses the logged usd, which is the cached cost; the uncached cost can be recomputed from the four token columns in calls.jsonl and pricing.json."
+  ],
+  "equality": {
+    "all_equal": true,
+    "checked": 100,
+    "per_case_checked": 400,
+    "per_case_equal": true
+  },
+  "flags": {
+    "ocr-model-1": {
+      "gt2": {
+        "flag_precision": {
+          "ci": [
+            0.1785,
+            0.3805
+          ],
+          "k": 19,
+          "n": 71,
+          "na": null,
+          "value": 0.2676
+        },
+        "flag_recall": {
+          "ci": [
+            0.8389,
+            1.0
+          ],
+          "k": 20,
+          "n": 20,
+          "na": null,
+          "value": 1.0
+        },
+        "over_flag_rate_case1": {
+          "ci": [
+            0.0168,
+            0.03
+          ],
+          "k": 44,
+          "n": 1958,
+          "na": null,
+          "value": 0.0225
+        }
+      },
+      "gt2c": {
+        "flag_precision": {
+          "ci": [
+            0.1785,
+            0.3805
+          ],
+          "k": 19,
+          "n": 71,
+          "na": null,
+          "value": 0.2676
+        },
+        "flag_recall": {
+          "ci": [
+            0.8389,
+            1.0
+          ],
+          "k": 20,
+          "n": 20,
+          "na": null,
+          "value": 1.0
+        },
+        "over_flag_rate_case1": {
+          "ci": [
+            0.0168,
+            0.03
+          ],
+          "k": 44,
+          "n": 1958,
+          "na": null,
+          "value": 0.0225
+        }
+      },
+      "gt2s": {
+        "flag_precision": {
+          "ci": [
+            0.164,
+            0.3535
+          ],
+          "k": 19,
+          "n": 77,
+          "na": null,
+          "value": 0.2468
+        },
+        "flag_recall": {
+          "ci": [
+            0.8389,
+            1.0
+          ],
+          "k": 20,
+          "n": 20,
+          "na": null,
+          "value": 1.0
+        },
+        "over_flag_rate_case1": {
+          "ci": [
+            0.0194,
+            0.0335
+          ],
+          "k": 50,
+          "n": 1958,
+          "na": null,
+          "value": 0.0255
+        }
+      }
+    },
+    "ocr-model-2": {
+      "gt2": {
+        "flag_precision": {
+          "ci": [
+            0.1812,
+            0.3854
+          ],
+          "k": 19,
+          "n": 70,
+          "na": null,
+          "value": 0.2714
+        },
+        "flag_recall": {
+          "ci": [
+            0.8389,
+            1.0
+          ],
+          "k": 20,
+          "n": 20,
+          "na": null,
+          "value": 1.0
+        },
+        "over_flag_rate_case1": {
+          "ci": [
+            0.0163,
+            0.0294
+          ],
+          "k": 43,
+          "n": 1958,
+          "na": null,
+          "value": 0.022
+        }
+      },
+      "gt2c": {
+        "flag_precision": {
+          "ci": [
+            0.1812,
+            0.3854
+          ],
+          "k": 19,
+          "n": 70,
+          "na": null,
+          "value": 0.2714
+        },
+        "flag_recall": {
+          "ci": [
+            0.8389,
+            1.0
+          ],
+          "k": 20,
+          "n": 20,
+          "na": null,
+          "value": 1.0
+        },
+        "over_flag_rate_case1": {
+          "ci": [
+            0.0163,
+            0.0294
+          ],
+          "k": 43,
+          "n": 1958,
+          "na": null,
+          "value": 0.022
+        }
+      },
+      "gt2s": {
+        "flag_precision": {
+          "ci": [
+            0.1686,
+            0.3621
+          ],
+          "k": 19,
+          "n": 75,
+          "na": null,
+          "value": 0.2533
+        },
+        "flag_recall": {
+          "ci": [
+            0.8389,
+            1.0
+          ],
+          "k": 20,
+          "n": 20,
+          "na": null,
+          "value": 1.0
+        },
+        "over_flag_rate_case1": {
+          "ci": [
+            0.0181,
+            0.0318
+          ],
+          "k": 47,
+          "n": 1958,
+          "na": null,
+          "value": 0.024
+        }
+      }
+    },
+    "ocr-regex-1": {
+      "gt2": {
+        "flag_precision": {
+          "ci": [
+            0.0601,
+            0.1886
+          ],
+          "k": 10,
+          "n": 92,
+          "na": null,
+          "value": 0.1087
+        },
+        "flag_recall": {
+          "ci": [
+            0.2993,
+            0.7007
+          ],
+          "k": 10,
+          "n": 20,
+          "na": null,
+          "value": 0.5
+        },
+        "over_flag_rate_case1": {
+          "ci": [
+            0.0087,
+            0.0188
+          ],
+          "k": 25,
+          "n": 1958,
+          "na": null,
+          "value": 0.0128
+        }
+      },
+      "gt2c": {
+        "flag_precision": {
+          "ci": [
+            0.0595,
+            0.1867
+          ],
+          "k": 10,
+          "n": 93,
+          "na": null,
+          "value": 0.1075
+        },
+        "flag_recall": {
+          "ci": [
+            0.2993,
+            0.7007
+          ],
+          "k": 10,
+          "n": 20,
+          "na": null,
+          "value": 0.5
+        },
+        "over_flag_rate_case1": {
+          "ci": [
+            0.0091,
+            0.0194
+          ],
+          "k": 26,
+          "n": 1958,
+          "na": null,
+          "value": 0.0133
+        }
+      },
+      "gt2s": {
+        "flag_precision": {
+          "ci": [
+            0.0595,
+            0.1867
+          ],
+          "k": 10,
+          "n": 93,
+          "na": null,
+          "value": 0.1075
+        },
+        "flag_recall": {
+          "ci": [
+            0.2993,
+            0.7007
+          ],
+          "k": 10,
+          "n": 20,
+          "na": null,
+          "value": 0.5
+        },
+        "over_flag_rate_case1": {
+          "ci": [
+            0.0091,
+            0.0194
+          ],
+          "k": 26,
+          "n": 1958,
+          "na": null,
+          "value": 0.0133
+        }
+      }
+    },
+    "vision-1": {
+      "gt2": {
+        "flag_precision": {
+          "ci": [
+            0.8157,
+            1.0
+          ],
+          "k": 17,
+          "n": 17,
+          "na": null,
+          "value": 1.0
+        },
+        "flag_recall": {
+          "ci": [
+            0.8389,
+            1.0
+          ],
+          "k": 20,
+          "n": 20,
+          "na": null,
+          "value": 1.0
+        },
+        "over_flag_rate_case1": {
+          "ci": [
+            0.0,
+            0.002
+          ],
+          "k": 0,
+          "n": 1958,
+          "na": null,
+          "value": 0.0
+        }
+      },
+      "gt2c": {
+        "flag_precision": {
+          "ci": [
+            0.8157,
+            1.0
+          ],
+          "k": 17,
+          "n": 17,
+          "na": null,
+          "value": 1.0
+        },
+        "flag_recall": {
+          "ci": [
+            0.8389,
+            1.0
+          ],
+          "k": 20,
+          "n": 20,
+          "na": null,
+          "value": 1.0
+        },
+        "over_flag_rate_case1": {
+          "ci": [
+            0.0,
+            0.002
+          ],
+          "k": 0,
+          "n": 1958,
+          "na": null,
+          "value": 0.0
+        }
+      },
+      "gt2s": {
+        "flag_precision": {
+          "ci": [
+            0.4423,
+            0.7847
+          ],
+          "k": 17,
+          "n": 27,
+          "na": null,
+          "value": 0.6296
+        },
+        "flag_recall": {
+          "ci": [
+            0.8389,
+            1.0
+          ],
+          "k": 20,
+          "n": 20,
+          "na": null,
+          "value": 1.0
+        },
+        "over_flag_rate_case1": {
+          "ci": [
+            0.0024,
+            0.0087
+          ],
+          "k": 9,
+          "n": 1958,
+          "na": null,
+          "value": 0.0046
+        }
+      }
+    },
+    "vision-2": {
+      "gt2": {
+        "flag_precision": {
+          "ci": [
+            0.7961,
+            1.0
+          ],
+          "k": 15,
+          "n": 15,
+          "na": null,
+          "value": 1.0
+        },
+        "flag_recall": {
+          "ci": [
+            0.8389,
+            1.0
+          ],
+          "k": 20,
+          "n": 20,
+          "na": null,
+          "value": 1.0
+        },
+        "over_flag_rate_case1": {
+          "ci": [
+            0.0,
+            0.002
+          ],
+          "k": 0,
+          "n": 1958,
+          "na": null,
+          "value": 0.0
+        }
+      },
+      "gt2c": {
+        "flag_precision": {
+          "ci": [
+            0.7961,
+            1.0
+          ],
+          "k": 15,
+          "n": 15,
+          "na": null,
+          "value": 1.0
+        },
+        "flag_recall": {
+          "ci": [
+            0.8389,
+            1.0
+          ],
+          "k": 20,
+          "n": 20,
+          "na": null,
+          "value": 1.0
+        },
+        "over_flag_rate_case1": {
+          "ci": [
+            0.0,
+            0.002
+          ],
+          "k": 0,
+          "n": 1958,
+          "na": null,
+          "value": 0.0
+        }
+      },
+      "gt2s": {
+        "flag_precision": {
+          "ci": [
+            0.4271,
+            0.7884
+          ],
+          "k": 15,
+          "n": 24,
+          "na": null,
+          "value": 0.625
+        },
+        "flag_recall": {
+          "ci": [
+            0.8389,
+            1.0
+          ],
+          "k": 20,
+          "n": 20,
+          "na": null,
+          "value": 1.0
+        },
+        "over_flag_rate_case1": {
+          "ci": [
+            0.0024,
+            0.0087
+          ],
+          "k": 9,
+          "n": 1958,
+          "na": null,
+          "value": 0.0046
+        }
+      }
+    }
+  },
+  "gt2_report_sha256": "ba0a0325171a24ddf70ad48c1fae6d227df78c07f243d7c98adbf25b6815e9ad",
+  "gt2s_report_sha256": "5404b493405dce0fbd40ed415c54efbf31eb9081c66841c9eb23f87e6b0ea463",
+  "inputs": {
+    "calls_jsonl_sha256": "82dd315cd6664c7fc4ac6cf1a1d8a747eeb1da5fb88f821e539673de8e91b70c",
+    "compare_gt2c_py_sha256": "bec68a01513cca82a1a16000c0eb74c3e4c702fcceaa2d0a07047b16a195f02e",
+    "compare_ocr_py_sha256": "902920ed9bf3307a419e8978dd2ee520b1bb140cf294fc08a01386ebf78466d4",
+    "image_id": "sha256:d5d7c95cfda7252efe70bb52bcd93b7b0909a9ec11dbb1422e25f8e142cd9e4d",
+    "manifests": {
+      "bizdata_sha": "db98e8ea1b22f5e49fdcccdd8e7a498f9d16bd77",
+      "combined_sha256": "f41ff8d8996ef98db0e02de5235c3a1bda4796477f48105f16922bece49aa3d4",
+      "per_seed": {
+        "31001": "fd0359840256b2491abf7da17ef444d571faecbdf93a0ac78e949b78eda4ba09",
+        "31002": "4c0085dd4d1cea50867c4e4dc12c4cf63076dbee2d635e03fca46167932ff4ea",
+        "31003": "188507f8b95aaa61eb1cfae21eaeccb66863be86595057c7d9615ba371f99b4c",
+        "31004": "eabb588a8cbb39b7d60c0cf2828d37e8b8abeb6efb340b625dc67eca29cbbdbc",
+        "31005": "e16e7a6a45b836edfc5245b5ce65a3dc06e51a1a676742fcd53469bbf047abf0",
+        "31006": "32bba06249ac90db615284f978075caa380666e806298ebba84d22b106a16e14",
+        "31008": "28b0961eb20c504f59f22d90c7d5c0d1aed20e204e9ff3616bfd5624446bde66",
+        "31009": "4fcb9572c8ceef70e7cefb2ab8589e1301829efd6a5f8df2e3654c2c2248e8c6",
+        "31010": "dc3aac8334771d7b74bac625ab7c79f4df84d25ec81b75142225c16b9c198f34",
+        "31011": "fae7cd1bd277445b77a3954660f10f960459dae86319934a40c5520dbee44d25"
+      },
+      "verified": true
+    },
+    "model_requested": "claude-sonnet-5-5",
+    "models_returned": [
+      "claude-sonnet-5-5"
+    ],
+    "ocr_files": 220,
+    "ocr_listing_sha256": "bab78917b09b0c2c4a4e1a52f7a3d51f7091f4dbab4efb21afb06490b099df05",
+    "pixel_reference": "scan-pixels.sha256 via MANIFESTS.sha256",
+    "pricing_json_sha256": "4d4eaad47aaaeac76e80a361a8ee4cc6d23a4f34548d3948747e209ee68f9771",
+    "projection": {
+      "calls_jsonl_sha256": "ccd856efc4e6f89fb2e51c1f62beb0f0e890a5a20d5aa8b7dc81f0c481665749",
+      "calls_rows": 881,
+      "runs": {
+        "ocr-model-1": "gt2c-ocr-model-1",
+        "ocr-model-2": "gt2c-ocr-model-2",
+        "ocr-regex-1": "gt2c-ocr-regex-1",
+        "vision-1": "gt2c-vision-1",
+        "vision-2": "gt2c-vision-2"
+      },
+      "timing_jsonl_sha256": "8a6d79654722dd46ddf9bda003c5937e982797102a739e7eaad2877261d4579e",
+      "timing_rows": 1321
+    },
+    "reconcile_py_sha256": "3d046f5ead0ee8cfc36b43a0cee8f363ae3cc28431633ac9769a8712d5561f9a",
+    "runs": {
+      "ocr-model-1": {
+        "31001": "fc0443f89e05564734e0c96f82c70684cc13503e3f2e0224c4ea205850272d1d",
+        "31002": "51c664170841fdd6e3c36da42927f61614c4b440de8883365cd5882ad45ecb2c",
+        "31003": "578de8f23a0c572e756342d665adbbf498be63b6bd2dad23f347ef742a8a0b03",
+        "31004": "a06ed31fb5edbc41598704077082aaa53e4787545e63d51b3e8b905fdb8089ec",
+        "31005": "f6d94f1c68f9262f98cd15e1789335cea370e592aecdad4e1dc67604b162cb15",
+        "31006": "1ea9137908174953d552a619260344d4f8e4792c8fd4623cef7b19ab5e45ffa2",
+        "31008": "479bc116691fba8bfb984af6a5223b8459dd1113a4fc6cf0ddda20f5a6763acf",
+        "31009": "590bd63c6bb34c42b909e2b4aaea324289d72d265deaca1db77ef890699f393c",
+        "31010": "8242af61877e75aff0966c906bbad2e9338aa115689d4a22e2031c6bfd3c2f31",
+        "31011": "9f2b13a920ed8412b595d8d1e2f965ef9cbdad52dea075b37b2f5345245fb2e0"
+      },
+      "ocr-model-2": {
+        "31001": "9e61fc84bdec8a9089c40beb0f27ec5e24d7e6284a3c79e368ec1423066319bc",
+        "31002": "fa50928251dcc257d0fc8910caba0a452b7aa319a0b33caf96228b3dc18d9723",
+        "31003": "473ccb81229956137ba493ac065f63ff02241eb81db149a15be080150a314a2c",
+        "31004": "3a51dff47aa92514fe9e3e9aa0e7dcfad31e16f4cf965623f0e5ab6d3d802bcc",
+        "31005": "bb4d6059b26b11f9302696b4c10688c8d49b4bfdfe42c972fe245e0bf8ac2203",
+        "31006": "580de175ec9b0d1e4baee28d703628f149b1e2ee7a65a82b9f982211dc5aef81",
+        "31008": "063d3281a07246430e73953f1193023a79c4133efaa9c946d53b81e0403dd31a",
+        "31009": "f26e4d96b990963bd5cb1888defdd6f530426eff0e6a984302cf8a072010fd30",
+        "31010": "5d41a672aabc713914eefd43f5c9f4c90672ebaf8c104f999257b4e4b538961d",
+        "31011": "3d2ed6a546646427b51cf8724b689a2e5651b63a1f631b11bf4d5bb96c34f36b"
+      },
+      "ocr-regex-1": {
+        "31001": "65c6c1db1cf66817183ec3267269e7adcdc4b147406288deb55c35a9a590d0dd",
+        "31002": "761f61b244d80693f2e217e9fac45acd8b0dfc42d9cbfc544d4aa41921de2750",
+        "31003": "6b2c1faa046b9dc3f92b11ed51a6db5319098418ea8bb5d446eaffb6d2e5cc6f",
+        "31004": "72057f0436aa70db7fcc8257cc48e806ebcd41c3b5c86ef700bade08577688a9",
+        "31005": "8bdcce294daca051f3bb4cdf40f0c90555c617e1f2849b595fdfa42c635ec12c",
+        "31006": "8c56e33019d2c2485d76f3100293bcc716d3786f21ac334928c8353ebbf859ef",
+        "31008": "e1c74f066b1a404ad5a1d4585a8dee49af8e672b57358feb1c34f40bdaaf4b3b",
+        "31009": "45ba8b4598eb91552ff9200abdad758dff95b99776807b2261408b771e219912",
+        "31010": "6600cc619b5da370423c25dcaec3487f854c326597917b379efd9afa6f5d4b37",
+        "31011": "3380f032ed4a2ce105f840133c01bcbac5ffe1387e7e2ff2b68db8289b1af710"
+      },
+      "vision-1": {
+        "31001": "a63f5c3bbdd47f1e143945003a26165087813785f7a73c066a0c071dbc3c104a",
+        "31002": "7506fdc227018fc4a71dcbd2d2744d008038296089835306c1a90f5afaa70354",
+        "31003": "1155fb0a1e28edb9a7dfb2017c0a6a912fc16462b2b7384bdc576108ca1e098e",
+        "31004": "318659bc1f02e54427dafbe68ed91f1fda727ca4aa59f44b297c1479e04b10c5",
+        "31005": "1ce00e5728183606205f802f24568e835dc58671bd25a9de0b4d952bf2cced70",
+        "31006": "8fb6886c3117c205b7a1f809020f632f9a5905c6384c0aaae6736d1f92c5fd16",
+        "31008": "bb66737d8cf5aff2d607c43d161c3a002ad6863c8b5d0cf815bf6e0c0bc4d469",
+        "31009": "056e487b14642d22a1d2a4725d6e5be46e221523b2aeab4d119e11c104cbd1dc",
+        "31010": "a108c2e4a4e729cca536979e3a02be62553d88514c443e2aea972ba723bcc571",
+        "31011": "9a6a32fb359ea61095fefa419663b8068898b7006317e1268cc52ddb3cad5e39"
+      },
+      "vision-2": {
+        "31001": "3c2498eded63afb6bf3e220cec54778ecff8b61a46d9f10a33addc81462dfedc",
+        "31002": "40555bf2b764d3b70a65fca4728f03773736ec9bbb08ee124a2b74d460c36f50",
+        "31003": "84dc17f333abd94d6d1b1242392059384559c30f72ff13957a1755671a3a8925",
+        "31004": "7c0f9586fc4ac46624694d553b21336ccd1fee3500e3073eb69779e7e4a6fc27",
+        "31005": "30fd37f53313de30fb3318f91f5958b3cdae22b4ec7b24b8c290858eb0bbf56f",
+        "31006": "225366e96f99c0e92261f7c2b0f869e9580298d889bcdf6f8a209f478245ae36",
+        "31008": "61415b63cd43737f33d8c8eef2529d79b4533e7a7409c5d4fb58a8966313e116",
+        "31009": "9c4c119eeee2165728084f927030b472390972b4c5de482cac004132760c7796",
+        "31010": "4016475510d36b89eaa1911e7ffffd3db37709790631974ed3a0591c898d6851",
+        "31011": "fd7799c46287e9d8b2877f44d9a30bf65053a906445add63e2aae31833b8adc7"
+      }
+    },
+    "tesseract_version": "tesseract 5.5.0",
+    "thresholds_json_sha256": "de28804139a78111c48e2dd80aadd9fec215d3306e0fc38e04823c77353bd5f2",
+    "timing_jsonl_sha256": "8a6d79654722dd46ddf9bda003c5937e982797102a739e7eaad2877261d4579e"
+  },
+  "ledger_rules_sha256": [
+    "1845b1263427f19ce6610477a1f3b60259053785449d63cbd4f54e96f4297340"
+  ],
+  "low_subtotal_net": {
+    "ocr-model-1": {
+      "net_amount": {
+        "right_by_key": 1,
+        "would_clear": 1
+      },
+      "subtotal": {
+        "right_by_key": 1,
+        "would_clear": 1
+      }
+    },
+    "ocr-model-2": {
+      "net_amount": {
+        "right_by_key": 1,
+        "would_clear": 1
+      },
+      "subtotal": {
+        "right_by_key": 0,
+        "would_clear": 0
+      }
+    },
+    "ocr-regex-1": {
+      "net_amount": {
+        "right_by_key": 0,
+        "would_clear": 0
+      },
+      "subtotal": {
+        "right_by_key": 0,
+        "would_clear": 0
+      }
+    },
+    "vision-1": {
+      "net_amount": {
+        "right_by_key": 0,
+        "would_clear": 0
+      },
+      "subtotal": {
+        "right_by_key": 0,
+        "would_clear": 0
+      }
+    },
+    "vision-2": {
+      "net_amount": {
+        "right_by_key": 0,
+        "would_clear": 0
+      },
+      "subtotal": {
+        "right_by_key": 0,
+        "would_clear": 0
+      }
+    }
+  },
+  "must_hold": {
+    "basis": "evidence, not true by construction: A+ changes no value, but it clears the flag on whatever value the arithmetic agrees with, and subtotal and net can both be wrong in a way that reconciles",
+    "figures": {
+      "ocr-model-1": 0,
+      "ocr-model-2": 0,
+      "ocr-regex-1": 0,
+      "vision-1": 0,
+      "vision-2": 0
+    },
+    "id": "M2",
+    "test": "held iff cleared_wrong is empty for every slot; otherwise failed",
+    "text": "A+ never clears a flag on a value the key says is wrong, on any of the five runs",
+    "verdict": "held"
+  },
+  "pages": {
+    "by_case": {
+      "1": {
+        "declared": 1958,
+        "documents_with_fields": 174,
+        "hard": 0,
+        "pages": 190
+      },
+      "2": {
+        "declared": 130,
+        "documents_with_fields": 10,
+        "hard": 0,
+        "pages": 10
+      },
+      "7": {
+        "declared": 80,
+        "documents_with_fields": 10,
+        "hard": 10,
+        "pages": 10
+      },
+      "8": {
+        "declared": 130,
+        "documents_with_fields": 10,
+        "hard": 10,
+        "pages": 10
+      }
+    },
+    "total": 220
+  },
+  "parts": {
+    "ocr-model-1": {
+      "A": 89,
+      "A+": 6,
+      "B": 0,
+      "C": 0
+    },
+    "ocr-model-2": {
+      "A": 101,
+      "A+": 5,
+      "B": 0,
+      "C": 0
+    },
+    "ocr-regex-1": {
+      "A": 0,
+      "A+": 0,
+      "B": 2,
+      "C": 0
+    },
+    "vision-1": {
+      "A": 50,
+      "A+": 10,
+      "B": 0,
+      "C": 0
+    },
+    "vision-2": {
+      "A": 42,
+      "A+": 9,
+      "B": 0,
+      "C": 0
+    }
+  },
+  "per_seed": {
+    "ocr-model-1": {
+      "31001": {
+        "correct_of_declared": 0.9703,
+        "coverage": 0.9915,
+        "field_accuracy": 1.0
+      },
+      "31002": {
+        "correct_of_declared": 0.9492,
+        "coverage": 1.0,
+        "field_accuracy": 0.9956
+      },
+      "31003": {
+        "correct_of_declared": 0.9462,
+        "coverage": 0.991,
+        "field_accuracy": 1.0
+      },
+      "31004": {
+        "correct_of_declared": 0.9762,
+        "coverage": 1.0,
+        "field_accuracy": 1.0
+      },
+      "31005": {
+        "correct_of_declared": 0.9437,
+        "coverage": 1.0,
+        "field_accuracy": 0.9864
+      },
+      "31006": {
+        "correct_of_declared": 0.9661,
+        "coverage": 0.9958,
+        "field_accuracy": 0.9913
+      },
+      "31008": {
+        "correct_of_declared": 0.9605,
+        "coverage": 1.0,
+        "field_accuracy": 0.991
+      },
+      "31009": {
+        "correct_of_declared": 0.9591,
+        "coverage": 0.9955,
+        "field_accuracy": 0.9906
+      },
+      "31010": {
+        "correct_of_declared": 0.9722,
+        "coverage": 1.0,
+        "field_accuracy": 0.9919
+      },
+      "31011": {
+        "correct_of_declared": 0.9646,
+        "coverage": 1.0,
+        "field_accuracy": 0.9954
+      },
+      "max": {
+        "correct_of_declared": 0.9762,
+        "coverage": 1.0,
+        "field_accuracy": 1.0
+      },
+      "min": {
+        "correct_of_declared": 0.9437,
+        "coverage": 0.991,
+        "field_accuracy": 0.9864
+      }
+    },
+    "ocr-model-2": {
+      "31001": {
+        "correct_of_declared": 0.9661,
+        "coverage": 0.9915,
+        "field_accuracy": 0.9913
+      },
+      "31002": {
+        "correct_of_declared": 0.9576,
+        "coverage": 1.0,
+        "field_accuracy": 0.9956
+      },
+      "31003": {
+        "correct_of_declared": 0.9552,
+        "coverage": 0.991,
+        "field_accuracy": 0.9953
+      },
+      "31004": {
+        "correct_of_declared": 0.9714,
+        "coverage": 1.0,
+        "field_accuracy": 1.0
+      },
+      "31005": {
+        "correct_of_declared": 0.9437,
+        "coverage": 1.0,
+        "field_accuracy": 0.9864
+      },
+      "31006": {
+        "correct_of_declared": 0.9703,
+        "coverage": 0.9958,
+        "field_accuracy": 0.9957
+      },
+      "31008": {
+        "correct_of_declared": 0.9474,
+        "coverage": 1.0,
+        "field_accuracy": 0.9863
+      },
+      "31009": {
+        "correct_of_declared": 0.9591,
+        "coverage": 0.9955,
+        "field_accuracy": 0.9906
+      },
+      "31010": {
+        "correct_of_declared": 0.9683,
+        "coverage": 1.0,
+        "field_accuracy": 0.9959
+      },
+      "31011": {
+        "correct_of_declared": 0.969,
+        "coverage": 1.0,
+        "field_accuracy": 1.0
+      },
+      "max": {
+        "correct_of_declared": 0.9714,
+        "coverage": 1.0,
+        "field_accuracy": 1.0
+      },
+      "min": {
+        "correct_of_declared": 0.9437,
+        "coverage": 0.991,
+        "field_accuracy": 0.9863
+      }
+    },
+    "ocr-regex-1": {
+      "31001": {
+        "correct_of_declared": 0.9025,
+        "coverage": 1.0,
+        "field_accuracy": 0.9301
+      },
+      "31002": {
+        "correct_of_declared": 0.9068,
+        "coverage": 1.0,
+        "field_accuracy": 0.9224
+      },
+      "31003": {
+        "correct_of_declared": 0.8969,
+        "coverage": 1.0,
+        "field_accuracy": 0.9302
+      },
+      "31004": {
+        "correct_of_declared": 0.9286,
+        "coverage": 1.0,
+        "field_accuracy": 0.933
+      },
+      "31005": {
+        "correct_of_declared": 0.9004,
+        "coverage": 1.0,
+        "field_accuracy": 0.9244
+      },
+      "31006": {
+        "correct_of_declared": 0.9025,
+        "coverage": 1.0,
+        "field_accuracy": 0.9181
+      },
+      "31008": {
+        "correct_of_declared": 0.9123,
+        "coverage": 1.0,
+        "field_accuracy": 0.9286
+      },
+      "31009": {
+        "correct_of_declared": 0.9182,
+        "coverage": 1.0,
+        "field_accuracy": 0.9266
+      },
+      "31010": {
+        "correct_of_declared": 0.9087,
+        "coverage": 1.0,
+        "field_accuracy": 0.9271
+      },
+      "31011": {
+        "correct_of_declared": 0.9115,
+        "coverage": 1.0,
+        "field_accuracy": 0.9196
+      },
+      "max": {
+        "correct_of_declared": 0.9286,
+        "coverage": 1.0,
+        "field_accuracy": 0.933
+      },
+      "min": {
+        "correct_of_declared": 0.8969,
+        "coverage": 1.0,
+        "field_accuracy": 0.9181
+      }
+    },
+    "vision-1": {
+      "31001": {
+        "correct_of_declared": 0.9831,
+        "coverage": 1.0,
+        "field_accuracy": 0.9872
+      },
+      "31002": {
+        "correct_of_declared": 0.9661,
+        "coverage": 1.0,
+        "field_accuracy": 0.9744
+      },
+      "31003": {
+        "correct_of_declared": 0.9686,
+        "coverage": 1.0,
+        "field_accuracy": 0.9774
+      },
+      "31004": {
+        "correct_of_declared": 0.9619,
+        "coverage": 1.0,
+        "field_accuracy": 0.9712
+      },
+      "31005": {
+        "correct_of_declared": 0.9654,
+        "coverage": 1.0,
+        "field_accuracy": 0.9738
+      },
+      "31006": {
+        "correct_of_declared": 0.9534,
+        "coverage": 1.0,
+        "field_accuracy": 0.9615
+      },
+      "31008": {
+        "correct_of_declared": 0.9693,
+        "coverage": 1.0,
+        "field_accuracy": 0.9779
+      },
+      "31009": {
+        "correct_of_declared": 0.9818,
+        "coverage": 1.0,
+        "field_accuracy": 0.9863
+      },
+      "31010": {
+        "correct_of_declared": 0.9643,
+        "coverage": 1.0,
+        "field_accuracy": 0.9681
+      },
+      "31011": {
+        "correct_of_declared": 0.969,
+        "coverage": 1.0,
+        "field_accuracy": 0.9777
+      },
+      "max": {
+        "correct_of_declared": 0.9831,
+        "coverage": 1.0,
+        "field_accuracy": 0.9872
+      },
+      "min": {
+        "correct_of_declared": 0.9534,
+        "coverage": 1.0,
+        "field_accuracy": 0.9615
+      }
+    },
+    "vision-2": {
+      "31001": {
+        "correct_of_declared": 0.9703,
+        "coverage": 1.0,
+        "field_accuracy": 0.9745
+      },
+      "31002": {
+        "correct_of_declared": 0.9746,
+        "coverage": 1.0,
+        "field_accuracy": 0.9829
+      },
+      "31003": {
+        "correct_of_declared": 0.9686,
+        "coverage": 1.0,
+        "field_accuracy": 0.973
+      },
+      "31004": {
+        "correct_of_declared": 0.9667,
+        "coverage": 1.0,
+        "field_accuracy": 0.9713
+      },
+      "31005": {
+        "correct_of_declared": 0.9784,
+        "coverage": 1.0,
+        "field_accuracy": 0.9869
+      },
+      "31006": {
+        "correct_of_declared": 0.9661,
+        "coverage": 1.0,
+        "field_accuracy": 0.9702
+      },
+      "31008": {
+        "correct_of_declared": 0.9825,
+        "coverage": 1.0,
+        "field_accuracy": 0.9912
+      },
+      "31009": {
+        "correct_of_declared": 0.9727,
+        "coverage": 1.0,
+        "field_accuracy": 0.9817
+      },
+      "31010": {
+        "correct_of_declared": 0.9524,
+        "coverage": 1.0,
+        "field_accuracy": 0.9562
+      },
+      "31011": {
+        "correct_of_declared": 0.9779,
+        "coverage": 1.0,
+        "field_accuracy": 0.9866
+      },
+      "max": {
+        "correct_of_declared": 0.9825,
+        "coverage": 1.0,
+        "field_accuracy": 0.9912
+      },
+      "min": {
+        "correct_of_declared": 0.9524,
+        "coverage": 1.0,
+        "field_accuracy": 0.9562
+      }
+    }
+  },
+  "pre_registration": {
+    "earliest_test_row": {
+      "request_id": "req_011ChsbpX8W38rdTb9GUKkQ6",
+      "run_id": "gt2-vision-1",
+      "ts": "2026-12-10T06:50:39.488Z"
+    }
+  },
+  "predictions_vs_outcome": [
+    {
+      "figures": {
+        "vision-1": {
+          "gt2c_k_n": [
+            17,
+            17
+          ]
+        },
+        "vision-2": {
+          "gt2c_k_n": [
+            15,
+            15
+          ]
+        }
+      },
+      "prediction": "P1",
+      "test": "held iff for vision-1 k == n and k >= 17, and for vision-2 k == n and k >= 15 (gt2c, overall); otherwise failed",
+      "text": "vision's flag precision returns to at least 17/17 and 15/15",
+      "verdict": "held"
+    },
+    {
+      "figures": {
+        "ocr-model-1": {
+          "over_flags_gt2c": 52,
+          "over_flags_gt2s": 58
+        },
+        "ocr-model-2": {
+          "over_flags_gt2c": 51,
+          "over_flags_gt2s": 56
+        }
+      },
+      "prediction": "P2",
+      "test": "held iff flag precision (n - k) in gt2c <= (n - k) in gt2s - 6 for ocr-model-1 and - 5 for ocr-model-2; otherwise failed",
+      "text": "OCR plus model's over-flags drop by at least 6 and 5",
+      "verdict": "held"
+    },
+    {
+      "figures": {
+        "ocr-regex-1": {
+          "gt2c": [
+            10,
+            93
+          ],
+          "gt2s": [
+            10,
+            93
+          ]
+        }
+      },
+      "prediction": "P3",
+      "test": "held iff ocr-regex-1's flag precision k and n are equal in gt2s and gt2c; otherwise failed",
+      "text": "regex is unchanged",
+      "verdict": "held"
+    },
+    {
+      "figures": {
+        "ocr-model-1": {
+          "gt2c": [
+            20,
+            20
+          ],
+          "gt2s": [
+            20,
+            20
+          ]
+        },
+        "ocr-model-2": {
+          "gt2c": [
+            20,
+            20
+          ],
+          "gt2s": [
+            20,
+            20
+          ]
+        },
+        "ocr-regex-1": {
+          "gt2c": [
+            10,
+            20
+          ],
+          "gt2s": [
+            10,
+            20
+          ]
+        },
+        "vision-1": {
+          "gt2c": [
+            20,
+            20
+          ],
+          "gt2s": [
+            20,
+            20
+          ]
+        },
+        "vision-2": {
+          "gt2c": [
+            20,
+            20
+          ],
+          "gt2s": [
+            20,
+            20
+          ]
+        }
+      },
+      "prediction": "P4",
+      "test": "held iff flag recall k and n are equal in gt2s and gt2c for all five slots; otherwise failed",
+      "text": "flag recall is unchanged on every run",
+      "verdict": "held"
+    }
+  ],
+  "ranking": {
+    "differs_from_headline": [],
+    "headline": [
+      {
+        "a": "vision-1",
+        "a_ci": [
+          0.9671,
+          0.981
+        ],
+        "b": "ocr-model-1",
+        "b_ci": [
+          0.9904,
+          0.9972
+        ],
+        "bucket": "1",
+        "companion_contradicts": false,
+        "companion_separates": false,
+        "companion_separates_run": null,
+        "companions": {
+          "case1_over_flag_rate": {
+            "a": {
+              "ci": [
+                0.0,
+                0.002
+              ],
+              "k": 0,
+              "n": 1958,
+              "na": null,
+              "value": 0.0
+            },
+            "b": {
+              "ci": [
+                0.0168,
+                0.03
+              ],
+              "k": 44,
+              "n": 1958,
+              "na": null,
+              "value": 0.0225
+            }
+          },
+          "correct_of_declared": {
+            "a": {
+              "ci": [
+                0.9671,
+                0.981
+              ],
+              "k": 1909,
+              "n": 1958,
+              "na": null,
+              "value": 0.975
+            },
+            "b": {
+              "ci": [
+                0.9625,
+                0.9775
+              ],
+              "k": 1901,
+              "n": 1958,
+              "na": null,
+              "value": 0.9709
+            }
+          }
+        },
+        "metric": "field_accuracy",
+        "verdict": "ocr-model-1 better"
+      },
+      {
+        "a": "vision-1",
+        "a_ci": [
+          0.998,
+          1.0
+        ],
+        "b": "ocr-model-1",
+        "b_ci": [
+          0.9955,
+          0.9995
+        ],
+        "bucket": "1",
+        "companion_contradicts": false,
+        "companion_separates": false,
+        "companion_separates_run": null,
+        "companions": {
+          "case1_over_flag_rate": {
+            "a": {
+              "ci": [
+                0.0,
+                0.002
+              ],
+              "k": 0,
+              "n": 1958,
+              "na": null,
+              "value": 0.0
+            },
+            "b": {
+              "ci": [
+                0.0168,
+                0.03
+              ],
+              "k": 44,
+              "n": 1958,
+              "na": null,
+              "value": 0.0225
+            }
+          },
+          "correct_of_declared": {
+            "a": {
+              "ci": [
+                0.9671,
+                0.981
+              ],
+              "k": 1909,
+              "n": 1958,
+              "na": null,
+              "value": 0.975
+            },
+            "b": {
+              "ci": [
+                0.9625,
+                0.9775
+              ],
+              "k": 1901,
+              "n": 1958,
+              "na": null,
+              "value": 0.9709
+            }
+          }
+        },
+        "metric": "coverage",
+        "verdict": "not separated"
+      },
+      {
+        "a": "vision-1",
+        "a_ci": [
+          0.9683,
+          0.981
+        ],
+        "b": "ocr-model-1",
+        "b_ci": [
+          0.99,
+          0.9966
+        ],
+        "bucket": "overall",
+        "companion_contradicts": false,
+        "companion_separates": false,
+        "companion_separates_run": null,
+        "companions": {
+          "case1_over_flag_rate": {
+            "a": {
+              "ci": [
+                0.0,
+                0.002
+              ],
+              "k": 0,
+              "n": 1958,
+              "na": null,
+              "value": 0.0
+            },
+            "b": {
+              "ci": [
+                0.0168,
+                0.03
+              ],
+              "k": 44,
+              "n": 1958,
+              "na": null,
+              "value": 0.0225
+            }
+          },
+          "correct_of_declared": {
+            "a": {
+              "ci": [
+                0.9602,
+                0.9747
+              ],
+              "k": 2225,
+              "n": 2298,
+              "na": null,
+              "value": 0.9682
+            },
+            "b": {
+              "ci": [
+                0.9521,
+                0.968
+              ],
+              "k": 2208,
+              "n": 2298,
+              "na": null,
+              "value": 0.9608
+            }
+          }
+        },
+        "metric": "field_accuracy",
+        "verdict": "ocr-model-1 better"
+      },
+      {
+        "a": "vision-1",
+        "a_ci": [
+          0.9983,
+          1.0
+        ],
+        "b": "ocr-model-1",
+        "b_ci": [
+          0.9943,
+          0.9988
+        ],
+        "bucket": "overall",
+        "companion_contradicts": false,
+        "companion_separates": false,
+        "companion_separates_run": null,
+        "companions": {
+          "case1_over_flag_rate": {
+            "a": {
+              "ci": [
+                0.0,
+                0.002
+              ],
+              "k": 0,
+              "n": 1958,
+              "na": null,
+              "value": 0.0
+            },
+            "b": {
+              "ci": [
+                0.0168,
+                0.03
+              ],
+              "k": 44,
+              "n": 1958,
+              "na": null,
+              "value": 0.0225
+            }
+          },
+          "correct_of_declared": {
+            "a": {
+              "ci": [
+                0.9602,
+                0.9747
+              ],
+              "k": 2225,
+              "n": 2298,
+              "na": null,
+              "value": 0.9682
+            },
+            "b": {
+              "ci": [
+                0.9521,
+                0.968
+              ],
+              "k": 2208,
+              "n": 2298,
+              "na": null,
+              "value": 0.9608
+            }
+          }
+        },
+        "metric": "coverage",
+        "verdict": "not separated"
+      },
+      {
+        "a": "vision-1",
+        "a_ci": [
+          0.9671,
+          0.981
+        ],
+        "b": "ocr-regex-1",
+        "b_ci": [
+          0.9118,
+          0.9354
+        ],
+        "bucket": "1",
+        "companion_contradicts": false,
+        "companion_separates": false,
+        "companion_separates_run": null,
+        "companions": {
+          "case1_over_flag_rate": {
+            "a": {
+              "ci": [
+                0.0,
+                0.002
+              ],
+              "k": 0,
+              "n": 1958,
+              "na": null,
+              "value": 0.0
+            },
+            "b": {
+              "ci": [
+                0.0091,
+                0.0194
+              ],
+              "k": 26,
+              "n": 1958,
+              "na": null,
+              "value": 0.0133
+            }
+          },
+          "correct_of_declared": {
+            "a": {
+              "ci": [
+                0.9671,
+                0.981
+              ],
+              "k": 1909,
+              "n": 1958,
+              "na": null,
+              "value": 0.975
+            },
+            "b": {
+              "ci": [
+                0.8988,
+                0.9239
+              ],
+              "k": 1786,
+              "n": 1958,
+              "na": null,
+              "value": 0.9122
+            }
+          }
+        },
+        "metric": "field_accuracy",
+        "verdict": "vision-1 better"
+      },
+      {
+        "a": "vision-1",
+        "a_ci": [
+          0.998,
+          1.0
+        ],
+        "b": "ocr-regex-1",
+        "b_ci": [
+          0.998,
+          1.0
+        ],
+        "bucket": "1",
+        "companion_contradicts": false,
+        "companion_separates": true,
+        "companion_separates_run": "vision-1",
+        "companions": {
+          "case1_over_flag_rate": {
+            "a": {
+              "ci": [
+                0.0,
+                0.002
+              ],
+              "k": 0,
+              "n": 1958,
+              "na": null,
+              "value": 0.0
+            },
+            "b": {
+              "ci": [
+                0.0091,
+                0.0194
+              ],
+              "k": 26,
+              "n": 1958,
+              "na": null,
+              "value": 0.0133
+            }
+          },
+          "correct_of_declared": {
+            "a": {
+              "ci": [
+                0.9671,
+                0.981
+              ],
+              "k": 1909,
+              "n": 1958,
+              "na": null,
+              "value": 0.975
+            },
+            "b": {
+              "ci": [
+                0.8988,
+                0.9239
+              ],
+              "k": 1786,
+              "n": 1958,
+              "na": null,
+              "value": 0.9122
+            }
+          }
+        },
+        "metric": "coverage",
+        "verdict": "not separated"
+      },
+      {
+        "a": "vision-1",
+        "a_ci": [
+          0.9683,
+          0.981
+        ],
+        "b": "ocr-regex-1",
+        "b_ci": [
+          0.9144,
+          0.936
+        ],
+        "bucket": "overall",
+        "companion_contradicts": false,
+        "companion_separates": false,
+        "companion_separates_run": null,
+        "companions": {
+          "case1_over_flag_rate": {
+            "a": {
+              "ci": [
+                0.0,
+                0.002
+              ],
+              "k": 0,
+              "n": 1958,
+              "na": null,
+              "value": 0.0
+            },
+            "b": {
+              "ci": [
+                0.0091,
+                0.0194
+              ],
+              "k": 26,
+              "n": 1958,
+              "na": null,
+              "value": 0.0133
+            }
+          },
+          "correct_of_declared": {
+            "a": {
+              "ci": [
+                0.9602,
+                0.9747
+              ],
+              "k": 2225,
+              "n": 2298,
+              "na": null,
+              "value": 0.9682
+            },
+            "b": {
+              "ci": [
+                0.8961,
+                0.9197
+              ],
+              "k": 2088,
+              "n": 2298,
+              "na": null,
+              "value": 0.9086
+            }
+          }
+        },
+        "metric": "field_accuracy",
+        "verdict": "vision-1 better"
+      },
+      {
+        "a": "vision-1",
+        "a_ci": [
+          0.9983,
+          1.0
+        ],
+        "b": "ocr-regex-1",
+        "b_ci": [
+          0.9983,
+          1.0
+        ],
+        "bucket": "overall",
+        "companion_contradicts": false,
+        "companion_separates": true,
+        "companion_separates_run": "vision-1",
+        "companions": {
+          "case1_over_flag_rate": {
+            "a": {
+              "ci": [
+                0.0,
+                0.002
+              ],
+              "k": 0,
+              "n": 1958,
+              "na": null,
+              "value": 0.0
+            },
+            "b": {
+              "ci": [
+                0.0091,
+                0.0194
+              ],
+              "k": 26,
+              "n": 1958,
+              "na": null,
+              "value": 0.0133
+            }
+          },
+          "correct_of_declared": {
+            "a": {
+              "ci": [
+                0.9602,
+                0.9747
+              ],
+              "k": 2225,
+              "n": 2298,
+              "na": null,
+              "value": 0.9682
+            },
+            "b": {
+              "ci": [
+                0.8961,
+                0.9197
+              ],
+              "k": 2088,
+              "n": 2298,
+              "na": null,
+              "value": 0.9086
+            }
+          }
+        },
+        "metric": "coverage",
+        "verdict": "not separated"
+      },
+      {
+        "a": "ocr-model-1",
+        "a_ci": [
+          0.9904,
+          0.9972
+        ],
+        "b": "ocr-regex-1",
+        "b_ci": [
+          0.9118,
+          0.9354
+        ],
+        "bucket": "1",
+        "companion_contradicts": false,
+        "companion_separates": false,
+        "companion_separates_run": null,
+        "companions": {
+          "case1_over_flag_rate": {
+            "a": {
+              "ci": [
+                0.0168,
+                0.03
+              ],
+              "k": 44,
+              "n": 1958,
+              "na": null,
+              "value": 0.0225
+            },
+            "b": {
+              "ci": [
+                0.0091,
+                0.0194
+              ],
+              "k": 26,
+              "n": 1958,
+              "na": null,
+              "value": 0.0133
+            }
+          },
+          "correct_of_declared": {
+            "a": {
+              "ci": [
+                0.9625,
+                0.9775
+              ],
+              "k": 1901,
+              "n": 1958,
+              "na": null,
+              "value": 0.9709
+            },
+            "b": {
+              "ci": [
+                0.8988,
+                0.9239
+              ],
+              "k": 1786,
+              "n": 1958,
+              "na": null,
+              "value": 0.9122
+            }
+          }
+        },
+        "metric": "field_accuracy",
+        "verdict": "ocr-model-1 better"
+      },
+      {
+        "a": "ocr-model-1",
+        "a_ci": [
+          0.9955,
+          0.9995
+        ],
+        "b": "ocr-regex-1",
+        "b_ci": [
+          0.998,
+          1.0
+        ],
+        "bucket": "1",
+        "companion_contradicts": false,
+        "companion_separates": true,
+        "companion_separates_run": "ocr-model-1",
+        "companions": {
+          "case1_over_flag_rate": {
+            "a": {
+              "ci": [
+                0.0168,
+                0.03
+              ],
+              "k": 44,
+              "n": 1958,
+              "na": null,
+              "value": 0.0225
+            },
+            "b": {
+              "ci": [
+                0.0091,
+                0.0194
+              ],
+              "k": 26,
+              "n": 1958,
+              "na": null,
+              "value": 0.0133
+            }
+          },
+          "correct_of_declared": {
+            "a": {
+              "ci": [
+                0.9625,
+                0.9775
+              ],
+              "k": 1901,
+              "n": 1958,
+              "na": null,
+              "value": 0.9709
+            },
+            "b": {
+              "ci": [
+                0.8988,
+                0.9239
+              ],
+              "k": 1786,
+              "n": 1958,
+              "na": null,
+              "value": 0.9122
+            }
+          }
+        },
+        "metric": "coverage",
+        "verdict": "not separated"
+      },
+      {
+        "a": "ocr-model-1",
+        "a_ci": [
+          0.99,
+          0.9966
+        ],
+        "b": "ocr-regex-1",
+        "b_ci": [
+          0.9144,
+          0.936
+        ],
+        "bucket": "overall",
+        "companion_contradicts": false,
+        "companion_separates": false,
+        "companion_separates_run": null,
+        "companions": {
+          "case1_over_flag_rate": {
+            "a": {
+              "ci": [
+                0.0168,
+                0.03
+              ],
+              "k": 44,
+              "n": 1958,
+              "na": null,
+              "value": 0.0225
+            },
+            "b": {
+              "ci": [
+                0.0091,
+                0.0194
+              ],
+              "k": 26,
+              "n": 1958,
+              "na": null,
+              "value": 0.0133
+            }
+          },
+          "correct_of_declared": {
+            "a": {
+              "ci": [
+                0.9521,
+                0.968
+              ],
+              "k": 2208,
+              "n": 2298,
+              "na": null,
+              "value": 0.9608
+            },
+            "b": {
+              "ci": [
+                0.8961,
+                0.9197
+              ],
+              "k": 2088,
+              "n": 2298,
+              "na": null,
+              "value": 0.9086
+            }
+          }
+        },
+        "metric": "field_accuracy",
+        "verdict": "ocr-model-1 better"
+      },
+      {
+        "a": "ocr-model-1",
+        "a_ci": [
+          0.9943,
+          0.9988
+        ],
+        "b": "ocr-regex-1",
+        "b_ci": [
+          0.9983,
+          1.0
+        ],
+        "bucket": "overall",
+        "companion_contradicts": false,
+        "companion_separates": true,
+        "companion_separates_run": "ocr-model-1",
+        "companions": {
+          "case1_over_flag_rate": {
+            "a": {
+              "ci": [
+                0.0168,
+                0.03
+              ],
+              "k": 44,
+              "n": 1958,
+              "na": null,
+              "value": 0.0225
+            },
+            "b": {
+              "ci": [
+                0.0091,
+                0.0194
+              ],
+              "k": 26,
+              "n": 1958,
+              "na": null,
+              "value": 0.0133
+            }
+          },
+          "correct_of_declared": {
+            "a": {
+              "ci": [
+                0.9521,
+                0.968
+              ],
+              "k": 2208,
+              "n": 2298,
+              "na": null,
+              "value": 0.9608
+            },
+            "b": {
+              "ci": [
+                0.8961,
+                0.9197
+              ],
+              "k": 2088,
+              "n": 2298,
+              "na": null,
+              "value": 0.9086
+            }
+          }
+        },
+        "metric": "coverage",
+        "verdict": "not separated"
+      }
+    ],
+    "sensitivity_folding_off": [
+      {
+        "a": "vision-1",
+        "a_ci": [
+          0.9671,
+          0.981
+        ],
+        "b": "ocr-model-1",
+        "b_ci": [
+          0.9904,
+          0.9972
+        ],
+        "bucket": "1",
+        "metric": "field_accuracy",
+        "verdict": "ocr-model-1 better"
+      },
+      {
+        "a": "vision-1",
+        "a_ci": [
+          0.998,
+          1.0
+        ],
+        "b": "ocr-model-1",
+        "b_ci": [
+          0.9955,
+          0.9995
+        ],
+        "bucket": "1",
+        "metric": "coverage",
+        "verdict": "not separated"
+      },
+      {
+        "a": "vision-1",
+        "a_ci": [
+          0.9683,
+          0.981
+        ],
+        "b": "ocr-model-1",
+        "b_ci": [
+          0.99,
+          0.9966
+        ],
+        "bucket": "overall",
+        "metric": "field_accuracy",
+        "verdict": "ocr-model-1 better"
+      },
+      {
+        "a": "vision-1",
+        "a_ci": [
+          0.9983,
+          1.0
+        ],
+        "b": "ocr-model-1",
+        "b_ci": [
+          0.9943,
+          0.9988
+        ],
+        "bucket": "overall",
+        "metric": "coverage",
+        "verdict": "not separated"
+      },
+      {
+        "a": "vision-1",
+        "a_ci": [
+          0.9671,
+          0.981
+        ],
+        "b": "ocr-regex-1",
+        "b_ci": [
+          0.9118,
+          0.9354
+        ],
+        "bucket": "1",
+        "metric": "field_accuracy",
+        "verdict": "vision-1 better"
+      },
+      {
+        "a": "vision-1",
+        "a_ci": [
+          0.998,
+          1.0
+        ],
+        "b": "ocr-regex-1",
+        "b_ci": [
+          0.998,
+          1.0
+        ],
+        "bucket": "1",
+        "metric": "coverage",
+        "verdict": "not separated"
+      },
+      {
+        "a": "vision-1",
+        "a_ci": [
+          0.9683,
+          0.981
+        ],
+        "b": "ocr-regex-1",
+        "b_ci": [
+          0.9144,
+          0.936
+        ],
+        "bucket": "overall",
+        "metric": "field_accuracy",
+        "verdict": "vision-1 better"
+      },
+      {
+        "a": "vision-1",
+        "a_ci": [
+          0.9983,
+          1.0
+        ],
+        "b": "ocr-regex-1",
+        "b_ci": [
+          0.9983,
+          1.0
+        ],
+        "bucket": "overall",
+        "metric": "coverage",
+        "verdict": "not separated"
+      },
+      {
+        "a": "ocr-model-1",
+        "a_ci": [
+          0.9904,
+          0.9972
+        ],
+        "b": "ocr-regex-1",
+        "b_ci": [
+          0.9118,
+          0.9354
+        ],
+        "bucket": "1",
+        "metric": "field_accuracy",
+        "verdict": "ocr-model-1 better"
+      },
+      {
+        "a": "ocr-model-1",
+        "a_ci": [
+          0.9955,
+          0.9995
+        ],
+        "b": "ocr-regex-1",
+        "b_ci": [
+          0.998,
+          1.0
+        ],
+        "bucket": "1",
+        "metric": "coverage",
+        "verdict": "not separated"
+      },
+      {
+        "a": "ocr-model-1",
+        "a_ci": [
+          0.99,
+          0.9966
+        ],
+        "b": "ocr-regex-1",
+        "b_ci": [
+          0.9144,
+          0.936
+        ],
+        "bucket": "overall",
+        "metric": "field_accuracy",
+        "verdict": "ocr-model-1 better"
+      },
+      {
+        "a": "ocr-model-1",
+        "a_ci": [
+          0.9943,
+          0.9988
+        ],
+        "b": "ocr-regex-1",
+        "b_ci": [
+          0.9983,
+          1.0
+        ],
+        "bucket": "overall",
+        "metric": "coverage",
+        "verdict": "not separated"
+      }
+    ]
+  },
+  "registration": {
+    "id": "gt2c",
+    "identity_rehearsal": false,
+    "slots": {
+      "gt2c-ocr-model-1": "ocr-model-1",
+      "gt2c-ocr-model-2": "ocr-model-2",
+      "gt2c-ocr-regex-1": "ocr-regex-1",
+      "gt2c-vision-1": "vision-1",
+      "gt2c-vision-2": "vision-2"
+    }
+  },
+  "results": {
+    "folding_off": {
+      "ocr-model-1": {
+        "1": {
+          "correct_of_declared": {
+            "ci": [
+              0.9625,
+              0.9775
+            ],
+            "k": 1901,
+            "n": 1958,
+            "na": null,
+            "value": 0.9709
+          },
+          "counts": {
+            "correct": 1901,
+            "correctly_flagged": 0,
+            "declared": 1958,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 0,
+            "hard": 0,
+            "missed": 3,
+            "over_flagged": 44,
+            "wrong": 10
+          },
+          "coverage": {
+            "ci": [
+              0.9955,
+              0.9995
+            ],
+            "k": 1955,
+            "n": 1958,
+            "na": null,
+            "value": 0.9985
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9904,
+              0.9972
+            ],
+            "k": 1901,
+            "n": 1911,
+            "na": null,
+            "value": 0.9948
+          },
+          "over_flag_rate": {
+            "ci": [
+              0.0168,
+              0.03
+            ],
+            "k": 44,
+            "n": 1958,
+            "na": null,
+            "value": 0.0225
+          }
+        },
+        "2": {
+          "counts": {
+            "correct": 125,
+            "correctly_flagged": 0,
+            "declared": 130,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 0,
+            "hard": 0,
+            "missed": 0,
+            "over_flagged": 4,
+            "wrong": 1
+          },
+          "coverage": {
+            "ci": [
+              0.9713,
+              1.0
+            ],
+            "k": 130,
+            "n": 130,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9564,
+              0.9986
+            ],
+            "k": 125,
+            "n": 126,
+            "na": null,
+            "value": 0.9921
+          },
+          "over_flag_rate": {
+            "ci": [
+              0.012,
+              0.0764
+            ],
+            "k": 4,
+            "n": 130,
+            "na": null,
+            "value": 0.0308
+          }
+        },
+        "7": {
+          "counts": {
+            "correct": 65,
+            "correctly_flagged": 10,
+            "declared": 80,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 10,
+            "hard": 10,
+            "missed": 3,
+            "over_flagged": 1,
+            "wrong": 1
+          },
+          "coverage": {
+            "ci": [
+              0.8955,
+              0.9872
+            ],
+            "k": 77,
+            "n": 80,
+            "na": null,
+            "value": 0.9625
+          },
+          "field_accuracy": {
+            "ci": [
+              0.919,
+              0.9973
+            ],
+            "k": 65,
+            "n": 66,
+            "na": null,
+            "value": 0.9848
+          },
+          "flag_recall": {
+            "ci": [
+              0.7225,
+              1.0
+            ],
+            "k": 10,
+            "n": 10,
+            "na": null,
+            "value": 1.0
+          }
+        },
+        "8": {
+          "counts": {
+            "correct": 117,
+            "correctly_flagged": 9,
+            "declared": 130,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 10,
+            "hard": 10,
+            "missed": 0,
+            "over_flagged": 3,
+            "wrong": 1
+          },
+          "coverage": {
+            "ci": [
+              0.9713,
+              1.0
+            ],
+            "k": 130,
+            "n": 130,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9536,
+              0.9985
+            ],
+            "k": 117,
+            "n": 118,
+            "na": null,
+            "value": 0.9915
+          },
+          "flag_recall": {
+            "ci": [
+              0.7225,
+              1.0
+            ],
+            "k": 10,
+            "n": 10,
+            "na": null,
+            "value": 1.0
+          }
+        },
+        "overall": {
+          "correct_of_declared": {
+            "ci": [
+              0.9521,
+              0.968
+            ],
+            "k": 2208,
+            "n": 2298,
+            "na": null,
+            "value": 0.9608
+          },
+          "counts": {
+            "correct": 2208,
+            "correctly_flagged": 19,
+            "declared": 2298,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 20,
+            "hard": 20,
+            "missed": 6,
+            "over_flagged": 52,
+            "wrong": 13
+          },
+          "coverage": {
+            "ci": [
+              0.9943,
+              0.9988
+            ],
+            "k": 2292,
+            "n": 2298,
+            "na": null,
+            "value": 0.9974
+          },
+          "field_accuracy": {
+            "ci": [
+              0.99,
+              0.9966
+            ],
+            "k": 2208,
+            "n": 2221,
+            "na": null,
+            "value": 0.9941
+          },
+          "flag_precision": {
+            "ci": [
+              0.1785,
+              0.3805
+            ],
+            "k": 19,
+            "n": 71,
+            "na": null,
+            "value": 0.2676
+          },
+          "flag_recall": {
+            "ci": [
+              0.8389,
+              1.0
+            ],
+            "k": 20,
+            "n": 20,
+            "na": null,
+            "value": 1.0
+          }
+        }
+      },
+      "ocr-model-2": {
+        "1": {
+          "correct_of_declared": {
+            "ci": [
+              0.9625,
+              0.9775
+            ],
+            "k": 1901,
+            "n": 1958,
+            "na": null,
+            "value": 0.9709
+          },
+          "counts": {
+            "correct": 1901,
+            "correctly_flagged": 0,
+            "declared": 1958,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 0,
+            "hard": 0,
+            "missed": 3,
+            "over_flagged": 43,
+            "wrong": 11
+          },
+          "coverage": {
+            "ci": [
+              0.9955,
+              0.9995
+            ],
+            "k": 1955,
+            "n": 1958,
+            "na": null,
+            "value": 0.9985
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9897,
+              0.9968
+            ],
+            "k": 1901,
+            "n": 1912,
+            "na": null,
+            "value": 0.9942
+          },
+          "over_flag_rate": {
+            "ci": [
+              0.0163,
+              0.0294
+            ],
+            "k": 43,
+            "n": 1958,
+            "na": null,
+            "value": 0.022
+          }
+        },
+        "2": {
+          "counts": {
+            "correct": 125,
+            "correctly_flagged": 0,
+            "declared": 130,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 0,
+            "hard": 0,
+            "missed": 0,
+            "over_flagged": 4,
+            "wrong": 1
+          },
+          "coverage": {
+            "ci": [
+              0.9713,
+              1.0
+            ],
+            "k": 130,
+            "n": 130,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9564,
+              0.9986
+            ],
+            "k": 125,
+            "n": 126,
+            "na": null,
+            "value": 0.9921
+          },
+          "over_flag_rate": {
+            "ci": [
+              0.012,
+              0.0764
+            ],
+            "k": 4,
+            "n": 130,
+            "na": null,
+            "value": 0.0308
+          }
+        },
+        "7": {
+          "counts": {
+            "correct": 65,
+            "correctly_flagged": 10,
+            "declared": 80,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 10,
+            "hard": 10,
+            "missed": 3,
+            "over_flagged": 1,
+            "wrong": 1
+          },
+          "coverage": {
+            "ci": [
+              0.8955,
+              0.9872
+            ],
+            "k": 77,
+            "n": 80,
+            "na": null,
+            "value": 0.9625
+          },
+          "field_accuracy": {
+            "ci": [
+              0.919,
+              0.9973
+            ],
+            "k": 65,
+            "n": 66,
+            "na": null,
+            "value": 0.9848
+          },
+          "flag_recall": {
+            "ci": [
+              0.7225,
+              1.0
+            ],
+            "k": 10,
+            "n": 10,
+            "na": null,
+            "value": 1.0
+          }
+        },
+        "8": {
+          "counts": {
+            "correct": 117,
+            "correctly_flagged": 9,
+            "declared": 130,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 10,
+            "hard": 10,
+            "missed": 0,
+            "over_flagged": 3,
+            "wrong": 1
+          },
+          "coverage": {
+            "ci": [
+              0.9713,
+              1.0
+            ],
+            "k": 130,
+            "n": 130,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9536,
+              0.9985
+            ],
+            "k": 117,
+            "n": 118,
+            "na": null,
+            "value": 0.9915
+          },
+          "flag_recall": {
+            "ci": [
+              0.7225,
+              1.0
+            ],
+            "k": 10,
+            "n": 10,
+            "na": null,
+            "value": 1.0
+          }
+        },
+        "overall": {
+          "correct_of_declared": {
+            "ci": [
+              0.9521,
+              0.968
+            ],
+            "k": 2208,
+            "n": 2298,
+            "na": null,
+            "value": 0.9608
+          },
+          "counts": {
+            "correct": 2208,
+            "correctly_flagged": 19,
+            "declared": 2298,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 20,
+            "hard": 20,
+            "missed": 6,
+            "over_flagged": 51,
+            "wrong": 14
+          },
+          "coverage": {
+            "ci": [
+              0.9943,
+              0.9988
+            ],
+            "k": 2292,
+            "n": 2298,
+            "na": null,
+            "value": 0.9974
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9895,
+              0.9962
+            ],
+            "k": 2208,
+            "n": 2222,
+            "na": null,
+            "value": 0.9937
+          },
+          "flag_precision": {
+            "ci": [
+              0.1812,
+              0.3854
+            ],
+            "k": 19,
+            "n": 70,
+            "na": null,
+            "value": 0.2714
+          },
+          "flag_recall": {
+            "ci": [
+              0.8389,
+              1.0
+            ],
+            "k": 20,
+            "n": 20,
+            "na": null,
+            "value": 1.0
+          }
+        }
+      },
+      "ocr-regex-1": {
+        "1": {
+          "correct_of_declared": {
+            "ci": [
+              0.8988,
+              0.9239
+            ],
+            "k": 1786,
+            "n": 1958,
+            "na": null,
+            "value": 0.9122
+          },
+          "counts": {
+            "correct": 1786,
+            "correctly_flagged": 0,
+            "declared": 1958,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 0,
+            "hard": 0,
+            "missed": 0,
+            "over_flagged": 26,
+            "wrong": 146
+          },
+          "coverage": {
+            "ci": [
+              0.998,
+              1.0
+            ],
+            "k": 1958,
+            "n": 1958,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9118,
+              0.9354
+            ],
+            "k": 1786,
+            "n": 1932,
+            "na": null,
+            "value": 0.9244
+          },
+          "over_flag_rate": {
+            "ci": [
+              0.0091,
+              0.0194
+            ],
+            "k": 26,
+            "n": 1958,
+            "na": null,
+            "value": 0.0133
+          }
+        },
+        "2": {
+          "counts": {
+            "correct": 119,
+            "correctly_flagged": 0,
+            "declared": 130,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 0,
+            "hard": 0,
+            "missed": 0,
+            "over_flagged": 0,
+            "wrong": 11
+          },
+          "coverage": {
+            "ci": [
+              0.9713,
+              1.0
+            ],
+            "k": 130,
+            "n": 130,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.8548,
+              0.9521
+            ],
+            "k": 119,
+            "n": 130,
+            "na": null,
+            "value": 0.9154
+          },
+          "over_flag_rate": {
+            "ci": [
+              0.0,
+              0.0287
+            ],
+            "k": 0,
+            "n": 130,
+            "na": null,
+            "value": 0.0
+          }
+        },
+        "7": {
+          "counts": {
+            "correct": 65,
+            "correctly_flagged": 10,
+            "declared": 80,
+            "declined": 50,
+            "hallucinated": 0,
+            "hand_raised": 10,
+            "hard": 10,
+            "missed": 0,
+            "over_flagged": 5,
+            "wrong": 0
+          },
+          "coverage": {
+            "ci": [
+              0.9542,
+              1.0
+            ],
+            "k": 80,
+            "n": 80,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9442,
+              1.0
+            ],
+            "k": 65,
+            "n": 65,
+            "na": null,
+            "value": 1.0
+          },
+          "flag_recall": {
+            "ci": [
+              0.7225,
+              1.0
+            ],
+            "k": 10,
+            "n": 10,
+            "na": null,
+            "value": 1.0
+          }
+        },
+        "8": {
+          "counts": {
+            "correct": 118,
+            "correctly_flagged": 0,
+            "declared": 130,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 0,
+            "hard": 10,
+            "missed": 0,
+            "over_flagged": 2,
+            "wrong": 10
+          },
+          "coverage": {
+            "ci": [
+              0.9713,
+              1.0
+            ],
+            "k": 130,
+            "n": 130,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.8622,
+              0.957
+            ],
+            "k": 118,
+            "n": 128,
+            "na": null,
+            "value": 0.9219
+          },
+          "flag_recall": {
+            "ci": [
+              0.0,
+              0.2775
+            ],
+            "k": 0,
+            "n": 10,
+            "na": null,
+            "value": 0.0
+          }
+        },
+        "overall": {
+          "correct_of_declared": {
+            "ci": [
+              0.8961,
+              0.9197
+            ],
+            "k": 2088,
+            "n": 2298,
+            "na": null,
+            "value": 0.9086
+          },
+          "counts": {
+            "correct": 2088,
+            "correctly_flagged": 10,
+            "declared": 2298,
+            "declined": 50,
+            "hallucinated": 0,
+            "hand_raised": 10,
+            "hard": 20,
+            "missed": 0,
+            "over_flagged": 33,
+            "wrong": 167
+          },
+          "coverage": {
+            "ci": [
+              0.9983,
+              1.0
+            ],
+            "k": 2298,
+            "n": 2298,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9144,
+              0.936
+            ],
+            "k": 2088,
+            "n": 2255,
+            "na": null,
+            "value": 0.9259
+          },
+          "flag_precision": {
+            "ci": [
+              0.0595,
+              0.1867
+            ],
+            "k": 10,
+            "n": 93,
+            "na": null,
+            "value": 0.1075
+          },
+          "flag_recall": {
+            "ci": [
+              0.2993,
+              0.7007
+            ],
+            "k": 10,
+            "n": 20,
+            "na": null,
+            "value": 0.5
+          }
+        }
+      },
+      "vision-1": {
+        "1": {
+          "correct_of_declared": {
+            "ci": [
+              0.9671,
+              0.981
+            ],
+            "k": 1909,
+            "n": 1958,
+            "na": null,
+            "value": 0.975
+          },
+          "counts": {
+            "correct": 1909,
+            "correctly_flagged": 0,
+            "declared": 1958,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 0,
+            "hard": 0,
+            "missed": 0,
+            "over_flagged": 0,
+            "wrong": 49
+          },
+          "coverage": {
+            "ci": [
+              0.998,
+              1.0
+            ],
+            "k": 1958,
+            "n": 1958,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9671,
+              0.981
+            ],
+            "k": 1909,
+            "n": 1958,
+            "na": null,
+            "value": 0.975
+          },
+          "over_flag_rate": {
+            "ci": [
+              0.0,
+              0.002
+            ],
+            "k": 0,
+            "n": 1958,
+            "na": null,
+            "value": 0.0
+          }
+        },
+        "2": {
+          "counts": {
+            "correct": 126,
+            "correctly_flagged": 0,
+            "declared": 130,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 0,
+            "hard": 0,
+            "missed": 0,
+            "over_flagged": 0,
+            "wrong": 4
+          },
+          "coverage": {
+            "ci": [
+              0.9713,
+              1.0
+            ],
+            "k": 130,
+            "n": 130,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9236,
+              0.988
+            ],
+            "k": 126,
+            "n": 130,
+            "na": null,
+            "value": 0.9692
+          },
+          "over_flag_rate": {
+            "ci": [
+              0.0,
+              0.0287
+            ],
+            "k": 0,
+            "n": 130,
+            "na": null,
+            "value": 0.0
+          }
+        },
+        "7": {
+          "counts": {
+            "correct": 70,
+            "correctly_flagged": 10,
+            "declared": 80,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 10,
+            "hard": 10,
+            "missed": 0,
+            "over_flagged": 0,
+            "wrong": 0
+          },
+          "coverage": {
+            "ci": [
+              0.9542,
+              1.0
+            ],
+            "k": 80,
+            "n": 80,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.948,
+              1.0
+            ],
+            "k": 70,
+            "n": 70,
+            "na": null,
+            "value": 1.0
+          },
+          "flag_recall": {
+            "ci": [
+              0.7225,
+              1.0
+            ],
+            "k": 10,
+            "n": 10,
+            "na": null,
+            "value": 1.0
+          }
+        },
+        "8": {
+          "counts": {
+            "correct": 120,
+            "correctly_flagged": 7,
+            "declared": 130,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 10,
+            "hard": 10,
+            "missed": 0,
+            "over_flagged": 0,
+            "wrong": 3
+          },
+          "coverage": {
+            "ci": [
+              0.9713,
+              1.0
+            ],
+            "k": 130,
+            "n": 130,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9307,
+              0.9917
+            ],
+            "k": 120,
+            "n": 123,
+            "na": null,
+            "value": 0.9756
+          },
+          "flag_recall": {
+            "ci": [
+              0.7225,
+              1.0
+            ],
+            "k": 10,
+            "n": 10,
+            "na": null,
+            "value": 1.0
+          }
+        },
+        "overall": {
+          "correct_of_declared": {
+            "ci": [
+              0.9602,
+              0.9747
+            ],
+            "k": 2225,
+            "n": 2298,
+            "na": null,
+            "value": 0.9682
+          },
+          "counts": {
+            "correct": 2225,
+            "correctly_flagged": 17,
+            "declared": 2298,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 20,
+            "hard": 20,
+            "missed": 0,
+            "over_flagged": 0,
+            "wrong": 56
+          },
+          "coverage": {
+            "ci": [
+              0.9983,
+              1.0
+            ],
+            "k": 2298,
+            "n": 2298,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9683,
+              0.981
+            ],
+            "k": 2225,
+            "n": 2281,
+            "na": null,
+            "value": 0.9754
+          },
+          "flag_precision": {
+            "ci": [
+              0.8157,
+              1.0
+            ],
+            "k": 17,
+            "n": 17,
+            "na": null,
+            "value": 1.0
+          },
+          "flag_recall": {
+            "ci": [
+              0.8389,
+              1.0
+            ],
+            "k": 20,
+            "n": 20,
+            "na": null,
+            "value": 1.0
+          }
+        }
+      },
+      "vision-2": {
+        "1": {
+          "correct_of_declared": {
+            "ci": [
+              0.97,
+              0.9832
+            ],
+            "k": 1914,
+            "n": 1958,
+            "na": null,
+            "value": 0.9775
+          },
+          "counts": {
+            "correct": 1914,
+            "correctly_flagged": 0,
+            "declared": 1958,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 0,
+            "hard": 0,
+            "missed": 0,
+            "over_flagged": 0,
+            "wrong": 44
+          },
+          "coverage": {
+            "ci": [
+              0.998,
+              1.0
+            ],
+            "k": 1958,
+            "n": 1958,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.97,
+              0.9832
+            ],
+            "k": 1914,
+            "n": 1958,
+            "na": null,
+            "value": 0.9775
+          },
+          "over_flag_rate": {
+            "ci": [
+              0.0,
+              0.002
+            ],
+            "k": 0,
+            "n": 1958,
+            "na": null,
+            "value": 0.0
+          }
+        },
+        "2": {
+          "counts": {
+            "correct": 127,
+            "correctly_flagged": 0,
+            "declared": 130,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 0,
+            "hard": 0,
+            "missed": 0,
+            "over_flagged": 0,
+            "wrong": 3
+          },
+          "coverage": {
+            "ci": [
+              0.9713,
+              1.0
+            ],
+            "k": 130,
+            "n": 130,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9343,
+              0.9921
+            ],
+            "k": 127,
+            "n": 130,
+            "na": null,
+            "value": 0.9769
+          },
+          "over_flag_rate": {
+            "ci": [
+              0.0,
+              0.0287
+            ],
+            "k": 0,
+            "n": 130,
+            "na": null,
+            "value": 0.0
+          }
+        },
+        "7": {
+          "counts": {
+            "correct": 70,
+            "correctly_flagged": 10,
+            "declared": 80,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 10,
+            "hard": 10,
+            "missed": 0,
+            "over_flagged": 0,
+            "wrong": 0
+          },
+          "coverage": {
+            "ci": [
+              0.9542,
+              1.0
+            ],
+            "k": 80,
+            "n": 80,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.948,
+              1.0
+            ],
+            "k": 70,
+            "n": 70,
+            "na": null,
+            "value": 1.0
+          },
+          "flag_recall": {
+            "ci": [
+              0.7225,
+              1.0
+            ],
+            "k": 10,
+            "n": 10,
+            "na": null,
+            "value": 1.0
+          }
+        },
+        "8": {
+          "counts": {
+            "correct": 120,
+            "correctly_flagged": 5,
+            "declared": 130,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 10,
+            "hard": 10,
+            "missed": 0,
+            "over_flagged": 0,
+            "wrong": 5
+          },
+          "coverage": {
+            "ci": [
+              0.9713,
+              1.0
+            ],
+            "k": 130,
+            "n": 130,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9098,
+              0.9828
+            ],
+            "k": 120,
+            "n": 125,
+            "na": null,
+            "value": 0.96
+          },
+          "flag_recall": {
+            "ci": [
+              0.7225,
+              1.0
+            ],
+            "k": 10,
+            "n": 10,
+            "na": null,
+            "value": 1.0
+          }
+        },
+        "overall": {
+          "correct_of_declared": {
+            "ci": [
+              0.9631,
+              0.977
+            ],
+            "k": 2231,
+            "n": 2298,
+            "na": null,
+            "value": 0.9708
+          },
+          "counts": {
+            "correct": 2231,
+            "correctly_flagged": 15,
+            "declared": 2298,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 20,
+            "hard": 20,
+            "missed": 0,
+            "over_flagged": 0,
+            "wrong": 52
+          },
+          "coverage": {
+            "ci": [
+              0.9983,
+              1.0
+            ],
+            "k": 2298,
+            "n": 2298,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9703,
+              0.9826
+            ],
+            "k": 2231,
+            "n": 2283,
+            "na": null,
+            "value": 0.9772
+          },
+          "flag_precision": {
+            "ci": [
+              0.7961,
+              1.0
+            ],
+            "k": 15,
+            "n": 15,
+            "na": null,
+            "value": 1.0
+          },
+          "flag_recall": {
+            "ci": [
+              0.8389,
+              1.0
+            ],
+            "k": 20,
+            "n": 20,
+            "na": null,
+            "value": 1.0
+          }
+        }
+      }
+    },
+    "folding_on": {
+      "ocr-model-1": {
+        "1": {
+          "correct_of_declared": {
+            "ci": [
+              0.9625,
+              0.9775
+            ],
+            "k": 1901,
+            "n": 1958,
+            "na": null,
+            "value": 0.9709
+          },
+          "counts": {
+            "correct": 1901,
+            "correctly_flagged": 0,
+            "declared": 1958,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 0,
+            "hard": 0,
+            "missed": 3,
+            "over_flagged": 44,
+            "wrong": 10
+          },
+          "coverage": {
+            "ci": [
+              0.9955,
+              0.9995
+            ],
+            "k": 1955,
+            "n": 1958,
+            "na": null,
+            "value": 0.9985
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9904,
+              0.9972
+            ],
+            "k": 1901,
+            "n": 1911,
+            "na": null,
+            "value": 0.9948
+          },
+          "over_flag_rate": {
+            "ci": [
+              0.0168,
+              0.03
+            ],
+            "k": 44,
+            "n": 1958,
+            "na": null,
+            "value": 0.0225
+          }
+        },
+        "2": {
+          "counts": {
+            "correct": 125,
+            "correctly_flagged": 0,
+            "declared": 130,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 0,
+            "hard": 0,
+            "missed": 0,
+            "over_flagged": 4,
+            "wrong": 1
+          },
+          "coverage": {
+            "ci": [
+              0.9713,
+              1.0
+            ],
+            "k": 130,
+            "n": 130,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9564,
+              0.9986
+            ],
+            "k": 125,
+            "n": 126,
+            "na": null,
+            "value": 0.9921
+          },
+          "over_flag_rate": {
+            "ci": [
+              0.012,
+              0.0764
+            ],
+            "k": 4,
+            "n": 130,
+            "na": null,
+            "value": 0.0308
+          }
+        },
+        "7": {
+          "counts": {
+            "correct": 65,
+            "correctly_flagged": 10,
+            "declared": 80,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 10,
+            "hard": 10,
+            "missed": 3,
+            "over_flagged": 1,
+            "wrong": 1
+          },
+          "coverage": {
+            "ci": [
+              0.8955,
+              0.9872
+            ],
+            "k": 77,
+            "n": 80,
+            "na": null,
+            "value": 0.9625
+          },
+          "field_accuracy": {
+            "ci": [
+              0.919,
+              0.9973
+            ],
+            "k": 65,
+            "n": 66,
+            "na": null,
+            "value": 0.9848
+          },
+          "flag_recall": {
+            "ci": [
+              0.7225,
+              1.0
+            ],
+            "k": 10,
+            "n": 10,
+            "na": null,
+            "value": 1.0
+          }
+        },
+        "8": {
+          "counts": {
+            "correct": 117,
+            "correctly_flagged": 9,
+            "declared": 130,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 10,
+            "hard": 10,
+            "missed": 0,
+            "over_flagged": 3,
+            "wrong": 1
+          },
+          "coverage": {
+            "ci": [
+              0.9713,
+              1.0
+            ],
+            "k": 130,
+            "n": 130,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9536,
+              0.9985
+            ],
+            "k": 117,
+            "n": 118,
+            "na": null,
+            "value": 0.9915
+          },
+          "flag_recall": {
+            "ci": [
+              0.7225,
+              1.0
+            ],
+            "k": 10,
+            "n": 10,
+            "na": null,
+            "value": 1.0
+          }
+        },
+        "overall": {
+          "correct_of_declared": {
+            "ci": [
+              0.9521,
+              0.968
+            ],
+            "k": 2208,
+            "n": 2298,
+            "na": null,
+            "value": 0.9608
+          },
+          "counts": {
+            "correct": 2208,
+            "correctly_flagged": 19,
+            "declared": 2298,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 20,
+            "hard": 20,
+            "missed": 6,
+            "over_flagged": 52,
+            "wrong": 13
+          },
+          "coverage": {
+            "ci": [
+              0.9943,
+              0.9988
+            ],
+            "k": 2292,
+            "n": 2298,
+            "na": null,
+            "value": 0.9974
+          },
+          "field_accuracy": {
+            "ci": [
+              0.99,
+              0.9966
+            ],
+            "k": 2208,
+            "n": 2221,
+            "na": null,
+            "value": 0.9941
+          },
+          "flag_precision": {
+            "ci": [
+              0.1785,
+              0.3805
+            ],
+            "k": 19,
+            "n": 71,
+            "na": null,
+            "value": 0.2676
+          },
+          "flag_recall": {
+            "ci": [
+              0.8389,
+              1.0
+            ],
+            "k": 20,
+            "n": 20,
+            "na": null,
+            "value": 1.0
+          }
+        }
+      },
+      "ocr-model-2": {
+        "1": {
+          "correct_of_declared": {
+            "ci": [
+              0.9625,
+              0.9775
+            ],
+            "k": 1901,
+            "n": 1958,
+            "na": null,
+            "value": 0.9709
+          },
+          "counts": {
+            "correct": 1901,
+            "correctly_flagged": 0,
+            "declared": 1958,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 0,
+            "hard": 0,
+            "missed": 3,
+            "over_flagged": 43,
+            "wrong": 11
+          },
+          "coverage": {
+            "ci": [
+              0.9955,
+              0.9995
+            ],
+            "k": 1955,
+            "n": 1958,
+            "na": null,
+            "value": 0.9985
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9897,
+              0.9968
+            ],
+            "k": 1901,
+            "n": 1912,
+            "na": null,
+            "value": 0.9942
+          },
+          "over_flag_rate": {
+            "ci": [
+              0.0163,
+              0.0294
+            ],
+            "k": 43,
+            "n": 1958,
+            "na": null,
+            "value": 0.022
+          }
+        },
+        "2": {
+          "counts": {
+            "correct": 125,
+            "correctly_flagged": 0,
+            "declared": 130,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 0,
+            "hard": 0,
+            "missed": 0,
+            "over_flagged": 4,
+            "wrong": 1
+          },
+          "coverage": {
+            "ci": [
+              0.9713,
+              1.0
+            ],
+            "k": 130,
+            "n": 130,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9564,
+              0.9986
+            ],
+            "k": 125,
+            "n": 126,
+            "na": null,
+            "value": 0.9921
+          },
+          "over_flag_rate": {
+            "ci": [
+              0.012,
+              0.0764
+            ],
+            "k": 4,
+            "n": 130,
+            "na": null,
+            "value": 0.0308
+          }
+        },
+        "7": {
+          "counts": {
+            "correct": 65,
+            "correctly_flagged": 10,
+            "declared": 80,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 10,
+            "hard": 10,
+            "missed": 3,
+            "over_flagged": 1,
+            "wrong": 1
+          },
+          "coverage": {
+            "ci": [
+              0.8955,
+              0.9872
+            ],
+            "k": 77,
+            "n": 80,
+            "na": null,
+            "value": 0.9625
+          },
+          "field_accuracy": {
+            "ci": [
+              0.919,
+              0.9973
+            ],
+            "k": 65,
+            "n": 66,
+            "na": null,
+            "value": 0.9848
+          },
+          "flag_recall": {
+            "ci": [
+              0.7225,
+              1.0
+            ],
+            "k": 10,
+            "n": 10,
+            "na": null,
+            "value": 1.0
+          }
+        },
+        "8": {
+          "counts": {
+            "correct": 117,
+            "correctly_flagged": 9,
+            "declared": 130,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 10,
+            "hard": 10,
+            "missed": 0,
+            "over_flagged": 3,
+            "wrong": 1
+          },
+          "coverage": {
+            "ci": [
+              0.9713,
+              1.0
+            ],
+            "k": 130,
+            "n": 130,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9536,
+              0.9985
+            ],
+            "k": 117,
+            "n": 118,
+            "na": null,
+            "value": 0.9915
+          },
+          "flag_recall": {
+            "ci": [
+              0.7225,
+              1.0
+            ],
+            "k": 10,
+            "n": 10,
+            "na": null,
+            "value": 1.0
+          }
+        },
+        "overall": {
+          "correct_of_declared": {
+            "ci": [
+              0.9521,
+              0.968
+            ],
+            "k": 2208,
+            "n": 2298,
+            "na": null,
+            "value": 0.9608
+          },
+          "counts": {
+            "correct": 2208,
+            "correctly_flagged": 19,
+            "declared": 2298,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 20,
+            "hard": 20,
+            "missed": 6,
+            "over_flagged": 51,
+            "wrong": 14
+          },
+          "coverage": {
+            "ci": [
+              0.9943,
+              0.9988
+            ],
+            "k": 2292,
+            "n": 2298,
+            "na": null,
+            "value": 0.9974
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9895,
+              0.9962
+            ],
+            "k": 2208,
+            "n": 2222,
+            "na": null,
+            "value": 0.9937
+          },
+          "flag_precision": {
+            "ci": [
+              0.1812,
+              0.3854
+            ],
+            "k": 19,
+            "n": 70,
+            "na": null,
+            "value": 0.2714
+          },
+          "flag_recall": {
+            "ci": [
+              0.8389,
+              1.0
+            ],
+            "k": 20,
+            "n": 20,
+            "na": null,
+            "value": 1.0
+          }
+        }
+      },
+      "ocr-regex-1": {
+        "1": {
+          "correct_of_declared": {
+            "ci": [
+              0.8988,
+              0.9239
+            ],
+            "k": 1786,
+            "n": 1958,
+            "na": null,
+            "value": 0.9122
+          },
+          "counts": {
+            "correct": 1786,
+            "correctly_flagged": 0,
+            "declared": 1958,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 0,
+            "hard": 0,
+            "missed": 0,
+            "over_flagged": 26,
+            "wrong": 146
+          },
+          "coverage": {
+            "ci": [
+              0.998,
+              1.0
+            ],
+            "k": 1958,
+            "n": 1958,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9118,
+              0.9354
+            ],
+            "k": 1786,
+            "n": 1932,
+            "na": null,
+            "value": 0.9244
+          },
+          "over_flag_rate": {
+            "ci": [
+              0.0091,
+              0.0194
+            ],
+            "k": 26,
+            "n": 1958,
+            "na": null,
+            "value": 0.0133
+          }
+        },
+        "2": {
+          "counts": {
+            "correct": 119,
+            "correctly_flagged": 0,
+            "declared": 130,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 0,
+            "hard": 0,
+            "missed": 0,
+            "over_flagged": 0,
+            "wrong": 11
+          },
+          "coverage": {
+            "ci": [
+              0.9713,
+              1.0
+            ],
+            "k": 130,
+            "n": 130,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.8548,
+              0.9521
+            ],
+            "k": 119,
+            "n": 130,
+            "na": null,
+            "value": 0.9154
+          },
+          "over_flag_rate": {
+            "ci": [
+              0.0,
+              0.0287
+            ],
+            "k": 0,
+            "n": 130,
+            "na": null,
+            "value": 0.0
+          }
+        },
+        "7": {
+          "counts": {
+            "correct": 65,
+            "correctly_flagged": 10,
+            "declared": 80,
+            "declined": 50,
+            "hallucinated": 0,
+            "hand_raised": 10,
+            "hard": 10,
+            "missed": 0,
+            "over_flagged": 5,
+            "wrong": 0
+          },
+          "coverage": {
+            "ci": [
+              0.9542,
+              1.0
+            ],
+            "k": 80,
+            "n": 80,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9442,
+              1.0
+            ],
+            "k": 65,
+            "n": 65,
+            "na": null,
+            "value": 1.0
+          },
+          "flag_recall": {
+            "ci": [
+              0.7225,
+              1.0
+            ],
+            "k": 10,
+            "n": 10,
+            "na": null,
+            "value": 1.0
+          }
+        },
+        "8": {
+          "counts": {
+            "correct": 118,
+            "correctly_flagged": 0,
+            "declared": 130,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 0,
+            "hard": 10,
+            "missed": 0,
+            "over_flagged": 2,
+            "wrong": 10
+          },
+          "coverage": {
+            "ci": [
+              0.9713,
+              1.0
+            ],
+            "k": 130,
+            "n": 130,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.8622,
+              0.957
+            ],
+            "k": 118,
+            "n": 128,
+            "na": null,
+            "value": 0.9219
+          },
+          "flag_recall": {
+            "ci": [
+              0.0,
+              0.2775
+            ],
+            "k": 0,
+            "n": 10,
+            "na": null,
+            "value": 0.0
+          }
+        },
+        "overall": {
+          "correct_of_declared": {
+            "ci": [
+              0.8961,
+              0.9197
+            ],
+            "k": 2088,
+            "n": 2298,
+            "na": null,
+            "value": 0.9086
+          },
+          "counts": {
+            "correct": 2088,
+            "correctly_flagged": 10,
+            "declared": 2298,
+            "declined": 50,
+            "hallucinated": 0,
+            "hand_raised": 10,
+            "hard": 20,
+            "missed": 0,
+            "over_flagged": 33,
+            "wrong": 167
+          },
+          "coverage": {
+            "ci": [
+              0.9983,
+              1.0
+            ],
+            "k": 2298,
+            "n": 2298,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9144,
+              0.936
+            ],
+            "k": 2088,
+            "n": 2255,
+            "na": null,
+            "value": 0.9259
+          },
+          "flag_precision": {
+            "ci": [
+              0.0595,
+              0.1867
+            ],
+            "k": 10,
+            "n": 93,
+            "na": null,
+            "value": 0.1075
+          },
+          "flag_recall": {
+            "ci": [
+              0.2993,
+              0.7007
+            ],
+            "k": 10,
+            "n": 20,
+            "na": null,
+            "value": 0.5
+          }
+        }
+      },
+      "vision-1": {
+        "1": {
+          "correct_of_declared": {
+            "ci": [
+              0.9671,
+              0.981
+            ],
+            "k": 1909,
+            "n": 1958,
+            "na": null,
+            "value": 0.975
+          },
+          "counts": {
+            "correct": 1909,
+            "correctly_flagged": 0,
+            "declared": 1958,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 0,
+            "hard": 0,
+            "missed": 0,
+            "over_flagged": 0,
+            "wrong": 49
+          },
+          "coverage": {
+            "ci": [
+              0.998,
+              1.0
+            ],
+            "k": 1958,
+            "n": 1958,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9671,
+              0.981
+            ],
+            "k": 1909,
+            "n": 1958,
+            "na": null,
+            "value": 0.975
+          },
+          "over_flag_rate": {
+            "ci": [
+              0.0,
+              0.002
+            ],
+            "k": 0,
+            "n": 1958,
+            "na": null,
+            "value": 0.0
+          }
+        },
+        "2": {
+          "counts": {
+            "correct": 126,
+            "correctly_flagged": 0,
+            "declared": 130,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 0,
+            "hard": 0,
+            "missed": 0,
+            "over_flagged": 0,
+            "wrong": 4
+          },
+          "coverage": {
+            "ci": [
+              0.9713,
+              1.0
+            ],
+            "k": 130,
+            "n": 130,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9236,
+              0.988
+            ],
+            "k": 126,
+            "n": 130,
+            "na": null,
+            "value": 0.9692
+          },
+          "over_flag_rate": {
+            "ci": [
+              0.0,
+              0.0287
+            ],
+            "k": 0,
+            "n": 130,
+            "na": null,
+            "value": 0.0
+          }
+        },
+        "7": {
+          "counts": {
+            "correct": 70,
+            "correctly_flagged": 10,
+            "declared": 80,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 10,
+            "hard": 10,
+            "missed": 0,
+            "over_flagged": 0,
+            "wrong": 0
+          },
+          "coverage": {
+            "ci": [
+              0.9542,
+              1.0
+            ],
+            "k": 80,
+            "n": 80,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.948,
+              1.0
+            ],
+            "k": 70,
+            "n": 70,
+            "na": null,
+            "value": 1.0
+          },
+          "flag_recall": {
+            "ci": [
+              0.7225,
+              1.0
+            ],
+            "k": 10,
+            "n": 10,
+            "na": null,
+            "value": 1.0
+          }
+        },
+        "8": {
+          "counts": {
+            "correct": 120,
+            "correctly_flagged": 7,
+            "declared": 130,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 10,
+            "hard": 10,
+            "missed": 0,
+            "over_flagged": 0,
+            "wrong": 3
+          },
+          "coverage": {
+            "ci": [
+              0.9713,
+              1.0
+            ],
+            "k": 130,
+            "n": 130,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9307,
+              0.9917
+            ],
+            "k": 120,
+            "n": 123,
+            "na": null,
+            "value": 0.9756
+          },
+          "flag_recall": {
+            "ci": [
+              0.7225,
+              1.0
+            ],
+            "k": 10,
+            "n": 10,
+            "na": null,
+            "value": 1.0
+          }
+        },
+        "overall": {
+          "correct_of_declared": {
+            "ci": [
+              0.9602,
+              0.9747
+            ],
+            "k": 2225,
+            "n": 2298,
+            "na": null,
+            "value": 0.9682
+          },
+          "counts": {
+            "correct": 2225,
+            "correctly_flagged": 17,
+            "declared": 2298,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 20,
+            "hard": 20,
+            "missed": 0,
+            "over_flagged": 0,
+            "wrong": 56
+          },
+          "coverage": {
+            "ci": [
+              0.9983,
+              1.0
+            ],
+            "k": 2298,
+            "n": 2298,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9683,
+              0.981
+            ],
+            "k": 2225,
+            "n": 2281,
+            "na": null,
+            "value": 0.9754
+          },
+          "flag_precision": {
+            "ci": [
+              0.8157,
+              1.0
+            ],
+            "k": 17,
+            "n": 17,
+            "na": null,
+            "value": 1.0
+          },
+          "flag_recall": {
+            "ci": [
+              0.8389,
+              1.0
+            ],
+            "k": 20,
+            "n": 20,
+            "na": null,
+            "value": 1.0
+          }
+        }
+      },
+      "vision-2": {
+        "1": {
+          "correct_of_declared": {
+            "ci": [
+              0.97,
+              0.9832
+            ],
+            "k": 1914,
+            "n": 1958,
+            "na": null,
+            "value": 0.9775
+          },
+          "counts": {
+            "correct": 1914,
+            "correctly_flagged": 0,
+            "declared": 1958,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 0,
+            "hard": 0,
+            "missed": 0,
+            "over_flagged": 0,
+            "wrong": 44
+          },
+          "coverage": {
+            "ci": [
+              0.998,
+              1.0
+            ],
+            "k": 1958,
+            "n": 1958,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.97,
+              0.9832
+            ],
+            "k": 1914,
+            "n": 1958,
+            "na": null,
+            "value": 0.9775
+          },
+          "over_flag_rate": {
+            "ci": [
+              0.0,
+              0.002
+            ],
+            "k": 0,
+            "n": 1958,
+            "na": null,
+            "value": 0.0
+          }
+        },
+        "2": {
+          "counts": {
+            "correct": 127,
+            "correctly_flagged": 0,
+            "declared": 130,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 0,
+            "hard": 0,
+            "missed": 0,
+            "over_flagged": 0,
+            "wrong": 3
+          },
+          "coverage": {
+            "ci": [
+              0.9713,
+              1.0
+            ],
+            "k": 130,
+            "n": 130,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9343,
+              0.9921
+            ],
+            "k": 127,
+            "n": 130,
+            "na": null,
+            "value": 0.9769
+          },
+          "over_flag_rate": {
+            "ci": [
+              0.0,
+              0.0287
+            ],
+            "k": 0,
+            "n": 130,
+            "na": null,
+            "value": 0.0
+          }
+        },
+        "7": {
+          "counts": {
+            "correct": 70,
+            "correctly_flagged": 10,
+            "declared": 80,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 10,
+            "hard": 10,
+            "missed": 0,
+            "over_flagged": 0,
+            "wrong": 0
+          },
+          "coverage": {
+            "ci": [
+              0.9542,
+              1.0
+            ],
+            "k": 80,
+            "n": 80,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.948,
+              1.0
+            ],
+            "k": 70,
+            "n": 70,
+            "na": null,
+            "value": 1.0
+          },
+          "flag_recall": {
+            "ci": [
+              0.7225,
+              1.0
+            ],
+            "k": 10,
+            "n": 10,
+            "na": null,
+            "value": 1.0
+          }
+        },
+        "8": {
+          "counts": {
+            "correct": 120,
+            "correctly_flagged": 5,
+            "declared": 130,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 10,
+            "hard": 10,
+            "missed": 0,
+            "over_flagged": 0,
+            "wrong": 5
+          },
+          "coverage": {
+            "ci": [
+              0.9713,
+              1.0
+            ],
+            "k": 130,
+            "n": 130,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9098,
+              0.9828
+            ],
+            "k": 120,
+            "n": 125,
+            "na": null,
+            "value": 0.96
+          },
+          "flag_recall": {
+            "ci": [
+              0.7225,
+              1.0
+            ],
+            "k": 10,
+            "n": 10,
+            "na": null,
+            "value": 1.0
+          }
+        },
+        "overall": {
+          "correct_of_declared": {
+            "ci": [
+              0.9631,
+              0.977
+            ],
+            "k": 2231,
+            "n": 2298,
+            "na": null,
+            "value": 0.9708
+          },
+          "counts": {
+            "correct": 2231,
+            "correctly_flagged": 15,
+            "declared": 2298,
+            "declined": 0,
+            "hallucinated": 0,
+            "hand_raised": 20,
+            "hard": 20,
+            "missed": 0,
+            "over_flagged": 0,
+            "wrong": 52
+          },
+          "coverage": {
+            "ci": [
+              0.9983,
+              1.0
+            ],
+            "k": 2298,
+            "n": 2298,
+            "na": null,
+            "value": 1.0
+          },
+          "field_accuracy": {
+            "ci": [
+              0.9703,
+              0.9826
+            ],
+            "k": 2231,
+            "n": 2283,
+            "na": null,
+            "value": 0.9772
+          },
+          "flag_precision": {
+            "ci": [
+              0.7961,
+              1.0
+            ],
+            "k": 15,
+            "n": 15,
+            "na": null,
+            "value": 1.0
+          },
+          "flag_recall": {
+            "ci": [
+              0.8389,
+              1.0
+            ],
+            "k": 20,
+            "n": 20,
+            "na": null,
+            "value": 1.0
+          }
+        }
+      }
+    }
+  },
+  "rules": {
+    "buckets": {
+      "from": "scan_key.scan_only(manifest) entry 'bucket', which is the manifest's degradation.case",
+      "keys": [
+        "1",
+        "2",
+        "7",
+        "8"
+      ],
+      "overall": "the sum of the four buckets",
+      "pages": "page counts per bucket include out-of-scope scans",
+      "pooling": "counts are summed over seeds (micro-average)"
+    },
+    "case7": {
+      "absent": "missed",
+      "any_value_including_low": "hallucinated",
+      "classifier": "reconcile.classify_field, unchanged",
+      "low_counts_as_hand_raised": true,
+      "unreadable_or_null": "correctly_flagged"
+    },
+    "cells": {
+      "1": [
+        "field_accuracy",
+        "coverage",
+        "over_flag_rate",
+        "correct_of_declared"
+      ],
+      "2": [
+        "field_accuracy",
+        "coverage",
+        "over_flag_rate"
+      ],
+      "7": [
+        "field_accuracy",
+        "coverage",
+        "flag_recall"
+      ],
+      "8": [
+        "field_accuracy",
+        "coverage",
+        "flag_recall"
+      ],
+      "overall": [
+        "field_accuracy",
+        "coverage",
+        "flag_precision",
+        "flag_recall",
+        "correct_of_declared"
+      ]
+    },
+    "companions": {
+      "cells": [
+        "correct_of_declared of the verdict's bucket",
+        "case 1 over_flag_rate"
+      ],
+      "contradicts": "true iff the verdict is '<x> better' and x's correct_of_declared ci[1] is below the other run's ci[0]",
+      "na": "both flags are false when either correct_of_declared cell is n/a",
+      "phrases": {
+        "contradicts": "but answers fewer declared fields correctly",
+        "separates": "but {run} answers more declared fields correctly"
+      },
+      "ranked": false,
+      "separates": "true iff the verdict is 'not separated' (or 'not separated (n/a)') and one run's correct_of_declared ci[0] is above the other's ci[1]; companion_separates_run names that run"
+    },
+    "cost": {
+      "azure-prebuilt-invoice-estimate": "PRICES['azure_prebuilt']['usd_per_1000_pages']; estimate, not run",
+      "azure-read-estimate": "PRICES['azure_read']['usd_per_1000_pages'] (S0 0-1M tier); estimate, not run",
+      "headline_run": 1,
+      "ledger": "calls.jsonl rows with run_id r, purpose test and seed among the scored seeds, every call and attempt (retried attempts too)",
+      "na": {
+        "model": "n/a (no ledger rows)",
+        "regex": "n/a (no timed regex rows)"
+      },
+      "ocr-model-k": "(sum(cpu_s over the ocr/ files of the scored pages) * usd_per_vcpu_second + sum(usd over ledger(ocr-model-k))) / pages * 1000",
+      "ocr-regex-1": "(sum(tesseract cpu_s) + regex_cpu) * usd_per_vcpu_second / pages * 1000, where regex_cpu = mean cpu_s over the ocr_regex pass timed rows of the scored seeds * pages; if any of those rows lacks cpu_s the mean uses wall_s, as an upper bound, and regex_cpu_source is 'wall_s'",
+      "pages": "scanned pages in the scored seeds, counted from the manifests, including out-of-scope scans; one denominator for every pipeline",
+      "rounding": 6,
+      "run_2": "listed beside run 1, never averaged",
+      "spend": "every calls.jsonl row, by purpose and by run id, with a grand total; tuning and smoke rows never enter a per-1,000-pages figure",
+      "usd_per_vcpu_second": "round(PRICES['ec2_c7g_large_us_east_1']['usd_per_hour'] / PRICES['ec2_c7g_large_us_east_1']['vcpu'] / 3600, 10)",
+      "vision-k": "sum(usd over ledger(vision-k)) / pages * 1000"
+    },
+    "count_definitions": {
+      "declared": "rows whose expected_confidence is not 'absent'",
+      "hand_raised": "hard rows whose confidence is 'low' or 'unreadable'",
+      "hard": "rows whose expected_confidence is 'low' or 'unreadable'"
+    },
+    "counts": [
+      "correct",
+      "correctly_flagged",
+      "wrong",
+      "hallucinated",
+      "missed",
+      "over_flagged",
+      "declined",
+      "declared",
+      "hard",
+      "hand_raised"
+    ],
+    "disclosures": [
+      "one call per page, not the Cowork fan-out",
+      "the envelope and `document_id` are stamped from the manifest for all three pipelines",
+      "results apply to `claude-sonnet-5-5` only",
+      "M2 CPU-seconds are priced as Graviton3 vCPU-seconds (an approximation)",
+      "Wilson assumes independent fields, but fields cluster on pages and seeds, so the intervals are optimistic",
+      "cases 2, 7 and 8 have 10 pages each, give wide intervals and are never ranked",
+      "accuracy and coverage do not charge a pipeline for answering \"unreadable\" on a legible field, so read the companion cells",
+      "the pipelines read the embedded JPEG at native size, whose hashes are in `scan-pixels.sha256`, not the `pages.sha256` image",
+      "the shared machine's load (see `time.load1`)",
+      "Azure was not run",
+      "layer B is out of reach on case 8.",
+      "prompt caching was on for the system prompt of both model pipelines; every cost uses the logged usd, which is the cached cost; the uncached cost can be recomputed from the four token columns in calls.jsonl and pricing.json."
+    ],
+    "equality": {
+      "metrics": "for every (run, seed, folding mode) the four reconcile formulas over all of score()'s fields rows, through reconcile._ratio, equal score()['metrics'] exactly",
+      "per_case": "for cases 1, 2, 7 and 8 the bucket's seven class counts equal score()['mess_cases'][c] without verdict and detail"
+    },
+    "folding": {
+      "canaries": [
+        "reconcile.matches('INV-2026-0912', 'INV-2026-09l2') is True with folding on and False with it off",
+        "'CONFUSABLE' appears in inspect.getsource(reconcile.fold) and 'fold(' in inspect.getsource(reconcile.matches)"
+      ],
+      "off": "reconcile.CONFUSABLE temporarily set to str.maketrans({}), restored in finally",
+      "on": "reconcile as shipped",
+      "primary": "on"
+    },
+    "formulas": {
+      "correct_of_declared": {
+        "k": [
+          "correct"
+        ],
+        "n": [
+          "declared"
+        ]
+      },
+      "coverage": {
+        "k": [
+          "declared"
+        ],
+        "k_minus": [
+          "missed"
+        ],
+        "n": [
+          "declared"
+        ]
+      },
+      "field_accuracy": {
+        "k": [
+          "correct"
+        ],
+        "n": [
+          "correct",
+          "wrong",
+          "hallucinated"
+        ]
+      },
+      "flag_precision": {
+        "k": [
+          "correctly_flagged"
+        ],
+        "n": [
+          "correctly_flagged",
+          "over_flagged",
+          "declined"
+        ]
+      },
+      "flag_recall": {
+        "k": [
+          "hand_raised"
+        ],
+        "n": [
+          "hard"
+        ]
+      },
+      "over_flag_rate": {
+        "k": [
+          "over_flagged",
+          "declined"
+        ],
+        "n": [
+          "declared"
+        ]
+      }
+    },
+    "gt2": {
+      "anchor": {
+        "primary": "the push of R2 (the commit that registers evidence set gt2) to `refs/heads/ocr-compare-gt2`, strictly before the earliest gt2 test row",
+        "secondary": "tag `ocr-compare-gt2-prereg`"
+      },
+      "ground_truth": {
+        "combined_manifests_sha256": "f41ff8d8996ef98db0e02de5235c3a1bda4796477f48105f16922bece49aa3d4",
+        "manifests_commit": "e094d7ec417b0e67bf781fb1c75c83cb823090db",
+        "rule": "an invoice's payment_terms is the printed text including its full stop"
+      },
+      "gt2_disclosures": [
+        "pre-registered, not blind, not held out; the direction was foreseeable from the committed outputs",
+        "same 220 pages; frozen model, prompts, thresholds, Tesseract image and ocr_regex.py",
+        "time and Tesseract figures are carried over from the original timed pass; gt2 pass:run timing rows are logged but not reported",
+        "Tesseract OCR reused after a scratch re-run matched 220 of 220 files (see ocr_reuse)",
+        "Azure, EC2 and Anthropic prices as in report.json",
+        "thresholds.json was tuned on fixture keys from the unfixed generator and stays frozen",
+        "the original corpus-ocr key (94bdc53) is now verifiable only by hash at its commit",
+        "corpus/, corpus-holdout/ and the published DocMess scorecard are stale against the fixed generator (report-only)",
+        "a vision re-run is a second stochastic sample",
+        "guarded files changed after the fixture rehearsal (commit R): scorecard/ocr-compare/evidence-sets.json, scripts/evidence_sets.py, scripts/ocr_preflight.py"
+      ],
+      "ocr_reuse": {
+        "evidence": "../DocMess-wt/pr-evidence/ocr-gt2/ocr-reuse.txt",
+        "result": "220 of 220 equal on tsv_sha256, page_sha256, image_id, tesseract_version, psm, oem, dpi, text, lines and words",
+        "sha256": "765184aef71655386977fb533ab102cb987662ccd7ca2c4c2619a0e6fac494b1"
+      },
+      "payment_terms_outcome": "Per slot, folding on. Over the scanned documents whose E' manifest declares `payment_terms`, take one row per document that has a record in the run's `<seed>.json`. `matches_key` = the value is not null and `reconcile.matches(key, value)`. `matches_key_minus_stop` = not `matches_key`, the value is not null, and `reconcile.matches(key[:-1], value)`, where `key` ends in `.`. `other` = the rest, null values included. `n` = the sum. This is `predictions-derivation.py`'s method.",
+      "predictions": [
+        {
+          "test": "held iff all 30 file pairs have equal sha256 and `payment_terms_outcome[\"gt2-ocr-regex-1\"][\"matches_key\"]` is 0; otherwise failed.",
+          "text": "`gt2-ocr-regex-1/<seed>.json`, `<seed>.failures.json` and `<seed>.trace.json` are byte-identical to `ocr-regex-1`'s for all 10 seeds (its `run.json` differs: id, times, `git_head`, stamps, guarded fields, disclosures). So 0 of 156 `payment_terms` values match the key."
+        },
+        {
+          "test": "held iff, for each of the four gt2 model runs, every value counted in `matches_key_minus_stop` has class `wrong` (folding on); otherwise failed. Each run's gt2 count and its difference from the reference are reported.",
+          "text": "Every gt2 model run's `payment_terms` values that match the key minus its final stop are scored `wrong`. On the original runs these were 62 (`vision-1`), 55 (`vision-2`), 7 (`ocr-model-1`) and 12 (`ocr-model-2`) of 156, per `predictions-derivation.txt` (sha256 recorded). These four numbers are the reference that the gt2 counts are reported beside, not point predictions."
+        },
+        {
+          "test": "held iff min(`gt2-vision-1`, `gt2-vision-2`) > max(`gt2-ocr-model-1`, `gt2-ocr-model-2`) on `payment_terms_outcome[<slot>][\"matches_key_minus_stop\"]`; otherwise failed.",
+          "text": "Both gt2 vision runs drop the stop on more `payment_terms` values than both gt2 ocr-model runs."
+        }
+      ],
+      "predictions_reference": {
+        "counts": {
+          "ocr-model-1": 7,
+          "ocr-model-2": 12,
+          "vision-1": 62,
+          "vision-2": 55
+        },
+        "evidence": "../DocMess-wt/pr-evidence/ocr-gt2/predictions-derivation.txt",
+        "of": 156,
+        "sha256": "b1d5cdd1ef6b71ce57aee172ffcac23cfa26d64a1a0932a19f8f4a8055540c03"
+      },
+      "registration": {
+        "id": "gt2",
+        "run_ids": {
+          "ocr_model": [
+            "gt2-ocr-model-1",
+            "gt2-ocr-model-2"
+          ],
+          "ocr_regex": [
+            "gt2-ocr-regex-1"
+          ],
+          "vision": [
+            "gt2-vision-1",
+            "gt2-vision-2"
+          ]
+        },
+        "slots": {
+          "gt2-ocr-model-1": "ocr-model-1",
+          "gt2-ocr-model-2": "ocr-model-2",
+          "gt2-ocr-regex-1": "ocr-regex-1",
+          "gt2-vision-1": "vision-1",
+          "gt2-vision-2": "vision-2"
+        }
+      },
+      "verdicts": "Each prediction's verdict is exactly `held` or `failed`, decided by its Test. A failed prediction is reported as failed in `predictions_vs_outcome`, the drafts and the PR body. It causes no re-run, re-score, relabelling, RULES change or edit to `compare_gt2.py`.",
+      "wrong_by_field": "display-only: per slot, the count of `wrong` + `hallucinated` per field, over the scanned documents, for every field with at least one, with folding on and the ranking unchanged"
+    },
+    "na": {
+      "agreement": "n/a (no fields)",
+      "correct_of_declared": "n/a (no declared fields)",
+      "coverage": "n/a (no declared fields)",
+      "delta": "n/a (a cell is n/a)",
+      "earliest_test_row": "n/a (no test rows)",
+      "field_accuracy": "n/a (no values given)",
+      "flag_precision": "n/a (nothing flagged)",
+      "flag_recall": "n/a (no hard fields)",
+      "gate": "n/a (no gate row)",
+      "k_gt_n": "interval undefined (k > n)",
+      "over_flag_rate": "n/a (no declared fields)",
+      "rule": "n = 0 gives value null, k 0, n 0, ci null and the label, never 0; k > n gives the value with ci null and the k_gt_n label",
+      "timing": "n/a (no timed rows)"
+    },
+    "per_seed": {
+      "bucket": "overall",
+      "folding": "on",
+      "metrics": [
+        "field_accuracy",
+        "coverage",
+        "correct_of_declared"
+      ],
+      "use": "descriptive only: no interval, verdict or test is computed on it"
+    },
+    "ranking": {
+      "better": "'<a> better' iff a.ci[0] > b.ci[1] on the rounded bounds (strict), and symmetrically for b",
+      "buckets": [
+        "1",
+        "overall"
+      ],
+      "either_na": "not separated (n/a)",
+      "folding": "on",
+      "metrics": [
+        "field_accuracy",
+        "coverage"
+      ],
+      "never": "no verdict on cases 2, 7 or 8, on a flag metric, over_flag_rate or correct_of_declared, or from run 2",
+      "otherwise": "not separated",
+      "pairs": [
+        [
+          "vision-1",
+          "ocr-model-1"
+        ],
+        [
+          "vision-1",
+          "ocr-regex-1"
+        ],
+        [
+          "ocr-model-1",
+          "ocr-regex-1"
+        ]
+      ],
+      "sensitivity": "the same 12 verdicts with folding off are sensitivity_folding_off, never the headline; any that differ are listed in differs_from_headline"
+    },
+    "render": {
+      "count": "f\"{k}/{n}\"",
+      "delta": "f\"{d*100:+.1f} pts\"",
+      "interval": "f\"({lo*100:.1f}\u2013{hi*100:.1f})\"",
+      "load": "f\"{x:.1f}\"",
+      "money": "f\"${x:.4f}\"",
+      "na": "the label verbatim",
+      "only": "no other numeric formatting appears in a draft table",
+      "percentage": "f\"{v*100:.1f}%\"",
+      "seconds": "f\"{x:.2f} s\""
+    },
+    "run_labelling": {
+      "fixture": "when either run has no rows, run_order[p] is checked false instead of a refusal",
+      "message": "error: run labelling: <p>-1 last test call <ts1> is not before <p>-2 first test call <ts2>",
+      "pipelines": [
+        "vision",
+        "ocr-model"
+      ],
+      "refuse": "either run has no rows (test mode), a row has no parseable ts, or the rule fails",
+      "rows": "purpose test calls.jsonl rows of <p>-1 and <p>-2 for the scored seeds, every call and attempt",
+      "rule": "the latest ts of <p>-1 is strictly earlier than the earliest ts of <p>-2",
+      "ts": "parsed as UTC ISO 8601"
+    },
+    "time": {
+      "exclusions": "rows with retried true are excluded, and the pages they touch are excluded from paired composites; exclusion and unpaired counts are reported",
+      "gate": "the gate row's load1_at_start, met and waited_s are copied",
+      "load1": "per stage: min, median, max and the count of rows with load1 <= the threshold",
+      "load1_threshold": 3,
+      "median": "statistics.median",
+      "ocr-model": "tesseract wall_s + ocr_model wall_s (run_id ocr-model-1), paired per (seed, source_file)",
+      "ocr-regex": "tesseract wall_s + ocr_regex wall_s, both pass timed, paired per (seed, source_file); CPU paired the same way",
+      "p95": "nearest rank: the ceil(0.95 * n)-th smallest",
+      "rounding": 6,
+      "stages": [
+        "vision",
+        "tesseract",
+        "ocr_model",
+        "ocr_regex"
+      ],
+      "tesseract": "pass timed rows, cpu_s and wall_s reported separately",
+      "vision": "wall_s of run_id vision-1 rows (network included); vision-2 beside it"
+    },
+    "unranked_metrics": [
+      "correct_of_declared",
+      "over_flag_rate"
+    ],
+    "variance": {
+      "agreement_buckets": [
+        "overall",
+        "1"
+      ],
+      "deltas": "run 2 - run 1 for every promised cell in both folding modes, rounded to 4 places; null if either cell is n/a; inside_run1_ci is whether run 2's value lies within run 1's interval",
+      "exact_agreement": "same outcome, same confidence, and values both null or matching both ways under reconcile.matches",
+      "folding": "on",
+      "outcome_agreement": "same outcome class",
+      "pairs": {
+        "ocr-model": [
+          "ocr-model-1",
+          "ocr-model-2"
+        ],
+        "vision": [
+          "vision-1",
+          "vision-2"
+        ]
+      },
+      "rows": "the union of (seed, document_id, field) rows on scanned documents in either run; a row missing from one run has outcome 'absent'"
+    },
+    "wilson": {
+      "formula": "p = k/n; denom = 1 + z^2/n; centre = (p + z^2/(2n))/denom; half = (z/denom)*sqrt(p(1-p)/n + z^2/(4n^2)); ci = [max(0.0, centre - half), min(1.0, centre + half)]",
+      "places": 4,
+      "rounding": "the value and both bounds are rounded to 4 places; the rounded figures are reported and ranked",
+      "z": 1.959964
+    }
+  },
+  "rules_sha256": "1845b1263427f19ce6610477a1f3b60259053785449d63cbd4f54e96f4297340",
+  "run_order": {
+    "ocr-model": {
+      "checked": true,
+      "run1_first_request_id": "req_011ChsfsVpAs44iWnt37pEBm",
+      "run1_first_ts": "2026-12-10T07:43:47.145Z",
+      "run1_last_request_id": "req_011ChsiUQfpAym4dcPa4J4BQ",
+      "run1_last_ts": "2026-12-10T08:17:54.541Z",
+      "run2_first_request_id": "req_011ChsiVEuE1L4U6Y4M6SsP1",
+      "run2_first_ts": "2026-12-10T08:18:05.757Z"
+    },
+    "vision": {
+      "checked": true,
+      "run1_first_request_id": "req_011ChsbpX8W38rdTb9GUKkQ6",
+      "run1_first_ts": "2026-12-10T06:50:39.488Z",
+      "run1_last_request_id": "req_011Chsdqh6nWdnqoE8ARWS9p",
+      "run1_last_ts": "2026-12-10T07:17:09.061Z",
+      "run2_first_request_id": "req_011ChsdrVgE4yp2jTuYXgEHW",
+      "run2_first_ts": "2026-12-10T07:17:19.890Z"
+    }
+  },
+  "schema": "docmess-ocr-compare-gt2c/1",
+  "seeds": [
+    31001,
+    31002,
+    31003,
+    31004,
+    31005,
+    31006,
+    31008,
+    31009,
+    31010,
+    31011
+  ],
+  "set": "test",
+  "sign_check_v2": {
+    "prereg_sha256": "5a4f839c67ae004f81728c535a6b0ea875648e9f312adfdc99edffeed6ab3f31",
+    "rules": {
+      "accuracy": "per slot, field_accuracy cells for overall and cases 1, 2, 7, 8, gt2s and gt2c",
+      "change": {
+        "A+": "{index, source_file, document_id, part: \"A+\", field: \"retainer_credit\", value_before, value_after (equal), confidence_before: \"low\", confidence_after: \"high\", note, reason_before}; note = \"confirmed by arithmetic: subtotal {s} less {|c|} is net {n}\" with format(x, \"f\") of the parsed Decimals; reason_before the removed reason verbatim, null if none",
+        "abc": "round 3's change records, unchanged",
+        "idempotent": "a low credit whose reason already holds the exact B or C note gets no new change, so a second pass records none",
+        "order": "round 3's changes then A+'s, stably sorted by index: a credit A negated and A+ cleared has two changes, A then A+"
+      },
+      "disclosures": [
+        "the rule was written after seeing round 3's flag counts (report-gt2s.json: vision-1 17/17 -> 17/27, vision-2 15/15 -> 15/24, ocr-model-1 19/71 -> 19/77, ocr-model-2 19/70 -> 19/75, ocr-regex-1 10/92 -> 10/93) and its A transitions wrong -> over_flagged (10, 9, 6, 5, 0); P1 and P2 are set from them; no reason string or A+ figure on a real run was read before the tag",
+        "A+ clears a low whatever the model doubted, including doubts that are not about the digits or the sign (which line is the retainer); every removed reason is kept in the change and reported by kind, not gated",
+        "the must-hold is evidence only on keyed runs: the five gt2 runs and the scorecard replay have a key; in a Cowork run on new paperwork nothing checks a cleared credit",
+        "A+ can clear a wrong credit when subtotal and net are both wrong in a way that reconciles; M2 reports it",
+        "field accuracy moves: each cleared over-flag adds one to field accuracy's k and n (I1), because the scorer leaves a matching low out of field accuracy",
+        "deterministic post-processing of existing outputs; no model call; cost and time in report-gt2c.json are gt2's; this is not a new run",
+        "same 220 pages, same key and scorer as gt2 and gt2s; not blind",
+        "from this commit Cowork runs the check by default: SKILL.md tells the model to run validate.py --sign-check and hand in checked.json; no fresh Cowork run was done, so that wording is unexercised",
+        "build-extraction-workbook's SKILL.md still names extractions.json; extract-to-schema's SKILL.md says to use checked.json in its place",
+        "low subtotal and net fields are never cleared; how many would be is report-only",
+        "a no-peek slip before the tag: a CLI smoke test of validate.py --sign-check ran sign_check_v2 once on a byte copy of reference_run.py --perfect output (sha256 4ddcadc5...), the extraction behind scorecard/reference-perfect.json; only the three summary lines were printed, 0 changes in A, A+, B and C. The committed key fixed that outcome in advance: its 35 invoice credits are all high and negative, so none is low for A+ or positive for A, and the figures reconcile, so B and C don't fire. No other replay row, gt2 or gt2s file was run through the rule before the tag; from then on CLI and smoke tests used synthetic files only"
+      ],
+      "flags": "per slot, for gt2 (report-gt2.json), gt2s (report-gt2s.json) and gt2c (this report), folding on: overall flag_precision and flag_recall, and case 1's over_flag_rate, as the cells",
+      "frozen": {
+        "combined": "sha256 of the lines '<sha256>  <path>\\n' for `git ls-files 'scorecard/ocr-compare/runs/<set>-*'`, sorted by path",
+        "gt2_runs": {
+          "combined_sha256": "c7197149b5c880954f475ff876cb6584b0903fe93bdeef0fdd92ab9760193d13",
+          "files": 115
+        },
+        "gt2s_runs": {
+          "combined_sha256": "a65b53692d66058fa14a1449d1de28e2363515d99beecfee9b42965311859465",
+          "files": 120
+        },
+        "scorecard/ocr-compare/calls.jsonl": "82dd315cd6664c7fc4ac6cf1a1d8a747eeb1da5fb88f821e539673de8e91b70c",
+        "scorecard/ocr-compare/report-gt2.json": "ba0a0325171a24ddf70ad48c1fae6d227df78c07f243d7c98adbf25b6815e9ad",
+        "scorecard/ocr-compare/report-gt2s.json": "5404b493405dce0fbd40ed415c54efbf31eb9081c66841c9eb23f87e6b0ea463",
+        "scorecard/ocr-compare/report.json": "8463641276844ed5f2621bfc3e50649fe1ee98c4357389ad0e6253358a6c1224",
+        "scorecard/ocr-compare/sign-check-prereg.json": "04cf72ebb55274de37847adebc8b86a839ea47f83873c58e3ce9551e14d3e5b4",
+        "scripts/check_sign.py": "f7c171c3d3ee88f224609cd0ccf10ddb4adfff7fbd77497b8985cb118df0cf8c",
+        "scripts/compare_gt2s.py": "7c4758a7668beeafabbfb153d42728e2649ca13393a8b16800a74f6097e22d9e",
+        "scripts/sign_check.py": "f4388d857091aded8f31200f6dd716a5702c6f1ed6caf9b8c9530e54ae11e48d",
+        "tag sign-check-prereg": "432c2a4, unchanged on origin"
+      },
+      "function": "sign_check_v2(records, parse) in skills/extract-to-schema/scripts/validate.py, as the tag has it: round 3's sign_check(records, parse), unchanged, then part A+ on its output",
+      "has_value": "a figure has a value when its field is present, its confidence is not unreadable, its value is not null, and parse(value) is a finite Decimal (not None, NaN, sNaN or Infinity)",
+      "id": "gt2c",
+      "identity": {
+        "id": "I1",
+        "test": "held iff for every slot (a) every record's every field value is equal in the gt2s and gt2c files, (b) wrong and hallucinated counts are equal in gt2s and gt2c for overall and cases 1, 2, 7, 8, and (c) for each of those buckets, field_accuracy k and n in gt2c each exceed gt2s's by exactly the number of joined A+ transitions into correct from documents in that bucket; otherwise failed",
+        "text": "A+ changes confidence only"
+      },
+      "join": "a change joins its score row when its record (by index) is the one reconcile.score scored for its document_id (the first record not marked duplicate_of with that document_id) and its source_file is that manifest document's source_file or one of its also_filed_as; changes that do not join are listed in transitions_unmatched",
+      "must_hold": {
+        "basis": "evidence, not true by construction: A+ changes no value, but it clears the flag on whatever value the arithmetic agrees with, and subtotal and net can both be wrong in a way that reconciles",
+        "id": "M2",
+        "judge": "each A+ change is judged against the manifest document with its record's document_id (or, for a record marked duplicate_of, that document): it is wrong if there is no such document, the document declares no retainer_credit, or the declared value does not reconcile.matches the cleared value",
+        "test": "held iff cleared_wrong is empty for every slot; otherwise failed",
+        "text": "A+ never clears a flag on a value the key says is wrong, on any of the five runs"
+      },
+      "parser": "reconcile.as_decimal, passed as parse; validate.py's parse_money is a verbatim copy held to it",
+      "parts": {
+        "A": "subtotal (s) and net_amount (n) have values and s - |c| == n exactly: if c > 0 the value becomes format(-abs(c), \"f\"); confidence, evidence and reason unchanged. If c <= 0 nothing changes.",
+        "A+": "after A, B and C: the credit's confidence is low and it has a value c, subtotal (s) and net_amount (n) have values, neither s's nor n's confidence is low or unreadable, and s - |c| == n exactly: confidence becomes high, reason is removed, value and evidence are unchanged.",
+        "B": "s and n have values, s - |c| != n and s + |c| != n (any sign of c, zero included): value unchanged, confidence low, the B note set as reason or appended after one space; evidence kept.",
+        "C": "s or n lacks a value and c > 0: value unchanged, confidence low, the C note set as reason or appended after one space; evidence kept.",
+        "none": "otherwise no change: a credit with no value, a non-invoice, a credit <= 0 with s or n missing, and a positive credit for which only s + |c| == n holds (counted as positive left unflagged)."
+      },
+      "parts_abc_from": "compare_gt2s.RULES_SIGN['parts'], RULES_SIGN sha256 3f68cb12581f9dd66bc2b4a563bb03a55ba9a194553e27d9cdc3d85c3eeb9cbc",
+      "predictions": [
+        {
+          "id": "P1",
+          "test": "held iff for vision-1 k == n and k >= 17, and for vision-2 k == n and k >= 15 (gt2c, overall); otherwise failed",
+          "text": "vision's flag precision returns to at least 17/17 and 15/15"
+        },
+        {
+          "id": "P2",
+          "test": "held iff flag precision (n - k) in gt2c <= (n - k) in gt2s - 6 for ocr-model-1 and - 5 for ocr-model-2; otherwise failed",
+          "text": "OCR plus model's over-flags drop by at least 6 and 5"
+        },
+        {
+          "id": "P3",
+          "test": "held iff ocr-regex-1's flag precision k and n are equal in gt2s and gt2c; otherwise failed",
+          "text": "regex is unchanged"
+        },
+        {
+          "id": "P4",
+          "test": "held iff flag recall k and n are equal in gt2s and gt2c for all five slots; otherwise failed",
+          "text": "flag recall is unchanged on every run"
+        }
+      ],
+      "question": "How would you clear a low flag once the arithmetic confirms the value, what does it do to the flag precision of the three pipelines, and how is the check wired into the Cowork runs by default? (MJ Insight round 4, question 2)",
+      "reason_table": {
+        "kinds": {
+          "digits": [
+            "faint",
+            "smudge",
+            "blur",
+            "legib",
+            "digit",
+            "speckl",
+            "noise",
+            "degrad",
+            "unclear",
+            "partial",
+            "ocr",
+            "confidence"
+          ],
+          "line": [
+            "which line",
+            "label",
+            "line item",
+            "applied",
+            "description",
+            "retainer line"
+          ],
+          "sign": [
+            "minus",
+            "negative",
+            "sign",
+            "parenthes"
+          ]
+        },
+        "match": "case-insensitive substring, first kind in the order sign, digits, line whose any word is in the removed reason; otherwise other (a null reason is other)",
+        "use": "reported for every cleared flag, never used to gate A+"
+      },
+      "report_only": {
+        "case7_counts": "case 7's seven class counts, gt2s and gt2c, and whether they are equal",
+        "low_subtotal_net": "on the gt2c files, a low subtotal or net_amount on an invoice whose three figures have values and reconcile (s - |c| == n) and whose other two figures are neither low nor unreadable: would_clear; right_by_key when reconcile.matches the declared value of that field on the key's document (document_id, or duplicate_of)",
+        "scorecard": {
+          "procedure": "for each source: the extraction (reference_run.py into a temporary file for the references) and the manifest; reconcile.score in-process over all declared documents. Before = the extraction as is; its retainer_credit outcome counts must equal the committed scorecard file's, else refuse. Middle = the tag's sign_check, after = the tag's sign_check_v2, both with reconcile.as_decimal, then reconcile.score. Reported: outcome counts before and after, A, A+, B, C counts, the A+ transitions (middle -> after), cleared_wrong and each removed reason with its kind. Nothing under scorecard/, corpus/ or corpus-holdout/ is written; scores.jsonl is not appended.",
+          "seen_before_tag": {
+            "scorecard/reference-perfect.json": "seen before the tag (0 changes)"
+          },
+          "sources": [
+            {
+              "extraction": "reference_run.py --perfect",
+              "manifest": "corpus/manifest.json",
+              "scorecard": "scorecard/reference-perfect.json"
+            },
+            {
+              "extraction": "reference_run.py --flawed",
+              "manifest": "corpus/manifest.json",
+              "scorecard": "scorecard/reference-flawed.json"
+            },
+            {
+              "extraction": "docs/evidence/step-5/extractions.json",
+              "manifest": "corpus/manifest.json",
+              "scorecard": "scorecard/cowork-01.json"
+            },
+            {
+              "extraction": "docs/evidence/step-5/extractions.json",
+              "manifest": "corpus/manifest.json",
+              "scorecard": "scorecard/cowork-01-fixed.json"
+            },
+            {
+              "extraction": "docs/evidence/step-5/cowork-02/extractions.json",
+              "manifest": "corpus/manifest.json",
+              "scorecard": "scorecard/cowork-02.json"
+            },
+            {
+              "extraction": "docs/evidence/step-5/cowork-03/extractions.json",
+              "manifest": "corpus/manifest.json",
+              "scorecard": "scorecard/cowork-03.json"
+            },
+            {
+              "extraction": "docs/evidence/step-5/cowork-04/extractions.json",
+              "manifest": "corpus/manifest.json",
+              "scorecard": "scorecard/cowork-04.json"
+            },
+            {
+              "extraction": "docs/evidence/step-5/holdout-01/extractions.json",
+              "manifest": "corpus-holdout/manifest.json",
+              "scorecard": "scorecard/holdout-01.json"
+            },
+            {
+              "extraction": "docs/evidence/step-5/holdout-01/extractions.json",
+              "manifest": "corpus-holdout/manifest-corrected.json",
+              "scorecard": "scorecard/holdout-01-fixed.json"
+            }
+          ]
+        },
+        "transitions_unmatched": "changes that do not join their score row"
+      },
+      "rules_gt2_sha256": "1845b1263427f19ce6610477a1f3b60259053785449d63cbd4f54e96f4297340",
+      "rules_sign_sha256": "3f68cb12581f9dd66bc2b4a563bb03a55ba9a194553e27d9cdc3d85c3eeb9cbc",
+      "runs": {
+        "gt2c-ocr-model-1": {
+          "gt2": "gt2-ocr-model-1",
+          "gt2s": "gt2s-ocr-model-1"
+        },
+        "gt2c-ocr-model-2": {
+          "gt2": "gt2-ocr-model-2",
+          "gt2s": "gt2s-ocr-model-2"
+        },
+        "gt2c-ocr-regex-1": {
+          "gt2": "gt2-ocr-regex-1",
+          "gt2s": "gt2s-ocr-regex-1"
+        },
+        "gt2c-vision-1": {
+          "gt2": "gt2-vision-1",
+          "gt2s": "gt2s-vision-1"
+        },
+        "gt2c-vision-2": {
+          "gt2": "gt2-vision-2",
+          "gt2s": "gt2s-vision-2"
+        }
+      },
+      "scope": "records with document_type == \"invoice\"; only their retainer_credit field is ever changed",
+      "scoring": "compare_gt2.project() unchanged on the gt2 runs, then each runs/<slot>/ replaced by runs/<gt2c id>/ (sign-check-v2.json left out); compare_gt2.score() unchanged, under RULES_GT2; the gt2 ledger rows, because the check made no call, so cost and time are gt2's. Folding on; cells are compare_ocr's (k, n, value, Wilson 95% ci).",
+      "slots": {
+        "gt2c-ocr-model-1": "ocr-model-1",
+        "gt2c-ocr-model-2": "ocr-model-2",
+        "gt2c-ocr-regex-1": "ocr-regex-1",
+        "gt2c-vision-1": "vision-1",
+        "gt2c-vision-2": "vision-2"
+      },
+      "tag": "sign-check-v2-prereg",
+      "transitions": "for each joined change, reconcile.score's outcome class for that document's retainer_credit: for A, B, C in the gt2 file against the gt2s file; for A+ in the gt2s file against the gt2c file",
+      "verdicts": "Each prediction's, the must-hold's and the identity's verdict is exactly held or failed, decided by its Test. A failed one is reported as failed. It causes no re-run, re-score, relabelling, rule change or edit to validate.py, sign_check_v2.py or compare_gt2c.py."
+    },
+    "rules_sha256": "69b6daa22ab9f415264a77ab1fae75d14ef905096e47fb6e5d2ae7418a50a719",
+    "tag": "sign-check-v2-prereg",
+    "tag_commit": "378a82c6e9060ca672d5c32400e41c7344e98d98"
+  },
+  "time": {
+    "excluded_pages": {
+      "ocr-model": 0,
+      "ocr-regex": 0
+    },
+    "excluded_retried": {
+      "ocr_model": 0,
+      "ocr_regex": 0,
+      "tesseract": 0,
+      "vision": 0
+    },
+    "gate": {
+      "load1_at_start": 4.75,
+      "met": true,
+      "na": null,
+      "waited_s": 420
+    },
+    "load1": {
+      "ocr_model": {
+        "max": 9.76,
+        "median": 2.245,
+        "min": 1.2,
+        "n": 440,
+        "na": null,
+        "rows_at_or_below_3": 332
+      },
+      "ocr_regex": {
+        "max": 5.5,
+        "median": 4.81,
+        "min": 2.61,
+        "n": 220,
+        "na": null,
+        "rows_at_or_below_3": 8
+      },
+      "tesseract": {
+        "max": 5.5,
+        "median": 4.81,
+        "min": 2.61,
+        "n": 220,
+        "na": null,
+        "rows_at_or_below_3": 8
+      },
+      "vision": {
+        "max": 6.08,
+        "median": 2.87,
+        "min": 1.1,
+        "n": 440,
+        "na": null,
+        "rows_at_or_below_3": 260
+      }
+    },
+    "per_page": {
+      "ocr-model": {
+        "wall_s": {
+          "median": 11.001,
+          "n": 220,
+          "na": null,
+          "p95": 15.72
+        }
+      },
+      "ocr-regex": {
+        "cpu_s": {
+          "median": 0.581083,
+          "n": 220,
+          "na": null,
+          "p95": 0.70891
+        },
+        "wall_s": {
+          "median": 0.80068,
+          "n": 220,
+          "na": null,
+          "p95": 0.954964
+        }
+      },
+      "tesseract": {
+        "cpu_s": {
+          "median": 0.5795,
+          "n": 220,
+          "na": null,
+          "p95": 0.707
+        },
+        "wall_s": {
+          "median": 0.799,
+          "n": 220,
+          "na": null,
+          "p95": 0.953
+        }
+      },
+      "vision": {
+        "wall_s": {
+          "median": 8.0685,
+          "n": 220,
+          "na": null,
+          "p95": 10.877
+        }
+      },
+      "vision-2": {
+        "wall_s": {
+          "median": 8.1705,
+          "n": 220,
+          "na": null,
+          "p95": 11.177
+        }
+      }
+    },
+    "unpaired_pages": {
+      "ocr-model": 0,
+      "ocr-regex": 0
+    }
+  },
+  "transitions": {
+    "ocr-model-1": {
+      "A": {
+        "wrong -> correct": 83,
+        "wrong -> over_flagged": 6
+      },
+      "A+": {
+        "over_flagged -> correct": 6
+      },
+      "B": {},
+      "C": {}
+    },
+    "ocr-model-2": {
+      "A": {
+        "wrong -> correct": 96,
+        "wrong -> over_flagged": 5
+      },
+      "A+": {
+        "over_flagged -> correct": 5
+      },
+      "B": {},
+      "C": {}
+    },
+    "ocr-regex-1": {
+      "A": {},
+      "A+": {},
+      "B": {
+        "correct -> over_flagged": 1,
+        "wrong -> wrong": 1
+      },
+      "C": {}
+    },
+    "vision-1": {
+      "A": {
+        "wrong -> correct": 40,
+        "wrong -> over_flagged": 10
+      },
+      "A+": {
+        "over_flagged -> correct": 10
+      },
+      "B": {},
+      "C": {}
+    },
+    "vision-2": {
+      "A": {
+        "wrong -> correct": 33,
+        "wrong -> over_flagged": 9
+      },
+      "A+": {
+        "over_flagged -> correct": 9
+      },
+      "B": {},
+      "C": {}
+    }
+  },
+  "transitions_unmatched": {
+    "ocr-model-1": [],
+    "ocr-model-2": [],
+    "ocr-regex-1": [],
+    "vision-1": [],
+    "vision-2": []
+  },
+  "variance": {
+    "ocr-model": {
+      "agreement": {
+        "1": {
+          "exact": {
+            "ci": [
+              0.9735,
+              0.9858
+            ],
+            "k": 1920,
+            "n": 1958,
+            "na": null,
+            "value": 0.9806
+          },
+          "outcome": {
+            "ci": [
+              0.9735,
+              0.9858
+            ],
+            "k": 1920,
+            "n": 1958,
+            "na": null,
+            "value": 0.9806
+          }
+        },
+        "overall": {
+          "exact": {
+            "ci": [
+              0.9764,
+              0.9872
+            ],
+            "k": 2258,
+            "n": 2298,
+            "na": null,
+            "value": 0.9826
+          },
+          "outcome": {
+            "ci": [
+              0.9764,
+              0.9872
+            ],
+            "k": 2258,
+            "n": 2298,
+            "na": null,
+            "value": 0.9826
+          }
+        }
+      },
+      "deltas": {
+        "folding_off": {
+          "1": {
+            "correct_of_declared": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "coverage": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "field_accuracy": {
+              "delta": -0.0006,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "over_flag_rate": {
+              "delta": -0.0005,
+              "inside_run1_ci": true,
+              "na": null
+            }
+          },
+          "2": {
+            "coverage": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "field_accuracy": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "over_flag_rate": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            }
+          },
+          "7": {
+            "coverage": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "field_accuracy": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "flag_recall": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            }
+          },
+          "8": {
+            "coverage": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "field_accuracy": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "flag_recall": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            }
+          },
+          "overall": {
+            "correct_of_declared": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "coverage": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "field_accuracy": {
+              "delta": -0.0004,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "flag_precision": {
+              "delta": 0.0038,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "flag_recall": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            }
+          }
+        },
+        "folding_on": {
+          "1": {
+            "correct_of_declared": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "coverage": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "field_accuracy": {
+              "delta": -0.0006,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "over_flag_rate": {
+              "delta": -0.0005,
+              "inside_run1_ci": true,
+              "na": null
+            }
+          },
+          "2": {
+            "coverage": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "field_accuracy": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "over_flag_rate": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            }
+          },
+          "7": {
+            "coverage": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "field_accuracy": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "flag_recall": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            }
+          },
+          "8": {
+            "coverage": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "field_accuracy": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "flag_recall": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            }
+          },
+          "overall": {
+            "correct_of_declared": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "coverage": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "field_accuracy": {
+              "delta": -0.0004,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "flag_precision": {
+              "delta": 0.0038,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "flag_recall": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            }
+          }
+        }
+      },
+      "runs": [
+        "ocr-model-1",
+        "ocr-model-2"
+      ]
+    },
+    "vision": {
+      "agreement": {
+        "1": {
+          "exact": {
+            "ci": [
+              0.9764,
+              0.988
+            ],
+            "k": 1925,
+            "n": 1958,
+            "na": null,
+            "value": 0.9831
+          },
+          "outcome": {
+            "ci": [
+              0.9764,
+              0.988
+            ],
+            "k": 1925,
+            "n": 1958,
+            "na": null,
+            "value": 0.9831
+          }
+        },
+        "overall": {
+          "exact": {
+            "ci": [
+              0.9774,
+              0.9879
+            ],
+            "k": 2260,
+            "n": 2298,
+            "na": null,
+            "value": 0.9835
+          },
+          "outcome": {
+            "ci": [
+              0.9774,
+              0.9879
+            ],
+            "k": 2260,
+            "n": 2298,
+            "na": null,
+            "value": 0.9835
+          }
+        }
+      },
+      "deltas": {
+        "folding_off": {
+          "1": {
+            "correct_of_declared": {
+              "delta": 0.0025,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "coverage": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "field_accuracy": {
+              "delta": 0.0025,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "over_flag_rate": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            }
+          },
+          "2": {
+            "coverage": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "field_accuracy": {
+              "delta": 0.0077,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "over_flag_rate": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            }
+          },
+          "7": {
+            "coverage": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "field_accuracy": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "flag_recall": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            }
+          },
+          "8": {
+            "coverage": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "field_accuracy": {
+              "delta": -0.0156,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "flag_recall": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            }
+          },
+          "overall": {
+            "correct_of_declared": {
+              "delta": 0.0026,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "coverage": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "field_accuracy": {
+              "delta": 0.0018,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "flag_precision": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "flag_recall": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            }
+          }
+        },
+        "folding_on": {
+          "1": {
+            "correct_of_declared": {
+              "delta": 0.0025,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "coverage": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "field_accuracy": {
+              "delta": 0.0025,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "over_flag_rate": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            }
+          },
+          "2": {
+            "coverage": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "field_accuracy": {
+              "delta": 0.0077,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "over_flag_rate": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            }
+          },
+          "7": {
+            "coverage": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "field_accuracy": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "flag_recall": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            }
+          },
+          "8": {
+            "coverage": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "field_accuracy": {
+              "delta": -0.0156,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "flag_recall": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            }
+          },
+          "overall": {
+            "correct_of_declared": {
+              "delta": 0.0026,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "coverage": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "field_accuracy": {
+              "delta": 0.0018,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "flag_precision": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            },
+            "flag_recall": {
+              "delta": 0.0,
+              "inside_run1_ci": true,
+              "na": null
+            }
+          }
+        }
+      },
+      "runs": [
+        "vision-1",
+        "vision-2"
+      ]
+    }
+  }
+}
